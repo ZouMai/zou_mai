@@ -5,14 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Espace RASED | Zou Maï</title>
   <link rel="stylesheet" href="rased-interface.css?v=noir-jeux">
+  <style>
+    .rased-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(11rem, 21rem);
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .rased-illustration {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: .65rem;
+    }
+
+    .rased-section-heading {
+      display: grid;
+      grid-template-columns: clamp(4.5rem, 15vw, 9rem) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(.65rem, 2vw, 1rem);
+      margin-bottom: .7rem;
+    }
+
+    .rased-section-heading h2 {
+      margin: 0;
+    }
+
+    .rased-section-heading .rased-summary {
+      margin: .2rem 0 0;
+    }
+
+    @media (max-width: 36rem) {
+      .rased-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .rased-header .rased-illustration {
+        width: min(100%, 15rem);
+      }
+    }
+  </style>
   <script src="site-tracking.js" defer></script>
 </head>
 <body class="rased-home" data-zm-no-neon>
   <main class="rased-hub">
     <header class="rased-header">
-      <a href="index.html">← Accueil Zou Maï</a>
-      <h1>Espace RASED</h1>
-      <p>Choisis une activité de lecture, d’écriture ou de maths.</p>
+      <div>
+        <a href="index.html">← Accueil Zou Maï</a>
+        <h1>Espace RASED</h1>
+        <p>Choisis une activité de lecture, d’écriture ou de maths.</p>
+      </div>
+      <img class="rased-illustration" src="images/rased/accueil-rased.webp" width="960" height="640" alt="" decoding="async">
     </header>
     <nav class="rased-nav" aria-label="Rubriques RASED">
       <a href="#parcours">Parcours</a>
@@ -23,8 +67,13 @@
       <a href="#enseignant">Enseignant</a>
     </nav>
     <section class="rased-section" id="parcours" aria-labelledby="titre-parcours">
-      <h2 id="titre-parcours">Parcours et méthode</h2>
-      <p class="rased-summary">Pour suivre une progression complète.</p>
+      <div class="rased-section-heading">
+        <img class="rased-illustration" src="images/rased/parcours-et-methode.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
+        <div>
+          <h2 id="titre-parcours">Parcours et méthode</h2>
+          <p class="rased-summary">Pour suivre une progression complète.</p>
+        </div>
+      </div>
       <div class="rased-grid">
         <a class="rased-card" id="mission-lecture" href="https://mission-lecture-sensei-zou-mai.zou-mai.chatgpt.site/">
           <h3>Mission Lecture</h3>
@@ -44,7 +93,10 @@
       </div>
     </section>
     <section class="rased-section" id="sons" aria-labelledby="titre-sons">
-      <h2 id="titre-sons">Écouter et manipuler les sons</h2>
+      <div class="rased-section-heading">
+        <img class="rased-illustration" src="images/rased/ecouter-et-manipuler-les-sons.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
+        <h2 id="titre-sons">Écouter et manipuler les sons</h2>
+      </div>
       <div class="rased-grid">
         <a class="rased-card" href="cp-jentends-je-choisis.html">
           <h3>J’entends, je choisis</h3>
@@ -64,7 +116,10 @@
       </div>
     </section>
     <section class="rased-section" id="lecture" aria-labelledby="titre-lecture">
-      <h2 id="titre-lecture">Lire</h2>
+      <div class="rased-section-heading">
+        <img class="rased-illustration" src="images/rased/lire.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
+        <h2 id="titre-lecture">Lire</h2>
+      </div>
       <div class="rased-grid">
         <a class="rased-card" href="cp-lecture-syllabique.html">
           <h3>Lecture syllabique</h3>
@@ -79,7 +134,10 @@
       </div>
     </section>
     <section class="rased-section" id="encodage" aria-labelledby="titre-encodage">
-      <h2 id="titre-encodage">Écrire les mots</h2>
+      <div class="rased-section-heading">
+        <img class="rased-illustration" src="images/rased/ecrire-les-mots.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
+        <h2 id="titre-encodage">Écrire les mots</h2>
+      </div>
       <div class="rased-grid">
         <a class="rased-card" href="cp-apprendre-encodage.html">
           <h3>Encodage guidé</h3>
@@ -94,7 +152,10 @@
       </div>
     </section>
     <section class="rased-section" id="maths" aria-labelledby="titre-maths">
-      <h2 id="titre-maths">Mathématiques</h2>
+      <div class="rased-section-heading">
+        <img class="rased-illustration" src="images/rased/mathematiques.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
+        <h2 id="titre-maths">Mathématiques</h2>
+      </div>
       <div class="rased-grid">
         <a class="rased-card" href="zoublocs.html">
           <h3>Zou’Blocs</h3>
@@ -109,7 +170,10 @@
       </div>
     </section>
     <section class="rased-section" id="enseignant" aria-labelledby="titre-enseignant">
-      <h2 id="titre-enseignant">Espace enseignant</h2>
+      <div class="rased-section-heading">
+        <img class="rased-illustration" src="images/rased/espace-enseignant.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
+        <h2 id="titre-enseignant">Espace enseignant</h2>
+      </div>
       <div class="rased-grid">
         <a class="rased-card" href="rased-bilan-flash.html">
           <h3>Bilan flash</h3>
