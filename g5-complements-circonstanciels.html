@@ -41,13 +41,20 @@ nav button[aria-pressed=true]{background:#e5eaff;color:#151c32}
 @keyframes ink-on{from{box-shadow:0 0 21px var(--ink),inset 0 0 14px var(--ink)}}
 @keyframes spark-on{from{transform:scale(.6) rotate(-35deg)}to{transform:scale(1) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.marker-line .word-ink[data-ink],.success-spark{animation:none}}
+.shrink-line{min-height:3em;padding:.35em;background:#090e1c;border-radius:16px}
+.shrink-line button[aria-pressed=true],.shrink-tray button[aria-pressed=true],.shrink-moved{color:#e0ffed;background:#123d2e;border:2px solid #63ffa5;box-shadow:0 0 12px #63ffa580;border-radius:.28em}
+.shrink-moved{padding:.02em .18em;animation:ink-on .4s ease-out;--ink:#63ffa5}
+.shrink-tray{margin-top:1em;padding:.6em;border:1px dashed #61769d;border-radius:12px}
+.shrink-tray .actions{margin-top:.4em}
+button:disabled{opacity:.55;cursor:default}
+@media(prefers-reduced-motion:reduce){.shrink-moved{animation:none}}
 </style></head>
 <body><main><header><a href="ressources.html#grammaire">Français · Grammaire</a><span class="meta">Grammaire · CM2 · G5</span><button id="full" type="button" aria-pressed="false">Plein écran</button></header>
 <h1>Les compléments circonstanciels</h1>
 <nav aria-label="Étapes de la leçon" id="nav"></nav>
 <section id="panel" class="panel" aria-labelledby="titre"></section>
 </main><script>
-const tabs=['Découvrir','1. Surligne les groupes','2. Objet ou circonstance','3. Lieu, temps, cause','4. Nature du CC','À retenir'];
+const tabs=['Découvrir','1. Surligne les groupes','2. Objet ou circonstance','3. Lieu, temps, cause','4. Nature du CC','5. La phrase qui rétrécit','À retenir'];
 const panel=document.querySelector('#panel');
 const nav=document.querySelector('#nav');
 const navButtons=tabs.map((label,index)=>{
@@ -295,11 +302,184 @@ function summary(){
     '<table><thead><tr><th scope="col">Il précise</th><th scope="col">Je demande</th><th scope="col">Exemple</th></tr></thead><tbody><tr><td>Le lieu</td><td>Où ?</td><td>sous le préau</td></tr><tr><td>Le temps</td><td>Quand ?</td><td>ce matin</td></tr><tr><td>La cause</td><td>Pourquoi ?</td><td>à cause du vent</td></tr></tbody></table>'+
     '<p class="phrase"><span class="c">Ce matin</span>, <span class="s">les élèves</span> <span class="v">lisent un roman</span> <span class="c">sous le préau</span>.</p><p>Une phrase peut contenir plusieurs compléments circonstanciels.</p><p>Un CC peut avoir différentes <strong>natures</strong>. <em>Ce matin</em> est un groupe nominal, <em>après le déjeuner</em> est un groupe nominal prépositionnel et <em>hier</em> est un adverbe. Les trois ont ici la même <strong>fonction</strong> de CC de temps.</p>');
 }
+const shrinkingSentences=[
+  {groups:['après la récréation','Lina','remplit','sa gourde'],cc:[0],target:0,hint:'Lina remplit quoi ?'},
+  {groups:['les élèves','aperçoivent','un hérisson','près du portail'],cc:[3],target:3,hint:'Les élèves aperçoivent quoi ?'},
+  {groups:['ce matin','Zoum','dépose','les livres','sur le bureau'],cc:[0,4],target:4,hint:'Zoum dépose quoi ?'},
+  {groups:['la maîtresse','annonce','un changement','avant le départ','à cause de la pluie'],cc:[3,4],target:4,hint:'La maîtresse annonce quoi ?'},
+  {groups:['après le goûter','sous le préau','Maï','distribue','les feuilles','à cause du vent'],cc:[0,1,5],target:1,hint:'Maï distribue quoi ?'},
+  {groups:['à cause du brouillard','le chauffeur','allume','ses phares','sur le parking','avant le départ'],cc:[0,4,5],target:0,hint:'Le chauffeur allume quoi ?'}
+];
+
+function shrinkPhrase(){
+  let index=0;
+  function show(moveFocus=false){
+    const {groups,cc,target,hint}=shrinkingSentences[index];
+    const original=groups.map((_,i)=>i);
+    const subject=original.find(i=>!cc.includes(i));
+    let order=[...original];
+    const history=[];
+    let selected=null;
+    let phase='remove';
+    frame('La phrase qui rétrécit',
+      '<p class="muted">Phrase '+(index+1)+' sur '+shrinkingSentences.length+'</p>'+
+      '<p id="shrink-task" tabindex="-1"></p>'+
+      '<div class="phrase shrink-line" id="shrink-line" role="group" aria-label="Phrase à manipuler"></div>'+
+      '<div class="actions"><button id="shrink-remove">Retirer</button><button id="shrink-start" hidden>Au début</button><button id="shrink-end" hidden>À la fin</button><button id="shrink-undo">Annuler</button></div>'+
+      '<div class="shrink-tray"><strong>Groupes retirés</strong><div class="actions" id="shrink-tray"></div></div>'+
+      '<p class="feedback" role="status" id="shrink-feedback"></p>'+
+      '<button id="shrink-check">Vérifier</button> <button id="shrink-next" hidden></button>');
+    const task=panel.querySelector('#shrink-task');
+    const line=panel.querySelector('#shrink-line');
+    const tray=panel.querySelector('#shrink-tray');
+    const feedback=panel.querySelector('#shrink-feedback');
+    const remove=panel.querySelector('#shrink-remove');
+    const start=panel.querySelector('#shrink-start');
+    const end=panel.querySelector('#shrink-end');
+    const undo=panel.querySelector('#shrink-undo');
+    const check=panel.querySelector('#shrink-check');
+    const next=panel.querySelector('#shrink-next');
+
+    function select(id,container){
+      selected=id;
+      render();
+      container.querySelector('[data-group="'+id+'"]').focus();
+    }
+    function render(){
+      const previousFocus=document.activeElement;
+      const removed=original.filter(id=>!order.includes(id));
+      line.replaceChildren();
+      tray.replaceChildren();
+      order.forEach((id,position)=>{
+        const value=groups[id];
+        const label=position===0?value[0].toLocaleUpperCase('fr')+value.slice(1):value;
+        const punctuation=position===order.length-1?'.':position<order.indexOf(subject)&&cc.includes(id)?',':'';
+        if(phase==='remove'){
+          const button=document.createElement('button');
+          button.textContent=label+punctuation;
+          button.dataset.group=id;
+          button.setAttribute('aria-pressed',selected===id);
+          button.onclick=()=>select(id,line);
+          line.append(button);
+        }else{
+          const span=document.createElement('span');
+          span.textContent=label+punctuation;
+          if(phase==='done'&&id===target) span.className='shrink-moved';
+          line.append(span);
+        }
+        line.append(' ');
+      });
+      if(!order.length) line.textContent='La phrase est vide.';
+      if(!removed.length) tray.textContent='Le bac est vide.';
+      removed.forEach(id=>{
+        const button=document.createElement('button');
+        button.textContent=groups[id];
+        button.dataset.group=id;
+        button.disabled=phase==='done';
+        if(phase==='remove'){
+          button.setAttribute('aria-label','Remettre '+groups[id]);
+          button.onclick=()=>{
+            history.push([...order]);
+            order=[...order,id].sort((a,b)=>a-b);
+            selected=null;
+            feedback.textContent='Groupe remis dans la phrase.';
+            render();
+            line.querySelector('[data-group="'+id+'"]').focus();
+          };
+        }else{
+          button.setAttribute('aria-pressed',selected===id);
+          button.onclick=()=>select(id,tray);
+        }
+        tray.append(button);
+      });
+      remove.hidden=phase!=='remove';
+      remove.disabled=selected===null;
+      undo.hidden=phase!=='remove';
+      undo.disabled=history.length===0;
+      check.hidden=phase!=='remove';
+      start.hidden=end.hidden=phase!=='move';
+      start.disabled=end.disabled=selected===null;
+      next.hidden=phase!=='done';
+      if(previousFocus===undo&&undo.disabled) check.focus();
+    }
+
+    task.textContent='Clique sur un groupe, puis sur « Retirer ». Fais la phrase la plus courte possible en gardant une phrase complète.';
+    remove.onclick=()=>{
+      history.push([...order]);
+      feedback.textContent='Groupe retiré. Relis la phrase qui reste.';
+      order=order.filter(id=>id!==selected);
+      selected=null;
+      render();
+      check.focus();
+    };
+    undo.onclick=()=>{
+      order=history.pop();
+      selected=null;
+      feedback.textContent='Dernière action annulée.';
+      render();
+    };
+    check.onclick=()=>{
+      if(!order.includes(subject)){
+        feedback.textContent='Qui fait l’action ? Remets le groupe sujet.';
+      }else if(!order.includes(subject+1)){
+        feedback.textContent='Quel groupe dit ce que fait le sujet ? Remets le groupe avec le verbe.';
+      }else if(!order.includes(subject+2)){
+        feedback.textContent=hint+' Remets le groupe qui répond à cette question.';
+      }else if(cc.some(id=>order.includes(id))){
+        feedback.textContent='La phrase est complète. Peux-tu encore retirer une précision de lieu, de temps ou de cause ?';
+      }else{
+        phase='move';
+        selected=null;
+        task.textContent='Dans le bac, choisis « '+groups[target]+' » et remets-le à une autre place qu’au départ.';
+        feedback.textContent='Bravo ! La phrase reste complète. Tu as retiré '+cc.length+(cc.length===1?' complément circonstanciel.':' compléments circonstanciels.');
+        render();
+        task.focus();
+      }
+    };
+    function move(toStart){
+      if(selected!==target){
+        feedback.textContent='Choisis « '+groups[target]+' » dans le bac pour cet essai.';
+        return;
+      }
+      if(toStart===(target<subject)){
+        feedback.textContent='Le groupe était déjà de ce côté. Essaie de l’autre côté du groupe sujet et du groupe verbal.';
+        return;
+      }
+      order=toStart?[target,...order]:[...order,target];
+      phase='done';
+      selected=null;
+      task.textContent='Relis la phrase avec le complément déplacé.';
+      feedback.classList.add('phrase-success');
+      feedback.textContent='✦ Maï valide ! Le complément a changé de place. Il apporte toujours la même précision.';
+      next.textContent=index+1===shrinkingSentences.length?'Terminer':'Phrase suivante';
+      render();
+      next.focus();
+    }
+    start.onclick=()=>move(true);
+    end.onclick=()=>move(false);
+    next.onclick=()=>{
+      index++;
+      if(index<shrinkingSentences.length){
+        show(true);
+      }else{
+        frame('Six phrases transformées !','<p class="feedback phrase-success" role="status">✦ Bravo ! Tu as retiré et déplacé des compléments de lieu, de temps et de cause.</p><div class="actions"><button id="shrink-replay">Rejouer</button><button id="shrink-summary">À retenir</button></div>');
+        panel.querySelector('#shrink-replay').onclick=()=>openStep(5,true);
+        panel.querySelector('#shrink-summary').onclick=()=>openStep(6,true);
+        panel.querySelector('#titre').focus();
+      }
+    };
+    render();
+    if(moveFocus) task.focus();
+  }
+  show();
+}
+
 function openStep(step,focus=false){
   navButtons.forEach((button,index)=>button.setAttribute('aria-pressed',index===step));
   if(step===0) discover();
   else if(step===1) identifyGroups();
-  else if(step===5) summary();
+  else if(step===5) shrinkPhrase();
+  else if(step===6) summary();
   else exercise(step);
   if(focus) document.querySelector('#titre').focus();
 }
