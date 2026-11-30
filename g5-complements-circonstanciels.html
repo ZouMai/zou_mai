@@ -23,15 +23,24 @@ nav button[aria-pressed=true]{background:#e5eaff;color:#151c32}
 .marker-tools{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
 .marker-tools button{color:var(--group-ink,#f5f7ff);border-color:var(--group-edge,#879ac2);background:var(--group-fill,#253554);font-size:clamp(16px,1.8vw,22px)}
 .marker-tools button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
-.marker-line{line-height:1.75;padding:.65em .55em;background:#eef3ff;color:#15223c;border-radius:16px}
-.marker-line .word-ink{display:inline-block;vertical-align:baseline;min-height:44px;font:inherit;color:#15223c;background:#fff;border:1px solid #aebbd2;border-radius:.28em;padding:.1em .14em;line-height:1.2;box-shadow:none}
-.marker-line .word-ink[data-ink]{background:var(--paper-ink);color:#15223c;border:2px solid var(--group-edge);box-shadow:none;padding:calc(.1em - 1px) calc(.14em - 1px)}
-.marker-line :is(.s,.v,.c){color:#15223c;background:var(--paper-ink)}
-.marker-line .s,.marker-line [data-ink=s]{--paper-ink:#8acbff;--group-edge:#2876c8}
-.marker-line .v,.marker-line [data-ink=v]{--paper-ink:#ffa0ac;--group-edge:#bd3348}
-.marker-line .c,.marker-line [data-ink=c]{--paper-ink:#89e49f;--group-edge:#278550}
-.marker-line .word-ink:hover,.marker-line .word-ink:focus-visible{outline:2px solid #253b66;outline-offset:1px}
-.marker-line .word-ink[aria-invalid=true]{outline:2px dashed #7b4900;outline-offset:2px}
+.marker-line{line-height:1.75;padding:.65em .55em;background:#090e1c;color:#f5f7ff;border:1px solid #485c80;border-radius:16px}
+.marker-line .word-ink{display:inline-block;vertical-align:baseline;min-height:44px;font:inherit;color:inherit;background:#18223a;border:2px solid #4f6387;border-radius:.28em;padding:.1em .14em;line-height:1.2;box-shadow:none}
+.marker-line .s,.marker-line [data-ink=s]{--ink:#69baff;--ink-fill:#102e58}
+.marker-line .v,.marker-line [data-ink=v]{--ink:#ff687d;--ink-fill:#502232}
+.marker-line .c,.marker-line [data-ink=c]{--ink:#63ffa5;--ink-fill:#123d2e}
+.marker-line .word-ink[data-ink],.marker-line> :is(.s,.v,.c){
+  color:#fff;background:var(--ink-fill);border:2px solid var(--ink);
+  box-shadow:0 0 9px color-mix(in srgb,var(--ink) 70%,transparent),inset 0 0 8px color-mix(in srgb,var(--ink) 24%,transparent);
+}
+.marker-line .word-ink[data-ink]{animation:ink-on .4s ease-out}
+.marker-line .word-ink:hover,.marker-line .word-ink:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.marker-line .word-ink[aria-invalid=true]{outline:2px dashed #ffe38b;outline-offset:2px}
+.feedback.phrase-success{background:#102e2a;border:1px solid #63ffa5;border-radius:12px;padding:.55em .75em;box-shadow:0 0 16px #63ffa550}
+.phrase-success strong{display:block;color:#a6ffd0}
+.success-spark{display:inline-block;color:#63ffa5;margin-right:.35em;animation:spark-on .45s ease-out}
+@keyframes ink-on{from{box-shadow:0 0 21px var(--ink),inset 0 0 14px var(--ink)}}
+@keyframes spark-on{from{transform:scale(.6) rotate(-35deg)}to{transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.marker-line .word-ink[data-ink],.success-spark{animation:none}}
 </style></head>
 <body><main><header><a href="ressources.html#grammaire">Français · Grammaire</a><span class="meta">Grammaire · CM2 · G5</span><button id="full" type="button" aria-pressed="false">Plein écran</button></header>
 <h1>Les compléments circonstanciels</h1>
@@ -196,7 +205,9 @@ function identifyGroups(index=0,moveFocus=false){
     }
     line.innerHTML=renderPhrase(item.parts,null,item.groups);
     tools.forEach(tool=>tool.button.disabled=true);
-    feedback.textContent='La phrase est bien surlignée. '+item.why;
+    feedback.classList.add('phrase-success');
+    feedback.innerHTML='<strong><span class="success-spark" aria-hidden="true">✦</span> Bravo, phrase réussie !</strong>';
+    feedback.append(document.createTextNode(item.why));
     check.hidden=true;
     next.hidden=false;
     next.focus();
