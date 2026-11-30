@@ -54,7 +54,7 @@ button:disabled{opacity:.55;cursor:default}
 <nav aria-label="Étapes de la leçon" id="nav"></nav>
 <section id="panel" class="panel" aria-labelledby="titre"></section>
 </main><script>
-const tabs=['Découvrir','1. Surligne les groupes','2. Objet ou circonstance','3. Lieu, temps, cause','4. Nature du CC','5. La phrase qui rétrécit','À retenir'];
+const tabs=['Découvrir','1. Surligne les groupes','2. La phrase qui rétrécit','3. Objet ou circonstance','4. Lieu, temps, cause','5. Nature du CC','À retenir'];
 const panel=document.querySelector('#panel');
 const nav=document.querySelector('#nav');
 const navButtons=tabs.map((label,index)=>{
@@ -232,18 +232,18 @@ function finishActivity(step){
 }
 function exercise(step){
   let index=0, part=0;
-  const items=[object,classify,nature][step-2];
+  const items=[object,classify,nature][step-3];
   function show(moveFocus=false){
     const item=items[index];
     let question,phrase,options,answer,why,target;
-    if(step===2){
+    if(step===3){
       question='Le groupe souligné est-il un complément d’objet ou un complément circonstanciel ?';
       target=item.target;
       phrase=renderPhrase(item.parts,target);
       options=['Objet','Circonstanciel'];
       answer=options.indexOf(item.answer);
       why=item.why;
-    }else if(step===4){
+    }else if(step===5){
       question='Quelle est la nature du complément circonstanciel souligné ?';
       target=item.target;
       phrase=renderPhrase(item.parts,target);
@@ -259,10 +259,10 @@ function exercise(step){
       answer=options.indexOf(type);
       why=explanation;
     }
-    frame(tabs[step],legend+(step===4?'<p>La <strong>nature</strong> indique ce que le groupe est. La <strong>fonction</strong> indique son rôle dans la phrase.</p>':'')+'<p class="muted">Phrase '+(index+1)+' sur '+items.length+'</p><p id="question" tabindex="-1"><strong>'+question+'</strong></p><div class="phrase" id="phrase">'+phrase+'</div><div class="actions" id="choices"></div><p class="feedback" id="feedback" role="status">Choisis une réponse.</p><button id="next" hidden></button>');
+    frame(tabs[step],legend+(step===5?'<p>La <strong>nature</strong> indique ce que le groupe est. La <strong>fonction</strong> indique son rôle dans la phrase.</p>':'')+'<p class="muted">Phrase '+(index+1)+' sur '+items.length+'</p><p id="question" tabindex="-1"><strong>'+question+'</strong></p><div class="phrase" id="phrase">'+phrase+'</div><div class="actions" id="choices"></div><p class="feedback" id="feedback" role="status">Choisis une réponse.</p><button id="next" hidden></button>');
     const choices=document.querySelector('#choices');
     const next=document.querySelector('#next');
-    const partCount=step===3?item.targets.length:1;
+    const partCount=step===4?item.targets.length:1;
     const final=index===items.length-1 && part===partCount-1;
     next.textContent=final?'Terminer':part<partCount-1?'Suite de la phrase':'Phrase suivante';
     options.forEach((option,i)=>{
@@ -271,7 +271,7 @@ function exercise(step){
       button.onclick=()=>{
         const feedback=document.querySelector('#feedback');
         if(i!==answer){
-          feedback.textContent=step===2?'Essaie de déplacer le groupe. Vérifie aussi s’il complète directement le verbe ou s’il peut être repris par un pronom.' : step===4?'Observe la forme du groupe. Vois-tu un nom avec son déterminant, une préposition suivie d’un groupe nominal ou un adverbe ?' : 'Pose les trois questions. Où ? Quand ? Pourquoi ?';
+          feedback.textContent=step===3?'Essaie de déplacer le groupe. Vérifie aussi s’il complète directement le verbe ou s’il peut être repris par un pronom.' : step===5?'Observe la forme du groupe. Vois-tu un nom avec son déterminant, une préposition suivie d’un groupe nominal ou un adverbe ?' : 'Pose les trois questions. Où ? Quand ? Pourquoi ?';
           return;
         }
         feedback.textContent='Exact. '+why;
@@ -462,9 +462,9 @@ function shrinkPhrase(){
       if(index<shrinkingSentences.length){
         show(true);
       }else{
-        frame('Six phrases transformées !','<p class="feedback phrase-success" role="status">✦ Bravo ! Tu as retiré et déplacé des compléments de lieu, de temps et de cause.</p><div class="actions"><button id="shrink-replay">Rejouer</button><button id="shrink-summary">À retenir</button></div>');
-        panel.querySelector('#shrink-replay').onclick=()=>openStep(5,true);
-        panel.querySelector('#shrink-summary').onclick=()=>openStep(6,true);
+        frame('Six phrases transformées !','<p class="feedback phrase-success" role="status">✦ Bravo ! Tu as retiré et déplacé des compléments de lieu, de temps et de cause.</p><div class="actions"><button id="shrink-replay">Rejouer</button><button id="shrink-continue">Étape suivante</button></div>');
+        panel.querySelector('#shrink-replay').onclick=()=>openStep(2,true);
+        panel.querySelector('#shrink-continue').onclick=()=>openStep(3,true);
         panel.querySelector('#titre').focus();
       }
     };
@@ -478,7 +478,7 @@ function openStep(step,focus=false){
   navButtons.forEach((button,index)=>button.setAttribute('aria-pressed',index===step));
   if(step===0) discover();
   else if(step===1) identifyGroups();
-  else if(step===5) shrinkPhrase();
+  else if(step===2) shrinkPhrase();
   else if(step===6) summary();
   else exercise(step);
   if(focus) document.querySelector('#titre').focus();
