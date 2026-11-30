@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O10 · Les mots invariables | Zoumaï</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f7f4ff;--muted:#cbc3e2;--gold:#ffdf72;--mint:#76f6cd;--pink:#ffa4da;--violet:#c3a6ff}
+body{margin:0;color:var(--ink);font:1rem/1.55 system-ui,sans-serif;background:radial-gradient(ellipse at 12% 0%,#382060,transparent 58%),radial-gradient(ellipse at 90% 30%,#103942,transparent 50%),#100c20;min-height:100vh}
+main{width:min(980px,100% - 2rem);margin:auto;padding:1.1rem 0 3rem}
+a{color:var(--mint);text-underline-offset:.25em}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header span{color:var(--gold);font-weight:750}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.15rem,6.4vw,4.4rem);line-height:1.04;letter-spacing:-.055em;max-width:15ch}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.035em}
+.hero{margin:1.35rem 0 1rem;padding:clamp(1.3rem,4.5vw,3rem);border:1px solid #765ba5;border-radius:1.6rem;background:linear-gradient(120deg,#241739,#1c1639 70%,#30214d);position:relative;overflow:hidden}
+.hero p{color:var(--muted);margin-top:.65rem}
+.hero:after{content:"";position:absolute;inset:auto -3rem -6rem auto;width:15rem;height:15rem;border:1px solid #9673d877;border-radius:50%;box-shadow:0 0 0 1.4rem #9273d325,0 0 0 3rem #9273d319;pointer-events:none}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin-bottom:.85rem}
+button,input{font:inherit}
+button{color:var(--ink);background:#241c39;border:1px solid #685784;border-radius:.85rem;padding:.57rem .85rem;min-height:44px;font-weight:720;cursor:pointer}
+button:hover:not(:disabled){background:#392951;border-color:var(--violet)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav button[aria-pressed=true]{color:#150f25;background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+.panel{padding:clamp(1rem,3.8vw,2.25rem);min-height:24rem;border:1px solid #625180;border-top:3px solid var(--accent,var(--violet));border-radius:1.2rem;background:#1a142c}
+.panel p{margin-block:.65rem}
+.rule{color:var(--gold);font-weight:760;font-size:clamp(1.14rem,2.6vw,1.35rem)}
+.example,.question{padding:1rem;border-radius:.9rem;background:#292042;font-size:clamp(1.14rem,3.4vw,1.6rem);overflow-wrap:anywhere}
+mark{color:#140f1d;background:var(--gold);padding:.04em .23em;border-radius:.25em}
+.actions,.options,.bank{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.85rem}
+.primary{color:#141021;background:var(--accent,var(--mint));border-color:transparent}
+.primary:hover:not(:disabled){color:#fff}
+.options button{border-color:var(--accent);min-width:5.25rem}
+.progress{display:flex;align-items:center;gap:.75rem;color:var(--muted);margin:.7rem 0 1rem}
+progress{width:min(16rem,55%);height:.65rem;accent-color:var(--accent)}
+.feedback{min-height:2.5rem;color:var(--muted);font-weight:650}
+.feedback.good{color:var(--mint)}
+.feedback.retry{color:var(--gold)}
+.feedback.good:not(:empty){animation:pulse .3s ease-out}
+@keyframes pulse{from{transform:translateY(.2rem);opacity:.5}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+button[aria-pressed=true].picked,.option-right{background:#23644f;border-color:var(--mint)!important}
+button.option-wrong{border-color:var(--pink);color:var(--pink)}
+button:disabled{cursor:default}
+.scene{position:relative;isolation:isolate;width:min(22rem,100%);height:8.7rem;margin:1rem auto;border-radius:1rem;border:1px solid #765ba5;background:radial-gradient(ellipse at 50% 70%,#422665,#211632)}
+.tower,.token{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);line-height:1}
+.tower{font-size:2.8rem;z-index:2}
+.token{font-size:1.85rem;z-index:3;filter:drop-shadow(0 0 .4rem #ffd866)}
+.scene[data-relation="derrière"] .token{z-index:1}
+.scene[data-relation="devant"] .token{text-shadow:0 0 3px #090411}
+.clue{color:var(--muted)}
+.entry{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+input{background:#100c20;color:var(--ink);border:1px solid #8572aa;border-radius:.8rem;padding:.6rem .8rem;min-width:0;width:min(100%,17rem)}
+.bank span{padding:.32rem .63rem;background:#35254c;border-radius:.5rem;color:#f1ddff}
+details{margin-top:1.2rem}
+summary{cursor:pointer;color:var(--mint);font-weight:730}
+small{display:block;color:var(--muted);margin-top:1rem}
+[hidden]{display:none!important}
+@media(max-width:620px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button:first-child{grid-column:1/-1}.scene{height:8rem}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="ressources.html?o10=1#orthographe">← Français · Orthographe</a><span>CM2 · O10 · Dictée 10</span></header>
+<section class="hero"><h1>Les mots invariables</h1><p>Aliénor d’Aquitaine</p></section>
+<nav aria-label="Leçon et ateliers" id="nav"></nav>
+<section class="panel" id="panel" aria-labelledby="titre"></section>
+</main>
+<script>
+const chapters = [
+  ['La leçon','#c3a6ff'],
+  ['Transformation','#76f6cd'],
+  ['Le château','#ffdf72'],
+  ['Mots manquants','#ffa4da'],
+  ['Mots mélangés','#90d9ff']
+];
+const transforms = [
+  ['La messagère est [particulièrement] rapide.','Les messagères sont [particulièrement] rapides.'],
+  ['Le cheval avance [lentement].','Les chevaux avancent [lentement].'],
+  ['Le musicien joue [souvent].','Les musiciens jouent [souvent].'],
+  ['Une voyageuse est [déjà] prête.','Des voyageurs sont [déjà] prêts.'],
+  ['La reine est [très] heureuse.','Les reines sont [très] heureuses.'],
+  ['Le jeune cavalier regarde [partout].','Les jeunes cavaliers regardent [partout].']
+];
+const positions = ['à côté','derrière','devant','entre','au-dessus','au-dessous'];
+const scenes = [
+  ['au-dessus',[[50,64]],[50,24],'Le sceau est plus haut que la tour.'],
+  ['derrière',[[50,57]],[57,39],'La tour cache une partie du sceau.'],
+  ['entre',[[25,54],[75,54]],[50,54],'Il y a une tour de chaque côté du sceau.'],
+  ['au-dessous',[[50,36]],[50,75],'Le sceau est plus bas que la tour.'],
+  ['à côté',[[41,54]],[65,54],'Le sceau et la tour sont côte à côte.'],
+  ['devant',[[50,48]],[57,61],'Le sceau cache une partie de la tour.']
+];
+const missing = [
+  ['Aliénor fut [ ] reine de France, puis reine d’Angleterre.','d’abord',['partout','enfin'],'Il faut un mot qui indique ce qui se passe en premier.'],
+  ['Le cortège franchit le pont, [ ] il entre dans la cour.','puis',['dont','très'],'Il faut un mot qui annonce l’action suivante.'],
+  ['Les voyageurs aperçoivent [ ] le château après trois jours de marche.','enfin',['plutôt','même'],'Il faut un mot qui indique la fin d’une attente.'],
+  ['La reine a [ ] d’influence à la cour.','beaucoup',['très','déjà'],'Il faut un mot qui exprime une grande quantité et peut être suivi de « de ».'],
+  ['Ce cheval est [ ] rapide.','très',['beaucoup','dont'],'Il faut un mot qui renforce l’adjectif « rapide ».'],
+  ['Voici le château [ ] Aliénor a séjourné.','où',['dont','plus'],'Il faut un mot qui introduit une précision sur le lieu.'],
+  ['Voici le cheval [ ] le cavalier prend soin.','dont',['où','ainsi que'],'On prend soin de ce cheval. Cherche le mot qui reprend « de ce cheval ».'],
+  ['Il viendra avec nous, [ ] il restera au château.','ou',['où','beaucoup'],'Il faut un mot qui présente deux possibilités.']
+];
+const mixed = [
+  ['déjà','jàdé','Ce mot indique qu’une chose s’est produite avant le moment où l’on parle.'],
+  ['souvent','vousent','Ce mot signifie « de nombreuses fois ».'],
+  ['beaucoup','cobupeau','Ce mot indique une grande quantité.'],
+  ['peut-être','eêutt-pre','On l’emploie quand on hésite. Il y a un trait d’union.'],
+  ['d’abord','brodda’','Ce mot veut dire « en premier ». Il contient une apostrophe.'],
+  ['plutôt','tôtpul','Ce mot peut indiquer une préférence.'],
+  ['longtemps','gnotpeslm','Ce mot indique une longue durée.'],
+  ['d’accord','docdra’c','On le dit pour donner son accord. Il contient une apostrophe.']
+];
+const spelling = 'plutôt · très · ainsi que · d’abord · puis · aussi · bien · souvent · même · où · beaucoup · partout · enfin · plus · dont · peut-être · déjà';
+const panel = document.querySelector('#panel');
+const nav = document.querySelector('#nav');
+let chapter = 0, index = 0, first = 0, attempts = 0, solved = false;
+const lessons = [null,transforms,scenes,missing,mixed];
+const buttons = chapters.map(([label,accent],i) => {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.style.setProperty('--accent',accent);
+  button.onclick = () => open(i,true);
+  nav.append(button);
+  return button;
+});
+function heading(label) {
+  panel.innerHTML = '<h2 id="titre" tabindex="-1"></h2>';
+  panel.firstChild.textContent = label;
+}
+function example(text, highlighted) {
+  return text.replace(/\[([^\]]+)\]/g, (_,word) => highlighted ? '<mark>'+word+'</mark>' : word);
+}
+function open(i, focus) {
+  chapter = i;
+  index = first = 0;
+  panel.style.setProperty('--accent',chapters[i][1]);
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  if (i===0) showLesson();
+  else exercise();
+  if (focus) panel.firstChild.focus();
+}
+function showLesson() {
+  heading('Un mot qui garde son orthographe');
+  panel.insertAdjacentHTML('beforeend',`
+    <p class="rule">Un mot invariable s’écrit toujours de la même façon.</p>
+    <p>Il peut indiquer un lieu, un moment ou une manière. Il peut aussi relier des mots ou des idées.</p>
+    <div id="example" class="example" aria-live="polite">La reine avance <mark>lentement</mark>.</div>
+    <div class="actions"><button id="switch">Passe au pluriel</button></div>
+    <p>« La reine » et « avance » changent. « Lentement » garde la même orthographe.</p>
+    <p>Pour les écrire sans modèle, apprends les mots invariables par cœur.</p>
+    <details><summary>Les 17 mots invariables de la dictée 10</summary><div class="bank">${spelling.split(' · ').map(word=>'<span>'+word+'</span>').join('')}</div></details>
+    <div class="actions"><button class="primary" id="play">Commencer les ateliers</button></div>
+    <small>Leçon inspirée de la dictée 10, <cite>Dictées et histoire des arts · Voyage dans le temps</cite>, Retz.</small>`);
+  let plural = false;
+  panel.querySelector('#switch').onclick = event => {
+    plural = !plural;
+    panel.querySelector('#example').innerHTML = plural ? 'Les reines avancent <mark>lentement</mark>.' : 'La reine avance <mark>lentement</mark>.';
+    event.target.textContent = plural ? 'Reviens au singulier' : 'Passe au pluriel';
+  };
+  panel.querySelector('#play').onclick = () => open(1,true);
+}
+function exercise() {
+  attempts = 0;
+  solved = false;
+  const items = lessons[chapter];
+  heading(chapters[chapter][0]);
+  panel.insertAdjacentHTML('beforeend',`
+    <div class="progress"><span>Défi ${index+1} sur ${items.length}</span><progress aria-label="Défis réussis" value="${index}" max="${items.length}"></progress></div>
+    <div id="activity"></div>
+    <p id="feedback" class="feedback" role="status"></p>
+    <button id="next" class="primary" type="button" hidden>${index+1===items.length?'Voir mon bilan':'Défi suivant'}</button>`);
+  panel.querySelector('#next').onclick = () => {
+    index++;
+    if (index===items.length) finish();
+    else exercise();
+    panel.firstChild.focus();
+  };
+  const host = panel.querySelector('#activity');
+  const item = items[index];
+  if (chapter===1) wordChange(host,item);
+  if (chapter===2) castle(host,item);
+  if (chapter===3) phraseGap(host,item);
+  if (chapter===4) anagram(host,item);
+}
+function respond(correct,why,hint) {
+  if (solved) return;
+  const feedback = panel.querySelector('#feedback');
+  attempts++;
+  if (!correct) {
+    feedback.className = 'feedback retry';
+    feedback.textContent = 'Réessaie. '+hint;
+    return;
+  }
+  solved = true;
+  if (attempts===1) first++;
+  feedback.className = 'feedback good';
+  feedback.textContent = '✦ Bravo ! '+why;
+  panel.querySelector('progress').value = index+1;
+  panel.querySelectorAll('#activity button, #activity input').forEach(button=>button.disabled=true);
+  const next = panel.querySelector('#next');
+  next.hidden = false;
+  next.focus();
+}
+function choices(host,words,select) {
+  const row = document.createElement('div');
+  row.className = 'options';
+  words.forEach(word=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = word;
+    button.onclick = () => select(word,button);
+    row.append(button);
+  });
+  host.append(row);
+}
+function wordChange(host,[before,after]) {
+  const word = before.match(/\[([^\]]+)\]/)[1];
+  host.innerHTML = '<p>La phrase passe au pluriel. Parmi les mots proposés, touche celui qui garde la même orthographe.</p><div class="question">'+example(before,false)+'<br>'+example(after,false)+'</div>';
+  const original = before.replaceAll(/[\[\]]|[.]/g,'').split(' ');
+  const changed = after.replaceAll(/[\[\]]|[.]/g,'').split(' ');
+  const distractors = original.filter(term=>!changed.includes(term)).slice(-3);
+  const options = [...distractors];
+  options.splice(index% (options.length+1),0,word);
+  choices(host,options,(answer,button)=>{
+    const correct = answer===word;
+    button.classList.add(correct?'option-right':'option-wrong');
+    if(correct) host.querySelector('.question').innerHTML = example(before,true)+'<br>'+example(after,true);
+    respond(correct,'« '+word+' » garde exactement la même orthographe.','Compare les deux phrases, mot par mot.');
+  });
+}
+function castle(host,[relation,towers,token,hint]) {
+  host.innerHTML = '<p>Où est le sceau doré ? Choisis le mot ou groupe de mots qui décrit sa position.</p>';
+  const scene = document.createElement('div');
+  scene.className = 'scene';
+  scene.dataset.relation = relation;
+  scene.setAttribute('role','img');
+  scene.setAttribute('aria-label',hint);
+  [...towers.map(coords=>[coords,'tower','🏰']),[token,'token','🔶']].forEach(([[x,y],name,icon])=>{
+    const shape = document.createElement('span');
+    shape.className = name;
+    shape.textContent = icon;
+    shape.style.setProperty('--x',x+'%');
+    shape.style.setProperty('--y',y+'%');
+    scene.append(shape);
+  });
+  host.append(scene);
+  const clue = document.createElement('details');
+  clue.innerHTML = '<summary>Lire l’indice du dessin</summary><p class="clue">'+hint+'</p>';
+  host.append(clue);
+  choices(host,positions,(answer,button)=>{
+    const correct = answer===relation;
+    button.classList.add(correct?'option-right':'option-wrong');
+    const location = relation==='entre' ? 'les deux tours' : ['devant','derrière'].includes(relation) ? 'la tour' : 'de la tour';
+    respond(correct,'Le sceau se trouve '+relation+' '+location+'.',hint);
+  });
+}
+function phraseGap(host,[phrase,word,options,hint]) {
+  host.innerHTML = '<p>Choisis le mot invariable qui complète la phrase.</p><p class="question"></p>';
+  const line = host.querySelector('.question');
+  line.textContent = phrase.replace('[ ]','…');
+  const answers = [...options];
+  answers.splice(index%3,0,word);
+  choices(host,answers,(answer,button)=>{
+    const correct = answer===word;
+    button.classList.add(correct?'option-right':'option-wrong');
+    if (correct) line.innerHTML = example(phrase.replace('[ ]','['+word+']'),true);
+    respond(correct,word==='où'?'« Où » désigne ici un lieu.':word==='ou'?'« Ou » sans accent propose un choix.':'« '+word+' » complète la phrase.',hint);
+  });
+}
+const normalize = text => text.trim().normalize('NFC').toLocaleLowerCase('fr').replaceAll(/[’‘]/g,"'").replaceAll(/[‐‑–]/g,'-');
+function anagram(host,[word,scrambled,hint]) {
+  host.innerHTML = '<p>Remets les lettres dans l’ordre et écris le mot. Pense aux accents, aux apostrophes et aux traits d’union.</p><p class="question"></p><form class="entry"><input aria-label="Mot reconstitué" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit">Vérifier</button></form>';
+  host.querySelector('.question').textContent = scrambled;
+  const input = host.querySelector('input');
+  host.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    const correct = normalize(input.value)===normalize(word);
+    respond(correct,'Le mot s’écrit « '+word+' ».',hint);
+    if (!correct) input.select();
+  };
+  const clue = document.createElement('details');
+  clue.innerHTML = '<summary>Afficher un indice</summary><p class="clue">'+hint+'</p>';
+  host.append(clue);
+}
+function finish() {
+  heading('Atelier terminé !');
+  const total = lessons[chapter].length;
+  panel.insertAdjacentHTML('beforeend','<p class="rule">✦ '+total+' défis réussis</p><p>'+first+' sur '+total+' du premier coup.</p><div class="actions"><button id="replay">Rejouer</button><button class="primary" id="continue">'+(chapter===4?'Revoir la leçon':'Atelier suivant')+'</button></div>');
+  panel.querySelector('#replay').onclick = () => open(chapter,true);
+  panel.querySelector('#continue').onclick = () => open(chapter===4?0:chapter+1,true);
+}
+open(0,false);
+</script>
+<script src="site-tracking.js" defer data-zm-student-only></script>
+</body>
+</html>
