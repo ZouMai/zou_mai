@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>G5 · Les compléments circonstanciels</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1222;color:#f5f7ff;font:clamp(18px,2.4vw,27px)/1.45 system-ui,sans-serif}main{max-width:1220px;margin:auto;padding:clamp(18px,4vw,55px)}header,nav,.actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}header{justify-content:space-between}h1{font-size:clamp(32px,5.5vw,68px);line-height:1.04;margin:.4em 0 .55em}h2{font-size:clamp(25px,3.8vw,46px);margin:0 0 .45em}p{margin:.65em 0}.meta{color:#9ffbe7;font-weight:750}.panel{margin-top:1rem;background:#141f35;border:1px solid #405274;border-radius:22px;padding:clamp(16px,3.5vw,40px)}button{font:inherit;color:inherit;background:#253554;border:2px solid #61769d;border-radius:12px;padding:.35em .65em;cursor:pointer;min-height:44px}button:hover,button[aria-pressed=true]{background:#344a72}button[aria-pressed=true]{border-color:#9ffbe7}button:focus-visible,summary:focus-visible{outline:3px solid #ffe38b;outline-offset:3px}.phrase{font-size:clamp(24px,3.6vw,46px);font-weight:760;margin:.7em 0}.phrase button{margin:.15em .1em .15em 0}.s{color:#a7cdff}.v,.o{color:#ffc792}.c{color:#9ffbe7}.focus{color:#ffe38b;text-decoration:underline;text-underline-offset:.2em}.feedback{min-height:2em;border-left:4px solid #9ffbe7;padding-left:.6em}.muted{color:#bdcbe5}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.3em;border-bottom:1px solid #53688d}summary{cursor:pointer;color:#9ffbe7}button[hidden]{display:none}
+
+body{background:radial-gradient(ellipse at 10% 0%,#2b1c50 0%,transparent 55%),#0b1222}
+h1{color:#f6cbff}header a{color:#9ffbe7;text-underline-offset:.2em}
+nav button:nth-child(2){border-color:#a7cdff}nav button:nth-child(3){border-color:#ffc792}
+nav button:nth-child(4){border-color:#9ffbe7}nav button:nth-child(5){border-color:#f6cbff}
+nav button[aria-pressed=true]{background:#e5eaff;color:#151c32}
+#choices button:nth-child(1){border-color:#76dfcc}
+#choices button:nth-child(2){border-color:#f5ae83}
+#choices button:nth-child(3){border-color:#e1aaff}
+@media(max-width:480px){th,td{font-size:.87em;overflow-wrap:anywhere}}
+</style></head>
+<body><main><header><a href="ressources.html#grammaire">Français · Grammaire</a><span class="meta">Grammaire · CM2 · G5</span><button id="full" type="button" aria-pressed="false">Plein écran</button></header>
+<h1>Les compléments circonstanciels</h1>
+<nav aria-label="Étapes de la leçon" id="nav"></nav>
+<section id="panel" class="panel" aria-labelledby="titre"></section>
+</main><script>
+const tabs=['Découvrir','1. Sujet et GV','2. Objet ou circonstance','3. Lieu, temps, cause','4. Nature du CC','À retenir'];
+const panel=document.querySelector('#panel');
+const nav=document.querySelector('#nav');
+const navButtons=tabs.map((label,index)=>{
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.onclick=()=>openStep(index,true);
+  nav.append(button);
+  return button;
+});
+const full=document.querySelector('#full');
+full.hidden=!document.documentElement.requestFullscreen;
+full.onclick=async()=>{
+  try{
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{
+    full.textContent='Plein écran indisponible';
+  }
+};
+document.addEventListener('fullscreenchange',()=>{
+  const active=Boolean(document.fullscreenElement);
+  full.setAttribute('aria-pressed',active);
+  full.textContent=active?'Quitter le plein écran':'Plein écran';
+});
+const recall=[
+  {parts:['Après le déjeuner','les élèves','installent les échiquiers'],subject:1,verb:2,verbExplain:'Le verbe « installent » et son complément « les échiquiers » forment le groupe verbal.'},
+  {parts:['La gardienne','ferme la porte','à cause du vent'],subject:0,verb:1,verbExplain:'Le verbe « ferme » et son complément « la porte » forment le groupe verbal.'}
+];
+const object=[
+  {parts:['Dans la cour,','Lina','observe','les hirondelles','.'],target:3,answer:'Objet',why:'Lina les observe. « Les hirondelles » complète le verbe « observe » et fait partie du groupe verbal.'},
+  {parts:['Lina','observe les hirondelles','dans la cour','.'],target:2,answer:'Circonstanciel',why:'Où Lina observe-t-elle les hirondelles ? Dans la cour. On peut déplacer ce groupe en tête de phrase.'},
+  {parts:['Ce matin,','les élèves','parlent','de la sortie','.'],target:3,answer:'Objet',why:'Les élèves en parlent. « De la sortie » complète le verbe « parlent » et fait partie du groupe verbal.'},
+  {parts:['Les élèves','reportent la sortie','à cause de la pluie','.'],target:2,answer:'Circonstanciel',why:'Pourquoi la reportent-ils ? À cause de la pluie. On peut dire « À cause de la pluie, les élèves reportent la sortie. »'}
+];
+const classify=[
+  {parts:['Dans le gymnase,','la classe','installe le matériel','.'],targets:[[0,'Lieu','Où la classe installe-t-elle le matériel ? Dans le gymnase.']]},
+  {parts:['Ce matin,','le match','a été annulé','à cause du gel','.'],targets:[[0,'Temps','Quand le match a-t-il été annulé ? Ce matin.'],[3,'Cause','Pourquoi le match a-t-il été annulé ? À cause du gel.']]},
+  {parts:['À cause de la chaleur,','nous','lirons des histoires','sous le préau','après le déjeuner','.'],targets:[[0,'Cause','Pourquoi lirons-nous sous le préau ? À cause de la chaleur.'],[3,'Lieu','Où lirons-nous ? Sous le préau.'],[4,'Temps','Quand lirons-nous ? Après le déjeuner.']]}
+];
+const nature=[
+  {parts:['Ce matin,','les élèves','installent les échiquiers','.'],target:0,answer:0,why:'« Ce matin » est un groupe nominal (déterminant « ce » et nom « matin »). Sa fonction est complément circonstanciel de temps.'},
+  {parts:['Les élèves','installent les échiquiers','après le déjeuner','.'],target:2,answer:1,why:'« Après le déjeuner » est un groupe nominal prépositionnel (préposition « après » et groupe nominal « le déjeuner »). Sa fonction est complément circonstanciel de temps.'},
+  {parts:['Hier,','les élèves','ont installé les échiquiers','.'],target:0,answer:2,why:'« Hier » est un adverbe. Sa fonction est complément circonstanciel de temps.'}
+];
+function renderPhrase(parts,target,marks={}){
+  return parts.map((part,index)=>{
+    const style=index===target?'focus':marks[index];
+    const word=style?'<span class="'+style+'">'+part+'</span>':part;
+    return (index && part!=='.'?' ':'')+word;
+  }).join('');
+}
+function frame(title,body){
+  panel.innerHTML='<h2 id="titre" tabindex="-1">'+title+'</h2>'+body;
+}
+function discover(){
+  frame('Même action, trois façons de lire la phrase',
+    '<p class="phrase" id="demo"></p><div class="actions" id="moves"></div><p id="demoNote" class="feedback" aria-live="polite"></p>'+
+    '<p><strong class="o">« Les échiquiers »</strong> est le complément d’objet du verbe « installent ». Il fait partie du <strong>groupe verbal</strong> et peut être repris par un pronom. <em>Les élèves les installent.</em></p>');
+  const moves=[
+    ['Phrase de départ','<span class="s">Les élèves</span> <span class="v">installent les échiquiers</span> <span class="c">après le déjeuner</span>.','« Après le déjeuner » précise quand les élèves installent les échiquiers.'],
+    ['Déplacer le CC','<span class="c">Après le déjeuner</span>, <span class="s">les élèves</span> <span class="v">installent les échiquiers</span>.','Le complément circonstanciel passe au début. La phrase garde la précision de temps.'],
+    ['Supprimer le CC','<span class="s">Les élèves</span> <span class="v">installent les échiquiers</span>.','La phrase reste correcte. La précision de temps disparaît.']
+  ];
+  const buttons=moves.map(([label,phrase,note],index)=>{
+    const button=document.createElement('button');
+    button.textContent=label;
+    button.onclick=()=>{
+      document.querySelector('#demo').innerHTML=phrase;
+      document.querySelector('#demoNote').textContent=note;
+      buttons.forEach((item,i)=>item.setAttribute('aria-pressed',i===index));
+    };
+    document.querySelector('#moves').append(button);
+    return button;
+  });
+  buttons[0].click();
+}
+function exercise(step){
+  let index=0, part=0;
+  const items=[recall,object,classify,nature][step-1];
+  function show(moveFocus=false){
+    const item=items[index];
+    let question,phrase,options,answer,why;
+    if(step===1){
+      question=part?'Clique sur le groupe verbal.':'Clique sur le groupe sujet.';
+      phrase='';
+      options=item.parts;
+      answer=part?item.verb:item.subject;
+      why=part?item.verbExplain:'« '+item.parts[answer]+' » commande l’accord du verbe.';
+    }else if(step===2){
+      question='Le groupe souligné est-il un complément d’objet ou un complément circonstanciel ?';
+      phrase=renderPhrase(item.parts,item.target);
+      options=['Objet','Circonstanciel'];
+      answer=options.indexOf(item.answer);
+      why=item.why;
+    }else if(step===4){
+      question='Quelle est la nature du complément circonstanciel souligné ?';
+      phrase=renderPhrase(item.parts,item.target);
+      options=['Groupe nominal','Groupe nominal prépositionnel','Adverbe'];
+      answer=item.answer;
+      why=item.why;
+    }else{
+      question='Quelle précision apporte le complément circonstanciel souligné ?';
+      const [target,type,explanation]=item.targets[part];
+      phrase=renderPhrase(item.parts,target);
+      options=['Lieu','Temps','Cause'];
+      answer=options.indexOf(type);
+      why=explanation;
+    }
+    frame(tabs[step],(step===4?'<p>La <strong>nature</strong> indique ce que le groupe est. La <strong>fonction</strong> indique son rôle dans la phrase.</p>':'')+'<p class="muted">Phrase '+(index+1)+' sur '+items.length+'</p><p id="question" tabindex="-1"><strong>'+question+'</strong></p><div class="phrase" id="phrase">'+phrase+'</div><div class="actions" id="choices"></div><p class="feedback" id="feedback" role="status">Choisis une réponse.</p><button id="next" hidden></button>');
+    const choices=document.querySelector(step===1?'#phrase':'#choices');
+    if(step===1) choices.setAttribute('aria-label','Groupes de la phrase');
+    const next=document.querySelector('#next');
+    const partCount=step===1?2:step===3?item.targets.length:1;
+    const final=index===items.length-1 && part===partCount-1;
+    next.textContent=final?'Terminer':part<partCount-1?'Suite de la phrase':'Phrase suivante';
+    options.forEach((option,i)=>{
+      const button=document.createElement('button');
+      button.textContent=option;
+      button.onclick=()=>{
+        const feedback=document.querySelector('#feedback');
+        if(i!==answer){
+          feedback.textContent=step===1?(part?'Repère le verbe conjugué et le groupe qui va avec lui.':'Cherche qui fait l’action et quel groupe commande l’accord.') : step===2?'Essaie de déplacer le groupe. Vérifie aussi s’il complète directement le verbe ou s’il peut être repris par un pronom.' : step===4?'Observe la forme du groupe. Vois-tu un nom avec son déterminant, une préposition suivie d’un groupe nominal ou un adverbe ?' : 'Pose les trois questions. Où ? Quand ? Pourquoi ?';
+          return;
+        }
+        feedback.textContent='Exact. '+why;
+        Array.from(choices.children).forEach(choice=>choice.disabled=true);
+        button.classList.add('focus');
+        next.hidden=false;
+        next.focus();
+      };
+      choices.append(button);
+    });
+    next.onclick=()=>{
+      if(final){
+        frame(tabs[step],'<p>Activité terminée.</p><div class="actions"><button id="restart">Rejouer</button><button id="continue">Étape suivante</button></div>');
+        document.querySelector('#restart').onclick=()=>exercise(step);
+        document.querySelector('#continue').onclick=()=>openStep(step+1,true);
+        document.querySelector('#titre').focus();
+      }else{
+        part++;
+        if(part===partCount){index++;part=0;}
+        show(true);
+      }
+    };
+    if(moveFocus) document.querySelector('#question').focus();
+  }
+  show();
+}
+function summary(){
+  frame('Trace écrite',
+    '<p>Je repère le <strong>verbe conjugué</strong>, puis le <strong class="s">groupe sujet</strong> et le <strong class="v">groupe verbal</strong>. Le complément d’objet complète le verbe et fait partie du groupe verbal.</p>'+
+    '<p>Le <strong class="c">complément circonstanciel (CC)</strong> donne une précision sur l’action. En général, je peux le déplacer ou le supprimer.</p>'+
+    '<table><thead><tr><th scope="col">Il précise</th><th scope="col">Je demande</th><th scope="col">Exemple</th></tr></thead><tbody><tr><td>Le lieu</td><td>Où ?</td><td>sous le préau</td></tr><tr><td>Le temps</td><td>Quand ?</td><td>ce matin</td></tr><tr><td>La cause</td><td>Pourquoi ?</td><td>à cause du vent</td></tr></tbody></table>'+
+    '<p class="phrase"><span class="c">Ce matin</span>, <span class="s">les élèves</span> <span class="v">lisent un roman</span> <span class="c">sous le préau</span>.</p><p>Une phrase peut contenir plusieurs compléments circonstanciels.</p><p>Un CC peut avoir différentes <strong>natures</strong>. <em>Ce matin</em> est un groupe nominal, <em>après le déjeuner</em> est un groupe nominal prépositionnel et <em>hier</em> est un adverbe. Les trois ont ici la même <strong>fonction</strong> de CC de temps.</p>');
+}
+function openStep(step,focus=false){
+  navButtons.forEach((button,index)=>button.setAttribute('aria-pressed',index===step));
+  if(step===0) discover();
+  else if(step===5) summary();
+  else exercise(step);
+  if(focus) document.querySelector('#titre').focus();
+}
+openStep(0);
+</script><script src="site-tracking.js" defer></script></body></html>
