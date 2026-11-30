@@ -24,14 +24,14 @@ nav button[aria-pressed=true]{background:#e5eaff;color:#151c32}
 .marker-tools button{color:var(--group-ink,#f5f7ff);border-color:var(--group-edge,#879ac2);background:var(--group-fill,#253554);font-size:clamp(16px,1.8vw,22px)}
 .marker-tools button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
 .marker-line{line-height:1.75;padding:.65em .55em;background:#eef3ff;color:#15223c;border-radius:16px}
-.marker-line .word-ink{display:inline;box-decoration-break:clone;vertical-align:baseline;min-height:44px;font:inherit;color:inherit;background:transparent;border:0;border-bottom:3px dotted #8998b4;border-radius:.2em;padding:0 .075em;line-height:1.25}
-.marker-line .word-ink:is(.s,.v,.c){color:inherit;border:0;border-bottom:3px solid var(--group-edge);background-color:var(--paper-ink)}
-.marker-line .s{--paper-ink:#a9d8ff;--group-edge:#2876c8}
-.marker-line .v{--paper-ink:#ffb5bd;--group-edge:#bd3348}
-.marker-line .c{--paper-ink:#aaedbd;--group-edge:#278550}
+.marker-line .word-ink{display:inline-block;vertical-align:baseline;min-height:44px;font:inherit;color:#15223c;background:#fff;border:1px solid #aebbd2;border-radius:.28em;padding:.1em .14em;line-height:1.2;box-shadow:none}
+.marker-line .word-ink[data-ink]{background:var(--paper-ink);color:#15223c;border:2px solid var(--group-edge);box-shadow:none;padding:calc(.1em - 1px) calc(.14em - 1px)}
+.marker-line :is(.s,.v,.c){color:#15223c;background:var(--paper-ink)}
+.marker-line .s,.marker-line [data-ink=s]{--paper-ink:#8acbff;--group-edge:#2876c8}
+.marker-line .v,.marker-line [data-ink=v]{--paper-ink:#ffa0ac;--group-edge:#bd3348}
+.marker-line .c,.marker-line [data-ink=c]{--paper-ink:#89e49f;--group-edge:#278550}
 .marker-line .word-ink:hover,.marker-line .word-ink:focus-visible{outline:2px solid #253b66;outline-offset:1px}
 .marker-line .word-ink[aria-invalid=true]{outline:2px dashed #7b4900;outline-offset:2px}
-.marker-line .word-ink:disabled{opacity:1;cursor:default}
 </style></head>
 <body><main><header><a href="ressources.html#grammaire">Français · Grammaire</a><span class="meta">Grammaire · CM2 · G5</span><button id="full" type="button" aria-pressed="false">Plein écran</button></header>
 <h1>Les compléments circonstanciels</h1>
@@ -68,18 +68,26 @@ const groupLabels={s:'Groupe sujet',v:'Groupe verbal',c:'Complément circonstanc
 const groupSentences=[
   {parts:['Après le déjeuner,','les élèves','installent les échiquiers.'],groups:['c','s','v'],why:'Le groupe verbal contient le verbe « installent » et son complément d’objet « les échiquiers ». « Après le déjeuner » indique quand les élèves installent les échiquiers.'},
   {parts:['La gardienne','ferme la porte','à cause du vent.'],groups:['s','v','c'],why:'« La gardienne » commande l’accord du verbe « ferme ». « À cause du vent » précise pourquoi elle ferme la porte.'},
-  {parts:['Dans la cour,','Lina et Sami','observent les hirondelles.'],groups:['c','s','v'],why:'« Lina et Sami » commande l’accord du verbe « observent ». « Dans la cour » indique où ils observent les hirondelles.'}
+  {parts:['Dans la cour,','Lina et Sami','observent les hirondelles.'],groups:['c','s','v'],why:'« Lina et Sami » commande l’accord du verbe « observent ». « Dans la cour » indique où ils observent les hirondelles.'},
+  {parts:['Le mercredi,','Maï','lit des bandes dessinées','à la bibliothèque.'],groups:['c','s','v','c'],why:'« Le mercredi » indique le temps et « à la bibliothèque » indique le lieu.'},
+  {parts:['Les jardiniers','protègent les jeunes plants','avant la nuit','à cause du gel.'],groups:['s','v','c','c'],why:'« Avant la nuit » indique le temps et « à cause du gel » indique la cause.'},
+  {parts:['À cause du vent,','les enfants','dessinent des cerfs-volants','sous le préau','cet après-midi.'],groups:['c','s','v','c','c'],why:'Les trois compléments précisent pourquoi, où et quand les enfants dessinent.'}
 ];
 const object=[
   {parts:['Dans la cour,','Lina','observe','les hirondelles','.'],target:3,groups:['c','s','v','v'],answer:'Objet',why:'Lina les observe. « Les hirondelles » complète le verbe « observe » et fait partie du groupe verbal.'},
   {parts:['Lina','observe les hirondelles','dans la cour','.'],target:2,groups:['s','v','c'],answer:'Circonstanciel',why:'Où Lina observe-t-elle les hirondelles ? Dans la cour. On peut déplacer ce groupe en tête de phrase.'},
   {parts:['Ce matin,','les élèves','parlent','de la sortie','.'],target:3,groups:['c','s','v','v'],answer:'Objet',why:'Les élèves en parlent. « De la sortie » complète le verbe « parlent » et fait partie du groupe verbal.'},
-  {parts:['Les élèves','reportent la sortie','à cause de la pluie','.'],target:2,groups:['s','v','c'],answer:'Circonstanciel',why:'Pourquoi la reportent-ils ? À cause de la pluie. On peut dire « À cause de la pluie, les élèves reportent la sortie. »'}
+  {parts:['Les élèves','reportent la sortie','à cause de la pluie','.'],target:2,groups:['s','v','c'],answer:'Circonstanciel',why:'Pourquoi la reportent-ils ? À cause de la pluie. On peut dire « À cause de la pluie, les élèves reportent la sortie. »'},
+  {parts:['Après le goûter,','Maï','téléphone','à sa grand-mère','dans le salon','.'],target:3,groups:['c','s','v','v','c'],answer:'Objet',why:'Maï lui téléphone. « À sa grand-mère » complète le verbe « téléphone ». Le temps est précisé par « après le goûter » et le lieu par « dans le salon ».'},
+  {parts:['Ce matin,','les élèves','ont répété leur chanson','sous le préau','à cause de la pluie','.'],target:3,groups:['c','s','v','c','c'],answer:'Circonstanciel',why:'Où les élèves ont-ils répété leur chanson ? Sous le préau. Ce groupe indique le lieu. On peut le supprimer et garder « Ce matin, les élèves ont répété leur chanson à cause de la pluie. »'}
 ];
 const classify=[
   {parts:['Dans le gymnase,','la classe','installe le matériel','.'],groups:['c','s','v'],targets:[[0,'Lieu','Où la classe installe-t-elle le matériel ? Dans le gymnase.']]},
   {parts:['Ce matin,','le match','a été annulé','à cause du gel','.'],groups:['c','s','v','c'],targets:[[0,'Temps','Quand le match a-t-il été annulé ? Ce matin.'],[3,'Cause','Pourquoi le match a-t-il été annulé ? À cause du gel.']]},
-  {parts:['À cause de la chaleur,','nous','lirons des histoires','sous le préau','après le déjeuner','.'],groups:['c','s','v','c','c'],targets:[[0,'Cause','Pourquoi lirons-nous sous le préau ? À cause de la chaleur.'],[3,'Lieu','Où lirons-nous ? Sous le préau.'],[4,'Temps','Quand lirons-nous ? Après le déjeuner.']]}
+  {parts:['À cause de la chaleur,','nous','lirons des histoires','sous le préau','après le déjeuner','.'],groups:['c','s','v','c','c'],targets:[[0,'Cause','Pourquoi lirons-nous sous le préau ? À cause de la chaleur.'],[3,'Lieu','Où lirons-nous ? Sous le préau.'],[4,'Temps','Quand lirons-nous ? Après le déjeuner.']]},
+  {parts:['Le mercredi,','Maï','lit des bandes dessinées','à la bibliothèque','.'],groups:['c','s','v','c'],targets:[[0,'Temps','Quand Maï lit-elle des bandes dessinées ? Le mercredi.'],[3,'Lieu','Où Maï lit-elle des bandes dessinées ? À la bibliothèque.']]},
+  {parts:['À cause du brouillard,','le car','roule lentement','.'],groups:['c','s','v'],targets:[[0,'Cause','Pourquoi le car roule-t-il lentement ? À cause du brouillard.']]},
+  {parts:['Les familles','se rassemblent','devant l’école','à huit heures','.'],groups:['s','v','c','c'],targets:[[2,'Lieu','Où les familles se rassemblent-elles ? Devant l’école.'],[3,'Temps','Quand les familles se rassemblent-elles ? À huit heures.']]}
 ];
 const nature=[
   {parts:['Ce matin,','les élèves','installent les échiquiers','.'],target:0,groups:['c','s','v'],answer:0,why:'« Ce matin » est un groupe nominal (déterminant « ce » et nom « matin »). Sa fonction est complément circonstanciel de temps.'},
@@ -134,22 +142,22 @@ function identifyGroups(index=0,moveFocus=false){
   const item=groupSentences[index];
   const words=item.parts.flatMap((part,i)=>part.split(' ').map(text=>({text,group:item.groups[i]})));
   frame(tabs[1],'<p class="muted">Phrase '+(index+1)+' sur '+groupSentences.length+'</p>'+
-    '<p id="question" tabindex="-1"><strong>Surligne les mots de la phrase.</strong><br>Choisis un surligneur, puis touche tous les mots du groupe. Change de couleur pour le groupe suivant.</p>'+
+    '<p id="question" tabindex="-1"><strong>Surligne les mots de la phrase.</strong><br>Choisis une couleur, puis touche chaque mot à surligner. Utilise le vert pour chaque complément circonstanciel. Une phrase peut en contenir plusieurs.</p>'+
     '<div class="marker-tools" id="markers" role="group" aria-label="Surligneurs"></div>'+
     '<div class="phrase marker-line" id="markerLine" role="group" aria-label="Phrase à surligner"></div>'+
-    '<p class="feedback" id="feedback" role="status">Choisis un surligneur pour commencer.</p>'+
+    '<p class="feedback" id="feedback" role="status">Essaie le surligneur vert. Touche les mots qui précisent où, quand ou pourquoi.</p>'+
     '<div class="actions"><button id="checkGroups">Vérifier la phrase</button><button id="nextGroup" hidden></button></div>');
   const markers=document.querySelector('#markers');
   const line=document.querySelector('#markerLine');
   const feedback=document.querySelector('#feedback');
   const check=document.querySelector('#checkGroups');
   const next=document.querySelector('#nextGroup');
-  let ink=null;
+  let ink='c';
   const tools=Object.entries({...groupLabels,erase:'Gomme'}).map(([key,label])=>{
     const button=document.createElement('button');
     button.className=key;
     button.textContent=label;
-    button.setAttribute('aria-pressed','false');
+    button.setAttribute('aria-pressed',String(key===ink));
     button.onclick=()=>{
       ink=key;
       tools.forEach(tool=>tool.button.setAttribute('aria-pressed',String(tool.key===ink)));
@@ -166,13 +174,9 @@ function identifyGroups(index=0,moveFocus=false){
     button.textContent=word;
     const mark={button,group,color:''};
     button.onclick=()=>{
-      if(!ink){
-        feedback.textContent='Choisis d’abord un surligneur.';
-        tools[0].button.focus();
-        return;
-      }
       mark.color=ink==='erase'?'':ink;
-      button.className='word-ink'+(mark.color?' '+mark.color:'');
+      if(mark.color) button.dataset.ink=mark.color;
+      else delete button.dataset.ink;
       button.setAttribute('aria-label',mark.color?word+' · '+groupLabels[mark.color]:word);
       button.removeAttribute('aria-invalid');
     };
@@ -190,9 +194,9 @@ function identifyGroups(index=0,moveFocus=false){
       wrong[0].button.focus();
       return;
     }
-    marked.forEach(mark=>mark.button.disabled=true);
+    line.innerHTML=renderPhrase(item.parts,null,item.groups);
     tools.forEach(tool=>tool.button.disabled=true);
-    feedback.textContent='Les trois groupes sont bien surlignés. '+item.why;
+    feedback.textContent='La phrase est bien surlignée. '+item.why;
     check.hidden=true;
     next.hidden=false;
     next.focus();
