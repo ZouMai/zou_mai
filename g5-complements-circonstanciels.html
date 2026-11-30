@@ -20,22 +20,25 @@ nav button[aria-pressed=true]{background:#e5eaff;color:#151c32}
 #choices button:nth-child(3){border-color:#e1aaff}
 @media(max-width:480px){th,td{font-size:.87em;overflow-wrap:anywhere}}
 
-.group-exercise{display:flex;flex-wrap:wrap;gap:.65rem;align-items:flex-start;margin:1rem 0}
-.group-choice{display:grid;gap:.35rem;flex:0 1 auto;min-width:0;max-width:100%;padding:.55rem .7rem;border:2px solid #61769d;border-radius:12px;background:#1f2c47}
-.group-choice strong{font-size:clamp(20px,3vw,34px);line-height:1.2}
-.group-choice select{width:100%;min-height:44px;font:inherit;font-size:clamp(16px,1.8vw,22px);color:#f5f7ff;background:#152039;border:1px solid #879ac2;border-radius:8px;padding:.3em}
-.group-choice select:focus-visible{outline:3px solid #ffe38b;outline-offset:2px}
-.group-choice [aria-invalid=true]{border:2px solid #ffe38b}
-.group-choice small{font-size:.72em;color:#ffe38b}
-.group-choice:is(.s,.v,.c){background:var(--group-fill);border-color:var(--group-edge)}
-.group-result{font-size:.72em;font-weight:700}
+.marker-tools{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+.marker-tools button{color:var(--group-ink,#f5f7ff);border-color:var(--group-edge,#879ac2);background:var(--group-fill,#253554);font-size:clamp(16px,1.8vw,22px)}
+.marker-tools button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
+.marker-line{line-height:1.75;padding:.65em .55em;background:#eef3ff;color:#15223c;border-radius:16px}
+.marker-line .word-ink{display:inline;box-decoration-break:clone;vertical-align:baseline;min-height:44px;font:inherit;color:inherit;background:transparent;border:0;border-bottom:3px dotted #8998b4;border-radius:.2em;padding:0 .075em;line-height:1.25}
+.marker-line .word-ink:is(.s,.v,.c){color:inherit;border:0;border-bottom:3px solid var(--group-edge);background-color:var(--paper-ink)}
+.marker-line .s{--paper-ink:#a9d8ff;--group-edge:#2876c8}
+.marker-line .v{--paper-ink:#ffb5bd;--group-edge:#bd3348}
+.marker-line .c{--paper-ink:#aaedbd;--group-edge:#278550}
+.marker-line .word-ink:hover,.marker-line .word-ink:focus-visible{outline:2px solid #253b66;outline-offset:1px}
+.marker-line .word-ink[aria-invalid=true]{outline:2px dashed #7b4900;outline-offset:2px}
+.marker-line .word-ink:disabled{opacity:1;cursor:default}
 </style></head>
 <body><main><header><a href="ressources.html#grammaire">Français · Grammaire</a><span class="meta">Grammaire · CM2 · G5</span><button id="full" type="button" aria-pressed="false">Plein écran</button></header>
 <h1>Les compléments circonstanciels</h1>
 <nav aria-label="Étapes de la leçon" id="nav"></nav>
 <section id="panel" class="panel" aria-labelledby="titre"></section>
 </main><script>
-const tabs=['Découvrir','1. Les groupes de la phrase','2. Objet ou circonstance','3. Lieu, temps, cause','4. Nature du CC','À retenir'];
+const tabs=['Découvrir','1. Surligne les groupes','2. Objet ou circonstance','3. Lieu, temps, cause','4. Nature du CC','À retenir'];
 const panel=document.querySelector('#panel');
 const nav=document.querySelector('#nav');
 const navButtons=tabs.map((label,index)=>{
@@ -129,64 +132,67 @@ function discover(){
 }
 function identifyGroups(index=0,moveFocus=false){
   const item=groupSentences[index];
-  frame(tabs[1],legend+'<p class="muted">Phrase '+(index+1)+' sur '+groupSentences.length+'</p>'+
-    '<p id="question" tabindex="-1"><strong>Lis la phrase. Sous chaque groupe de mots, choisis son rôle.</strong><br>Utilise une fois chaque réponse, puis clique sur « Vérifier la phrase ».</p>'+
-    '<form id="groupForm"><div class="group-exercise" id="groupChoices"></div>'+
-    '<p class="feedback" id="feedback" role="status">Remplis les trois menus pour vérifier ta phrase.</p>'+
-    '<button id="checkGroups" type="submit">Vérifier la phrase</button></form>'+
-    '<div class="actions"><button id="nextGroup" hidden></button></div>');
-  const form=document.querySelector('#groupForm');
-  const choices=document.querySelector('#groupChoices');
+  const words=item.parts.flatMap((part,i)=>part.split(' ').map(text=>({text,group:item.groups[i]})));
+  frame(tabs[1],'<p class="muted">Phrase '+(index+1)+' sur '+groupSentences.length+'</p>'+
+    '<p id="question" tabindex="-1"><strong>Surligne les mots de la phrase.</strong><br>Choisis un surligneur, puis touche tous les mots du groupe. Change de couleur pour le groupe suivant.</p>'+
+    '<div class="marker-tools" id="markers" role="group" aria-label="Surligneurs"></div>'+
+    '<div class="phrase marker-line" id="markerLine" role="group" aria-label="Phrase à surligner"></div>'+
+    '<p class="feedback" id="feedback" role="status">Choisis un surligneur pour commencer.</p>'+
+    '<div class="actions"><button id="checkGroups">Vérifier la phrase</button><button id="nextGroup" hidden></button></div>');
+  const markers=document.querySelector('#markers');
+  const line=document.querySelector('#markerLine');
   const feedback=document.querySelector('#feedback');
   const check=document.querySelector('#checkGroups');
   const next=document.querySelector('#nextGroup');
-  const fields=item.parts.map((part,i)=>{
-    const card=document.createElement('label');
-    card.className='group-choice';
-    const words=document.createElement('strong');
-    words.textContent=part;
-    const select=document.createElement('select');
-    select.setAttribute('aria-label','Rôle de « '+part+' »');
-    select.innerHTML='<option value="">Choisir son rôle</option>'+
-      Object.entries(groupLabels).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('');
-    const note=document.createElement('small');
-    note.id='groupNote'+i;
-    select.setAttribute('aria-describedby',note.id);
-    select.onchange=()=>{
-      select.removeAttribute('aria-invalid');
-      note.textContent='';
+  let ink=null;
+  const tools=Object.entries({...groupLabels,erase:'Gomme'}).map(([key,label])=>{
+    const button=document.createElement('button');
+    button.className=key;
+    button.textContent=label;
+    button.setAttribute('aria-pressed','false');
+    button.onclick=()=>{
+      ink=key;
+      tools.forEach(tool=>tool.button.setAttribute('aria-pressed',String(tool.key===ink)));
+      feedback.textContent=ink==='erase'?'Touche les mots dont tu veux effacer la couleur.':'Surligneur choisi · '+label;
     };
-    card.append(words,select,note);
-    choices.append(card);
-    return {card,select,note};
+    markers.append(button);
+    return {key,button};
   });
-  form.onsubmit=event=>{
-    event.preventDefault();
-    const empty=fields.find(field=>!field.select.value);
-    if(empty){
-      feedback.textContent='Choisis un rôle sous chacun des trois groupes.';
-      empty.select.focus();
+  const marked=words.map(({text,group},i)=>{
+    const button=document.createElement('button');
+    const word=text.replace(/[,.]$/,'');
+    const punctuation=text.slice(word.length);
+    button.className='word-ink';
+    button.textContent=word;
+    const mark={button,group,color:''};
+    button.onclick=()=>{
+      if(!ink){
+        feedback.textContent='Choisis d’abord un surligneur.';
+        tools[0].button.focus();
+        return;
+      }
+      mark.color=ink==='erase'?'':ink;
+      button.className='word-ink'+(mark.color?' '+mark.color:'');
+      button.setAttribute('aria-label',mark.color?word+' · '+groupLabels[mark.color]:word);
+      button.removeAttribute('aria-invalid');
+    };
+    if(i) line.append(document.createTextNode(' '));
+    line.append(button);
+    if(punctuation) line.append(document.createTextNode(punctuation));
+    return mark;
+  });
+  check.onclick=()=>{
+    const wrong=marked.filter(mark=>mark.color!==mark.group);
+    marked.forEach(mark=>mark.button.removeAttribute('aria-invalid'));
+    if(wrong.length){
+      wrong.forEach(mark=>mark.button.setAttribute('aria-invalid','true'));
+      feedback.textContent='Revois les mots entourés en pointillés. Tu peux changer leur couleur directement ou utiliser la gomme.';
+      wrong[0].button.focus();
       return;
     }
-    const wrong=fields.map((field,i)=>field.select.value!==item.groups[i]);
-    if(wrong.some(Boolean)){
-      fields.forEach(({select,note},i)=>{
-        select.setAttribute('aria-invalid',wrong[i]);
-        note.textContent=wrong[i]?'À revoir':'Bien identifié';
-      });
-      feedback.textContent='Revois les groupes signalés. Quel groupe commande l’accord du verbe ? Quel groupe contient le verbe ? Quel groupe précise où, quand ou pourquoi ?';
-      fields[wrong.indexOf(true)].select.focus();
-      return;
-    }
-    fields.forEach(({card,select,note},i)=>{
-      const result=document.createElement('span');
-      result.className='group-result';
-      result.textContent=groupLabels[item.groups[i]];
-      card.classList.add(item.groups[i]);
-      select.replaceWith(result);
-      note.remove();
-    });
-    feedback.textContent='Les trois groupes sont bien identifiés. '+item.why;
+    marked.forEach(mark=>mark.button.disabled=true);
+    tools.forEach(tool=>tool.button.disabled=true);
+    feedback.textContent='Les trois groupes sont bien surlignés. '+item.why;
     check.hidden=true;
     next.hidden=false;
     next.focus();
