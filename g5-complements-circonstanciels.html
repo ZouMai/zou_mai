@@ -19,13 +19,23 @@ nav button[aria-pressed=true]{background:#e5eaff;color:#151c32}
 #choices button:nth-child(2){border-color:#f5ae83}
 #choices button:nth-child(3){border-color:#e1aaff}
 @media(max-width:480px){th,td{font-size:.87em;overflow-wrap:anywhere}}
+
+.group-exercise{display:flex;flex-wrap:wrap;gap:.65rem;align-items:flex-start;margin:1rem 0}
+.group-choice{display:grid;gap:.35rem;flex:0 1 auto;min-width:0;max-width:100%;padding:.55rem .7rem;border:2px solid #61769d;border-radius:12px;background:#1f2c47}
+.group-choice strong{font-size:clamp(20px,3vw,34px);line-height:1.2}
+.group-choice select{width:100%;min-height:44px;font:inherit;font-size:clamp(16px,1.8vw,22px);color:#f5f7ff;background:#152039;border:1px solid #879ac2;border-radius:8px;padding:.3em}
+.group-choice select:focus-visible{outline:3px solid #ffe38b;outline-offset:2px}
+.group-choice [aria-invalid=true]{border:2px solid #ffe38b}
+.group-choice small{font-size:.72em;color:#ffe38b}
+.group-choice:is(.s,.v,.c){background:var(--group-fill);border-color:var(--group-edge)}
+.group-result{font-size:.72em;font-weight:700}
 </style></head>
 <body><main><header><a href="ressources.html#grammaire">Français · Grammaire</a><span class="meta">Grammaire · CM2 · G5</span><button id="full" type="button" aria-pressed="false">Plein écran</button></header>
 <h1>Les compléments circonstanciels</h1>
 <nav aria-label="Étapes de la leçon" id="nav"></nav>
 <section id="panel" class="panel" aria-labelledby="titre"></section>
 </main><script>
-const tabs=['Découvrir','1. Sujet et GV','2. Objet ou circonstance','3. Lieu, temps, cause','4. Nature du CC','À retenir'];
+const tabs=['Découvrir','1. Les groupes de la phrase','2. Objet ou circonstance','3. Lieu, temps, cause','4. Nature du CC','À retenir'];
 const panel=document.querySelector('#panel');
 const nav=document.querySelector('#nav');
 const navButtons=tabs.map((label,index)=>{
@@ -52,9 +62,10 @@ document.addEventListener('fullscreenchange',()=>{
 });
 const legend='<div class="legend" aria-label="Code couleur"><span class="s">Groupe sujet</span><span class="v">Groupe verbal</span><span class="c">Complément circonstanciel</span></div>';
 const groupLabels={s:'Groupe sujet',v:'Groupe verbal',c:'Complément circonstanciel'};
-const recall=[
-  {parts:['Après le déjeuner','les élèves','installent les échiquiers'],subject:1,verb:2,verbExplain:'Le verbe « installent » et son complément « les échiquiers » forment le groupe verbal.'},
-  {parts:['La gardienne','ferme la porte','à cause du vent'],subject:0,verb:1,verbExplain:'Le verbe « ferme » et son complément « la porte » forment le groupe verbal.'}
+const groupSentences=[
+  {parts:['Après le déjeuner,','les élèves','installent les échiquiers.'],groups:['c','s','v'],why:'Le groupe verbal contient le verbe « installent » et son complément d’objet « les échiquiers ». « Après le déjeuner » indique quand les élèves installent les échiquiers.'},
+  {parts:['La gardienne','ferme la porte','à cause du vent.'],groups:['s','v','c'],why:'« La gardienne » commande l’accord du verbe « ferme ». « À cause du vent » précise pourquoi elle ferme la porte.'},
+  {parts:['Dans la cour,','Lina et Sami','observent les hirondelles.'],groups:['c','s','v'],why:'« Lina et Sami » commande l’accord du verbe « observent ». « Dans la cour » indique où ils observent les hirondelles.'}
 ];
 const object=[
   {parts:['Dans la cour,','Lina','observe','les hirondelles','.'],target:3,groups:['c','s','v','v'],answer:'Objet',why:'Lina les observe. « Les hirondelles » complète le verbe « observe » et fait partie du groupe verbal.'},
@@ -116,19 +127,88 @@ function discover(){
   });
   buttons[0].click();
 }
+function identifyGroups(index=0,moveFocus=false){
+  const item=groupSentences[index];
+  frame(tabs[1],legend+'<p class="muted">Phrase '+(index+1)+' sur '+groupSentences.length+'</p>'+
+    '<p id="question" tabindex="-1"><strong>Lis la phrase. Sous chaque groupe de mots, choisis son rôle.</strong><br>Utilise une fois chaque réponse, puis clique sur « Vérifier la phrase ».</p>'+
+    '<form id="groupForm"><div class="group-exercise" id="groupChoices"></div>'+
+    '<p class="feedback" id="feedback" role="status">Remplis les trois menus pour vérifier ta phrase.</p>'+
+    '<button id="checkGroups" type="submit">Vérifier la phrase</button></form>'+
+    '<div class="actions"><button id="nextGroup" hidden></button></div>');
+  const form=document.querySelector('#groupForm');
+  const choices=document.querySelector('#groupChoices');
+  const feedback=document.querySelector('#feedback');
+  const check=document.querySelector('#checkGroups');
+  const next=document.querySelector('#nextGroup');
+  const fields=item.parts.map((part,i)=>{
+    const card=document.createElement('label');
+    card.className='group-choice';
+    const words=document.createElement('strong');
+    words.textContent=part;
+    const select=document.createElement('select');
+    select.setAttribute('aria-label','Rôle de « '+part+' »');
+    select.innerHTML='<option value="">Choisir son rôle</option>'+
+      Object.entries(groupLabels).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('');
+    const note=document.createElement('small');
+    note.id='groupNote'+i;
+    select.setAttribute('aria-describedby',note.id);
+    select.onchange=()=>{
+      select.removeAttribute('aria-invalid');
+      note.textContent='';
+    };
+    card.append(words,select,note);
+    choices.append(card);
+    return {card,select,note};
+  });
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const empty=fields.find(field=>!field.select.value);
+    if(empty){
+      feedback.textContent='Choisis un rôle sous chacun des trois groupes.';
+      empty.select.focus();
+      return;
+    }
+    const wrong=fields.map((field,i)=>field.select.value!==item.groups[i]);
+    if(wrong.some(Boolean)){
+      fields.forEach(({select,note},i)=>{
+        select.setAttribute('aria-invalid',wrong[i]);
+        note.textContent=wrong[i]?'À revoir':'Bien identifié';
+      });
+      feedback.textContent='Revois les groupes signalés. Quel groupe commande l’accord du verbe ? Quel groupe contient le verbe ? Quel groupe précise où, quand ou pourquoi ?';
+      fields[wrong.indexOf(true)].select.focus();
+      return;
+    }
+    fields.forEach(({card,select,note},i)=>{
+      const result=document.createElement('span');
+      result.className='group-result';
+      result.textContent=groupLabels[item.groups[i]];
+      card.classList.add(item.groups[i]);
+      select.replaceWith(result);
+      note.remove();
+    });
+    feedback.textContent='Les trois groupes sont bien identifiés. '+item.why;
+    check.hidden=true;
+    next.hidden=false;
+    next.focus();
+  };
+  const last=index===groupSentences.length-1;
+  next.textContent=last?'Terminer':'Phrase suivante';
+  next.onclick=()=>last?finishActivity(1):identifyGroups(index+1,true);
+  if(moveFocus) document.querySelector('#question').focus();
+}
+function finishActivity(step){
+  frame(tabs[step],'<p>Activité terminée.</p><div class="actions"><button id="restart">Rejouer</button><button id="continue">Étape suivante</button></div>');
+  document.querySelector('#restart').onclick=()=>openStep(step,true);
+  document.querySelector('#continue').onclick=()=>openStep(step+1,true);
+  document.querySelector('#titre').focus();
+}
 function exercise(step){
   let index=0, part=0;
-  const items=[recall,object,classify,nature][step-1];
+  const items=[object,classify,nature][step-2];
   function show(moveFocus=false){
     const item=items[index];
     let question,phrase,options,answer,why,target;
-    if(step===1){
-      question=part?'Clique sur le groupe verbal.':'Clique sur le groupe sujet.';
-      phrase='';
-      options=item.parts;
-      answer=part?item.verb:item.subject;
-      why=part?item.verbExplain:'« '+item.parts[answer]+' » commande l’accord du verbe.';
-    }else if(step===2){
+    if(step===2){
       question='Le groupe souligné est-il un complément d’objet ou un complément circonstanciel ?';
       target=item.target;
       phrase=renderPhrase(item.parts,target);
@@ -152,10 +232,9 @@ function exercise(step){
       why=explanation;
     }
     frame(tabs[step],legend+(step===4?'<p>La <strong>nature</strong> indique ce que le groupe est. La <strong>fonction</strong> indique son rôle dans la phrase.</p>':'')+'<p class="muted">Phrase '+(index+1)+' sur '+items.length+'</p><p id="question" tabindex="-1"><strong>'+question+'</strong></p><div class="phrase" id="phrase">'+phrase+'</div><div class="actions" id="choices"></div><p class="feedback" id="feedback" role="status">Choisis une réponse.</p><button id="next" hidden></button>');
-    const choices=document.querySelector(step===1?'#phrase':'#choices');
-    if(step===1) choices.setAttribute('aria-label','Groupes de la phrase');
+    const choices=document.querySelector('#choices');
     const next=document.querySelector('#next');
-    const partCount=step===1?2:step===3?item.targets.length:1;
+    const partCount=step===3?item.targets.length:1;
     const final=index===items.length-1 && part===partCount-1;
     next.textContent=final?'Terminer':part<partCount-1?'Suite de la phrase':'Phrase suivante';
     options.forEach((option,i)=>{
@@ -164,21 +243,12 @@ function exercise(step){
       button.onclick=()=>{
         const feedback=document.querySelector('#feedback');
         if(i!==answer){
-          feedback.textContent=step===1?(part?'Repère le verbe conjugué et le groupe qui va avec lui.':'Cherche qui fait l’action et quel groupe commande l’accord.') : step===2?'Essaie de déplacer le groupe. Vérifie aussi s’il complète directement le verbe ou s’il peut être repris par un pronom.' : step===4?'Observe la forme du groupe. Vois-tu un nom avec son déterminant, une préposition suivie d’un groupe nominal ou un adverbe ?' : 'Pose les trois questions. Où ? Quand ? Pourquoi ?';
+          feedback.textContent=step===2?'Essaie de déplacer le groupe. Vérifie aussi s’il complète directement le verbe ou s’il peut être repris par un pronom.' : step===4?'Observe la forme du groupe. Vois-tu un nom avec son déterminant, une préposition suivie d’un groupe nominal ou un adverbe ?' : 'Pose les trois questions. Où ? Quand ? Pourquoi ?';
           return;
         }
         feedback.textContent='Exact. '+why;
         Array.from(choices.children).forEach(choice=>choice.disabled=true);
-        if(step===1 && part===0){
-          button.classList.add('s');
-        }else if(step===1){
-          const groups=item.parts.map((_,index)=>index===item.subject?'s':index===item.verb?'v':'c');
-          const parts=item.parts.map((text,index)=>index===0?text:text[0].toLowerCase()+text.slice(1));
-          if(item.subject>0) parts[0]+=',';
-          document.querySelector('#phrase').innerHTML=renderPhrase([...parts,'.'],null,groups);
-        }else{
-          document.querySelector('#phrase').innerHTML=renderPhrase(item.parts,target,item.groups);
-        }
+        document.querySelector('#phrase').innerHTML=renderPhrase(item.parts,target,item.groups);
         next.hidden=false;
         next.focus();
       };
@@ -186,10 +256,7 @@ function exercise(step){
     });
     next.onclick=()=>{
       if(final){
-        frame(tabs[step],'<p>Activité terminée.</p><div class="actions"><button id="restart">Rejouer</button><button id="continue">Étape suivante</button></div>');
-        document.querySelector('#restart').onclick=()=>exercise(step);
-        document.querySelector('#continue').onclick=()=>openStep(step+1,true);
-        document.querySelector('#titre').focus();
+        finishActivity(step);
       }else{
         part++;
         if(part===partCount){index++;part=0;}
@@ -210,6 +277,7 @@ function summary(){
 function openStep(step,focus=false){
   navButtons.forEach((button,index)=>button.setAttribute('aria-pressed',index===step));
   if(step===0) discover();
+  else if(step===1) identifyGroups();
   else if(step===5) summary();
   else exercise(step);
   if(focus) document.querySelector('#titre').focus();
