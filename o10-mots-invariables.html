@@ -18,7 +18,7 @@ h2{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.035em}
 .hero{margin:1.35rem 0 1rem;padding:clamp(1.3rem,4.5vw,3rem);border:1px solid #765ba5;border-radius:1.6rem;background:linear-gradient(120deg,#241739,#1c1639 70%,#30214d);position:relative;overflow:hidden}
 .hero p{color:var(--muted);margin-top:.65rem}
 .hero:after{content:"";position:absolute;inset:auto -3rem -6rem auto;width:15rem;height:15rem;border:1px solid #9673d877;border-radius:50%;box-shadow:0 0 0 1.4rem #9273d325,0 0 0 3rem #9273d319;pointer-events:none}
-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin-bottom:.85rem}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin-bottom:.85rem}
 button,input{font:inherit}
 button{color:var(--ink);background:#241c39;border:1px solid #685784;border-radius:.85rem;padding:.57rem .85rem;min-height:44px;font-weight:720;cursor:pointer}
 button:hover:not(:disabled){background:#392951;border-color:var(--violet)}
@@ -51,6 +51,9 @@ button:disabled{cursor:default}
 .scene[data-relation="derrière"] .token{z-index:1}
 .scene[data-relation="devant"] .token{text-shadow:0 0 3px #090411}
 .clue{color:var(--muted)}
+.riddle{border-left:4px solid var(--accent)}
+.riddle strong{display:block;color:var(--accent);font-size:.87rem;letter-spacing:.04em}
+.riddle-hint{margin:.5rem 0;color:var(--muted)}
 .entry{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
 input{background:#100c20;color:var(--ink);border:1px solid #8572aa;border-radius:.8rem;padding:.6rem .8rem;min-width:0;width:min(100%,17rem)}
 .bank span{padding:.32rem .63rem;background:#35254c;border-radius:.5rem;color:#f1ddff}
@@ -74,7 +77,8 @@ const chapters = [
   ['Transformation','#76f6cd'],
   ['Le château','#ffdf72'],
   ['Mots manquants','#ffa4da'],
-  ['Mots mélangés','#90d9ff']
+  ['Mots mélangés','#90d9ff'],
+  ['Devinettes','#ffbf85']
 ];
 const transforms = [
   ['La messagère est [particulièrement] rapide.','Les messagères sont [particulièrement] rapides.'],
@@ -113,11 +117,25 @@ const mixed = [
   ['longtemps','gnotpeslm','Ce mot indique une longue durée.'],
   ['d’accord','docdra’c','On le dit pour donner son accord. Il contient une apostrophe.']
 ];
+const riddles = [
+  ['d’abord','Je donne le départ. Ce que j’annonce se passe avant le reste.','… le pont-levis se baisse, puis les cavaliers entrent.'],
+  ['puis','J’accroche une deuxième action à la première. Je m’écris en quatre lettres.','La reine scelle la lettre, … le messager part.'],
+  ['enfin','On m’emploie quand l’attente est terminée. Je commence comme « enfant ».','Après trois jours de marche, les voyageurs arrivent … au château.'],
+  ['souvent','Je fais revenir les choses régulièrement. Je suis moins catégorique que « toujours ».','Aliénor voyage …, mais pas tous les jours.'],
+  ['partout','Avec moi, aucun endroit n’est oublié. Je commence par la lettre p.','On a cherché la clé … : dans la cour, dans les tours et jusque dans les cuisines.'],
+  ['beaucoup','Avec moi, il y en a une grande quantité. Je finis par un p qu’on n’entend pas.','Il y a … de chevaux dans les écuries.'],
+  ['déjà','Je dis qu’une chose s’est produite avant le moment présent. J’ai deux accents.','Tu peux ranger les plumes : j’ai … écrit ma lettre.'],
+  ['peut-être','Avec moi, rien n’est certain. Mes deux parties sont reliées par un trait d’union.','Les musiciens viendront … ce soir, mais personne ne le sait encore.'],
+  ['où','Je sers à demander un lieu. Mon accent me distingue du mot qui présente un choix.','… le messager a-t-il laissé son cheval ?'],
+  ['plutôt','J’exprime une préférence. J’ai un accent circonflexe.','Au lieu de prendre le sentier boueux, prenons … le chemin pavé.'],
+  ['dont','Je reprends souvent un groupe introduit par « de ». Ma dernière lettre est muette.','Voici le cheval … le cavalier prend soin.'],
+  ['ainsi que','Mes deux mots servent à ajouter un élément. On peut me remplacer par « et aussi ».','Les cavaliers … les musiciens sont invités au banquet.']
+];
 const spelling = 'plutôt · très · ainsi que · d’abord · puis · aussi · bien · souvent · même · où · beaucoup · partout · enfin · plus · dont · peut-être · déjà';
 const panel = document.querySelector('#panel');
 const nav = document.querySelector('#nav');
 let chapter = 0, index = 0, first = 0, attempts = 0, solved = false;
-const lessons = [null,transforms,scenes,missing,mixed];
+const lessons = [null,transforms,scenes,missing,mixed,riddles];
 const buttons = chapters.map(([label,accent],i) => {
   const button = document.createElement('button');
   button.textContent = label;
@@ -184,6 +202,7 @@ function exercise() {
   if (chapter===2) castle(host,item);
   if (chapter===3) phraseGap(host,item);
   if (chapter===4) anagram(host,item);
+  if (chapter===5) riddle(host,item);
 }
 function respond(correct,why,hint) {
   if (solved) return;
@@ -271,26 +290,54 @@ function phraseGap(host,[phrase,word,options,hint]) {
   });
 }
 const normalize = text => text.trim().normalize('NFC').toLocaleLowerCase('fr').replaceAll(/[’‘]/g,"'").replaceAll(/[‐‑–]/g,'-');
-function anagram(host,[word,scrambled,hint]) {
-  host.innerHTML = '<p>Remets les lettres dans l’ordre et écris le mot. Pense aux accents, aux apostrophes et aux traits d’union.</p><p class="question"></p><form class="entry"><input aria-label="Mot reconstitué" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit">Vérifier</button></form>';
-  host.querySelector('.question').textContent = scrambled;
+function writtenAnswer(host,word,hint) {
+  host.insertAdjacentHTML('beforeend','<form class="entry"><input aria-label="Mot trouvé" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit">Vérifier</button></form>');
   const input = host.querySelector('input');
   host.querySelector('form').onsubmit = event => {
     event.preventDefault();
-    const correct = normalize(input.value)===normalize(word);
-    respond(correct,'Le mot s’écrit « '+word+' ».',hint);
+    const guess = normalize(input.value).replace(/\s+/g,' ');
+    const target = normalize(word);
+    const correct = guess===target;
+    const unaccented = text => text.normalize('NFD').replace(/\p{M}/gu,'');
+    const withoutSeparators = text => text.replace(/[' -]/g,'');
+    let feedback = hint;
+    if (!correct && unaccented(guess)===unaccented(target)) feedback = 'Vérifie les accents.';
+    else if (!correct && withoutSeparators(guess)===withoutSeparators(target)) feedback = 'Vérifie les espaces, l’apostrophe ou le trait d’union.';
+    respond(correct,'Le mot s’écrit « '+word+' ». ',feedback);
     if (!correct) input.select();
   };
+}
+function addClue(host,label,hint) {
   const clue = document.createElement('details');
-  clue.innerHTML = '<summary>Afficher un indice</summary><p class="clue">'+hint+'</p>';
+  const summary = document.createElement('summary');
+  const body = document.createElement('p');
+  summary.textContent = label;
+  body.textContent = hint;
+  body.className = 'riddle-hint';
+  clue.append(summary,body);
   host.append(clue);
+}
+function anagram(host,[word,scrambled,hint]) {
+  host.innerHTML = '<p>Remets les lettres dans l’ordre et écris le mot. Pense aux accents, aux apostrophes et aux traits d’union.</p><p class="question"></p>';
+  host.querySelector('.question').textContent = scrambled;
+  writtenAnswer(host,word,hint);
+  addClue(host,'Afficher un indice',hint);
+}
+function riddle(host,[word,definition,example]) {
+  host.innerHTML = '<p class="question riddle"><strong>Quel mot invariable suis-je ?</strong><span></span></p>';
+  host.querySelector('.riddle span').textContent = definition;
+  writtenAnswer(host,word,'Déplie la phrase-indice pour voir dans quel contexte le mot s’emploie.');
+  addClue(host,'Voir la phrase-indice',example);
+  const initials = word.split(' ').map(part=>part.charAt(0)).join(' et ');
+  addClue(host,'Voir la première lettre',word.includes(' ')?'Les deux mots commencent par '+initials+'.':'Le mot commence par « '+initials+' ».');
 }
 function finish() {
   heading('Atelier terminé !');
   const total = lessons[chapter].length;
-  panel.insertAdjacentHTML('beforeend','<p class="rule">✦ '+total+' défis réussis</p><p>'+first+' sur '+total+' du premier coup.</p><div class="actions"><button id="replay">Rejouer</button><button class="primary" id="continue">'+(chapter===4?'Revoir la leçon':'Atelier suivant')+'</button></div>');
+  const last = chapter===lessons.length-1;
+  panel.insertAdjacentHTML('beforeend','<p class="rule">✦ '+total+' défis réussis</p><p>'+first+' sur '+total+' du premier coup.</p><div class="actions"><button id="replay">Rejouer</button><button class="primary" id="continue">'+(last?'Revoir la leçon':'Atelier suivant')+'</button></div>');
   panel.querySelector('#replay').onclick = () => open(chapter,true);
-  panel.querySelector('#continue').onclick = () => open(chapter===4?0:chapter+1,true);
+  panel.querySelector('#continue').onclick = () => open(last?0:chapter+1,true);
 }
 open(0,false);
 </script>
