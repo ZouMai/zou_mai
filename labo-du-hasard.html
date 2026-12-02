@@ -9,7 +9,7 @@
 .pouch:after{content:"";position:absolute;top:3px;left:22%;width:56%;height:8px;border-radius:14px;background:repeating-linear-gradient(112deg,#71462d 0 2px,#e6c399 2px 6px);box-shadow:0 3px 4px #412419}.pouch-label{background:#473024;color:#fff4db;border:1px dashed #e7c89a;border-radius:6px;padding:3px 12px;font-weight:750}.pouch[data-shake=true]{animation:shake .45s ease both}.bag-window{display:grid;gap:8px;text-align:center}.tokens{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.token{box-shadow:inset 0 3px 5px #fff9,inset 0 -4px 5px #0005,0 4px 7px #0007;border:1px solid #fff6}.draw-slot{min-height:54px;display:grid;place-items:center}.draw-slot .token{animation:land .38s cubic-bezier(.15,.7,.25,1.3) both}
 @keyframes shake{20%,60%{transform:rotate(-10deg)}40%,80%{transform:rotate(10deg)}}@keyframes land{from{transform:translateY(-21px) scale(.5);opacity:.25}to{transform:none;opacity:1}}
 .wheel{border:6px solid #c39b54;box-shadow:0 0 0 2px #5e4234,0 10px 24px #000a,inset 0 0 0 2px #fff9;background:#19192b;isolation:isolate}.wheel:before{content:"";width:25px;height:28px;top:-18px;background:linear-gradient(135deg,#fff5bd,#f4a843 60%,#9c451f);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px #000)}.wheel-disc{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 15px #0008;will-change:transform}.wheel-disc:after{content:"";position:absolute;inset:42%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5b4,#b07c37 52%,#483021);box-shadow:0 2px 5px #000b;border:2px solid #ebc477}.wheel .mark{width:20px;height:20px;background:#fff1b7;box-shadow:0 1px 4px #0009}.wheel.spinning{cursor:progress}.wheel .result-mark{background:#ffdf80;border-color:#613d20}.die[data-rolling=true]{animation:shake .42s ease both}.proof-board{display:grid;gap:10px;margin:12px 0}.proof-slot{display:grid;gap:5px;border:1px dashed #7b8aac;background:#121629;border-radius:14px;padding:12px 14px;min-height:69px}.proof-slot strong{color:var(--cyan)}.proof-slot span{color:#e6e9ff}.proof-board~.row button[aria-pressed=true]{border-color:#b9f796;background:#243a32}.row button:disabled{opacity:.55;cursor:wait}.option-note{color:#d6dbf1}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.die{background:linear-gradient(145deg,#fff,#e1daee 75%,#a69fb7);box-shadow:inset 0 2px 3px #fff,0 5px 0 #857c99,0 10px 12px #08091599}.die svg{width:78%;height:78%}.die-stage{min-height:110px}.draw-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}.draw-compare p{margin:0;color:var(--cyan);font-weight:750}</style>
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.die{background:linear-gradient(145deg,#fff,#e1daee 75%,#a69fb7);box-shadow:inset 0 2px 3px #fff,0 5px 0 #857c99,0 10px 12px #08091599}.die svg{width:78%;height:78%}.die-stage{min-height:110px}.draw-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}.draw-compare p{margin:0;color:var(--cyan);font-weight:750}.step{color:var(--cyan);font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.instruction{font-size:clamp(1.13rem,2.7vw,1.42rem);font-weight:750;margin:.3rem 0 1rem}.guide-card{border:2px solid #5b889b;border-radius:16px;padding:14px;margin:12px 0;background:#15273a}.guide-card p{margin:.25rem 0}.guide-card h3{margin:.2rem 0}.step-footer{margin:18px 0}.step-footer button:disabled{opacity:.55;cursor:default}</style>
 <main><header><a class="brand" href="ressources.html">ZouMaï · Ressources</a><div class="brand">Mathématiques CM2</div><h1>Labo du hasard</h1></header>
 <div id="home"><p>Donne ton avis, fais l’expérience, puis assemble les indices qui prouvent ta réponse.</p><div class="cards" id="games"></div><h2>Enquêtes</h2><div class="cards" id="cases"></div></div>
 <article id="mission" hidden><button id="back">Toutes les missions</button><h2 id="title" tabindex="-1"></h2><blockquote id="claim"></blockquote><div id="vote"></div><div id="lab" class="panel" hidden></div><section id="proof" hidden></section><p id="result" class="feedback" aria-live="polite"></p></article>
@@ -28,10 +28,10 @@ const dieFace=n=>{
 const dice=values=>values.map(n=>'<span class="die" role="img" aria-label="Dé, face '+n+'">'+dieFace(n)+'</span>').join(' ');
 const activities=[
 ['Le dé a-t-il une mémoire ?', 'Zoum a fait trois 6 de suite. Maï parie que le prochain lancer donnera encore 6. Tu paries avec elle ?', ['Le 6 est plus probable','Le 6 est moins probable','Le 6 est aussi probable'],2,'Un dé équilibré offre toujours une chance sur six de faire 6.','Les six faces gardent les mêmes chances.','La dernière série change les faces du dé.',dieLab],
-['La fête foraine de Zoum et Maï','Zoum dit « Ma roue a trois cases gagnantes ! » Maï promet le même cadeau. Quelle roue choisirais-tu ?', ['Celle de Zoum','Celle de Maï','Elles se valent'],1,'Au départ, Maï offre 6 parts gagnantes sur 12 et Zoum en offre 3.','Je compare la place occupée par les zones gagnantes.','Je compte seulement les zones gagnantes.',el=>wheelLab(el,true)],
+['La fête foraine de Zoum et Maï','Zoum dit « Ma roue a trois cases gagnantes ! » Maï promet le même cadeau. Quelle roue choisirais-tu ?', ['Celle de Zoum','Celle de Maï','Elles se valent'],1,'Au départ, Maï offre 6 parts gagnantes sur 12 et Zoum en offre 3.','Je compare la place occupée par les zones gagnantes.','Je compte seulement les zones gagnantes.',(el,done)=>wheelLab(el,true,done)],
 ['Le sac mystère','Zoum dit « Dans ce sac, le bleu est le plus probable. » Quelle couleur choisis-tu ?', ['Bleu','Vert','Rose'],0,'Le bleu a 4 chances sur 7. Le vert en a 2 et le rose en a 1.','Je compte les jetons de chaque couleur et le total.','Je regarde seulement le dernier tirage.',bagLab],
 ['Le duel des sacs','Maï dit « Le sac A contient plus de bleus, il donne donc plus de chances. » Quel sac choisis-tu ?', ['Sac A','Sac B','Ils se valent'],1,'Le sac B donne 3 chances sur 5, soit 6 sur 10. Le sac A en donne 4 sur 10.','Je compare les deux proportions sur des bandes de même longueur.','Je compte uniquement les jetons bleus.',duelLab],
-['La roue truquée','Maï dit « Les deux couleurs sont sur la roue, le jeu est déjà équitable. » Qu’en penses-tu ?', ['Le jeu est déjà équitable','Il faut modifier la roue'],1,'Pour donner la même chance aux deux couleurs, chacune doit occuper la moitié du disque.','Je règle les deux secteurs à 6 parts sur 12.','Je vérifie seulement que les deux couleurs sont présentes.',el=>wheelLab(el,false)],
+['La roue truquée','Maï dit « Les deux couleurs sont sur la roue, le jeu est déjà équitable. » Qu’en penses-tu ?', ['Le jeu est déjà équitable','Il faut modifier la roue'],1,'Pour donner la même chance aux deux couleurs, chacune doit occuper la moitié du disque.','Je règle les deux secteurs à 6 parts sur 12.','Je vérifie seulement que les deux couleurs sont présentes.',(el,done)=>wheelLab(el,false,done)],
 ['Les deux pièces de Maï','Maï dit « Il y a trois possibilités pour le nombre de piles, donc exactement un pile a 1 chance sur 3. » Qu’en penses-tu ?', ['1 chance sur 3','2 chances sur 4','1 chance sur 4'],1,'Pile–face et face–pile donnent chacun exactement un pile.','Je recense les quatre résultats des deux pièces équilibrées.','Je compte uniquement les nombres 0, 1 et 2.',coinLab],
 ['Fabrique ton défi','Zoum dit « Il n’existe qu’une façon de remplir un sac de 8 jetons pour gagner en tirant un bleu avec 3 chances sur 8. » Et toi ?', ['Une seule composition','Plusieurs compositions'],1,'Les deux sacs ont 3 bleus sur 8. Les cinq autres jetons peuvent être roses ou verts.','Je garde 3 bleus et je change la couleur des autres jetons.','Je change le nombre de bleus.',createLab],
 ['Le sondage trompeur','Zoum dit « Toute l’école veut un terrain de foot ! » Il a interrogé huit enfants à l’entraînement. Qui interroger ensuite ?', ['Uniquement son équipe','Des élèves de classes et de goûts variés','Uniquement ses amis'],1,'Interroger des élèves de classes et de goûts variés permet de recueillir davantage de points de vue.','Je choisis des élèves aux profils variés.','Je pose la question à plus de joueurs de la même équipe.',surveyLab],
@@ -40,6 +40,25 @@ const activities=[
 ['La carte qui pose question','Zoum dit « La ville est passée de 10 000 à 11 000 habitants. Elle attire forcément de nouveaux habitants ! » Qu’en penses-tu ?', ['Cette hausse suffit','Il faut regarder les arrivées et les départs'],1,'Les naissances dépassent les décès de 1 200 et il y a 200 départs de plus que d’arrivées. La ville grandit quand même de 1 000 habitants.','Je compare les arrivées aux départs pour voir si le solde des déplacements est positif.','Je regarde uniquement la population totale.',geoLab]
 ];
 let active,initial,finalChoice,reason,secondProof,changed=new Set();
+const missions=[
+ ['Compare les chances de faire 6 avant et après la série.','Regarde les six faces, puis lance le dé pour essayer.','Le dé peut encore tomber sur chacune de ses six faces.'],
+ ['Découvre quelle roue donne le plus de chances de gagner.','Affiche les douze parts égales. Compte les parts vertes de chaque roue avant de les modifier.','Tu as comparé les chances de départ, puis réglé les roues à égalité.'],
+ ['Apprends à calculer les chances de tirer un jeton bleu.','Pioche un jeton, puis remets-le dans le sac. Observe ce qui change et ce qui reste pareil.','Les mêmes sept jetons sont de nouveau dans le sac.'],
+ ['Cherche quel sac donne le plus de chances de tirer bleu.','Affiche les bandes. Sur deux bandes de même longueur, regarde laquelle a le plus de bleu.','Tu peux comparer les deux sacs en regardant la même longueur totale.'],
+ ['Règle la roue pour que le vert et le violet aient la même chance.','Affiche les douze parts, règle le vert à six parts, puis vérifie ton réglage.','Chaque couleur occupe six parts sur douze.'],
+ ['Trouve toutes les façons d’obtenir exactement un pile.','Place un résultat dans chaque case. Lis d’abord la ligne, puis la colonne. Vérifie le tableau avant de surligner.','Pile–face et face–pile donnent un pile dans deux ordres différents.'],
+ ['Fabrique deux sacs différents avec la même chance de gagner.','Fais un sac avec trois bleus, valide-le, puis change la couleur des autres jetons.','Les deux sacs ont trois bleus sur huit.'],
+ ['Choisis qui interroger pour recueillir des avis différents.','Sélectionne le groupe Foot et au moins deux autres groupes. Compare leurs réponses.','Tu as entendu des avis de plusieurs groupes.'],
+ ['Vérifie si les deux graphiques montrent la même hausse.','Ramène le premier axe à zéro, puis lis les valeurs écrites sur les barres.','Les deux graphiques vont de 48 à 52 emprunts.'],
+ ['Vérifie si trois victoires peuvent arriver avec une roue équitable.','Teste cinq roues. Cherche G · G · G dans les résultats. Relance si tu ne vois aucune série.','Tu as observé une série de trois gains avec une roue équitable.'],
+ ['Cherche ce qui explique la hausse de population.','Retourne les quatre cartes. Compare arrivées et départs, puis naissances et décès.','Les deux différences expliquent ensemble le changement de population.']
+];
+function instruction(step, message){
+ const guide=document.createElement('div');guide.className='guide-card';
+ const tag=document.createElement('div');tag.className='step';tag.textContent=step;
+ const prompt=document.createElement('p');prompt.className='instruction';prompt.textContent=message;
+ guide.append(tag,prompt);return guide;
+}
 function status(el){let p=document.createElement('p');p.className='feedback';p.setAttribute('aria-live','polite');el.append(p);return p}
 function choices(el,options,onPick){const wrap=row(el);options.forEach((v,i)=>{const b=button(v,()=>{Array.from(wrap.children).forEach((item,j)=>item.setAttribute('aria-pressed',j===i));onPick(i)},wrap);b.setAttribute('aria-pressed','false')})}
 function open(i){
@@ -48,13 +67,24 @@ function open(i){
  [$('vote'),$('lab'),$('proof'),$('result')].forEach(el=>el.replaceChildren());
  const [title,claim,options]=activities[i];
  $('title').textContent=title;$('claim').textContent=claim;
+ $('vote').append(instruction('1 / 3 · À ton avis',missions[i][0]+' Choisis ton idée de départ.'));
  if(i===2||i===3||i===8){const p=document.createElement('p');p.innerHTML=i===2?tokens(7,4,2):i===3?'Sac A · 4 bleus sur 10<br>Sac B · 3 bleus sur 5':'Les étiquettes des deux graphiques indiquent 48 et 52 livres.';$('vote').append(p)}
  if(i===1){
   const pair=document.createElement('div');pair.className='pair';
   pair.innerHTML='<div><h3>Roue de Zoum</h3><div class="wheel" role="img" aria-label="Trois petites zones vertes gagnantes" style="background:conic-gradient(#abeb64 0deg 30deg,#955edb 30deg 120deg,#abeb64 120deg 150deg,#955edb 150deg 240deg,#abeb64 240deg 270deg,#955edb 270deg)"></div></div><div><h3>Roue de Maï</h3><div class="wheel" role="img" aria-label="Une grande zone verte gagnante" style="background:conic-gradient(#abeb64 0deg 180deg,#955edb 180deg)"></div></div>';
   $('vote').append(pair);
  }
- choices($('vote'),options,j=>{initial=j;$('vote').textContent='Mon premier avis · '+options[j];$('lab').hidden=false;activities[i][7]($('lab'));button('Passer à « Prouve-le ! »',showProof,$('lab'),'primary')});
+ choices($('vote'),options,j=>{
+  initial=j;$('vote').textContent='Mon premier avis · '+options[j];
+  const lab=$('lab');lab.hidden=false;
+  const guide=instruction('2 / 3 · Fais l’expérience',missions[i][1]);
+  const footer=document.createElement('div');footer.className='step-footer';
+  const checkpoint=status(footer);
+  const next=button('Continuer · Prouve-le !',showProof,footer,'primary');next.disabled=true;
+  const done=()=>{next.disabled=false;checkpoint.textContent=missions[i][2];};
+  activities[i][7](lab,done);
+  lab.prepend(guide);lab.append(footer);guide.tabIndex=-1;guide.focus();
+ });
  window.scrollTo(0,0);$('title').focus();
 }
 const proofPieces=[
@@ -72,12 +102,12 @@ const proofPieces=[
 ];
 function showProof(){
  if(!$('proof').hidden){$('proof').querySelector('h3').focus();return}
- const el=$('proof');el.hidden=false;el.innerHTML='<h3 tabindex="-1">Prouve-le !</h3>';
+ const el=$('proof');el.hidden=false;el.innerHTML='<div class="step">3 / 3 · Prouve-le !</div><h3 tabindex="-1">Ton avis après l’expérience</h3>';
  const [, ,options,answer,lesson]=activities[active];
  const prompts=['Le 6 est-il devenu plus ou moins probable ?','Avant de modifier la roue de Zoum, quelle roue donnait le plus de chances ?','Quelle couleur a le plus de chances de sortir ?','Quel sac donne le plus de chances de tirer un bleu ?','Fallait-il modifier la roue pour la rendre équitable ?','Combien de chances d’obtenir exactement un pile ?','Combien de compositions sont possibles ?','Qui interroger ensuite ?','Les deux graphiques montrent-ils la même hausse ?','Que peux-tu conclure après trois victoires ?','La hausse de la population suffit-elle pour savoir si la ville attire des habitants ?'];
  const question=document.createElement('p');question.textContent=prompts[active];el.append(question);
  choices(el,options,i=>{finalChoice=i;$('result').textContent=''});
- const hint=document.createElement('p');hint.textContent='Touche une carte dans chaque rangée pour compléter la preuve.';el.append(hint);
+ const hint=document.createElement('p');hint.textContent='Retrouve ce que tu as observé. Touche une carte sous chaque case pour compléter ta preuve.';el.append(hint);
  const board=document.createElement('div');board.className='proof-board';el.append(board);
  const clues=proofPieces[active];
  [0,3].forEach((offset,index)=>{
@@ -94,12 +124,12 @@ function showProof(){
  button('Vérifier ma preuve',()=>{
   if(finalChoice===undefined||reason===undefined||secondProof===undefined){$('result').textContent='Choisis une réponse et place les deux cartes.';return}
   if(reason!==clues[1]||secondProof!==clues[4]){$('result').textContent='Une carte est à revoir. Retourne à la manipulation et compare tes deux indices.';return}
-  if(finalChoice!==answer){$('result').textContent='Les deux indices sont bien placés. Quelle réponse montrent-ils ensemble ?';return}
+  if(finalChoice!==answer){$('result').textContent='Les deux cartes sont bien placées. Revois ton avis en t’aidant de ces indices.';return}
   if(initial!==finalChoice)changed.add(active);
   $('result').textContent='Preuve validée ! '+lesson+(changed.has(active)?' 🏅 J’ai changé d’avis grâce à un indice.':'');
  },el,'primary');el.querySelector('h3').focus();
 }
-function dieLab(el){
+function dieLab(el,done){
  el.innerHTML='<p>Série de départ de Zoum</p><div>'+dice([6,6,6])+'</div><p>Faces du dé équilibré</p><div>'+dice([1,2,3,4,5,6])+'</div><div class="stage die-stage">'+dice([6])+'</div>';
  const r=row(el),out=status(el),die=el.querySelector('.die-stage .die');let total=0,sixes=0;
  const paint=n=>{die.innerHTML=dieFace(n);die.setAttribute('aria-label','Dé, face '+n)};
@@ -110,12 +140,12 @@ function dieLab(el){
    if(shuffle!==null)clearInterval(shuffle);
    let last;for(let i=0;i<n;i++){last=pick(6)+1;total++;if(last===6)sixes++}
    paint(last);die.dataset.rolling='false';one.disabled=many.disabled=false;
-   out.textContent='Dernier lancer : '+last+' · '+sixes+' six sur '+total+' nouveaux lancers.';
+   out.textContent='Dernier lancer : '+last+' · '+sixes+' six sur '+total+' nouveaux lancers.';done();
   },shuffle===null?0:450);
  };
  const one=button('Lancer le dé',()=>roll(1),r,'primary');const many=button('Faire 30 lancers',()=>roll(30),r);
 }
-function bagLab(el){
+function bagLab(el,done){
  el.innerHTML='<div class="stage"><div class="pouch"><span class="pouch-label">Sac de tirage</span></div><div class="draw-slot" aria-live="polite"></div><div class="bag-window"><strong>Dans le sac · 7 jetons</strong><div class="tokens">'+tokens(7,4,2)+'</div></div></div><p>Le jeton revient dans le sac après chaque tirage.</p>';
  const pouch=el.querySelector('.pouch'),slot=el.querySelector('.draw-slot');
  const r=row(el),out=status(el),counts=[0,0,0];let total=0,pending=false;
@@ -133,15 +163,15 @@ function bagLab(el){
  const take=button('Piocher à l’aveugle',draw,r,'primary');
  const put=button('Remettre le jeton',()=>{
   slot.replaceChildren();pending=false;take.disabled=false;put.disabled=true;
-  out.textContent='Jeton remis. Sur '+total+' tirages : '+counts[0]+' bleus, '+counts[1]+' verts, '+counts[2]+' roses.';take.focus();
+  out.textContent=total===1?'Jeton remis. Le sac contient à nouveau les sept jetons de départ.':'Sur '+total+' tirages : '+counts[0]+' bleus, '+counts[1]+' verts, '+counts[2]+' roses.';done();take.focus();
  },r);
  put.disabled=true;
 }
-function duelLab(el){
+function duelLab(el,done){
  el.innerHTML='<div class="pair">'+[['A',10,4],['B',5,3]].map(([label,n,b])=>'<div class="stage"><div class="pouch"><span class="pouch-label">Sac '+label+'</span></div><p>'+b+' bleus sur '+n+'</p><div class="tokens">'+tokens(n,b)+'</div></div>').join('')+'</div>';
  const r=row(el),out=status(el),bands=document.createElement('div');el.append(bands);
  const reveal=()=>{bands.innerHTML=[['A',10,4],['B',5,3]].map(([name,n,b])=>'<p>Sac '+name+' · '+b+' sur '+n+'</p><div class="stripe">'+Array.from({length:n},(_,j)=>'<span class="'+(j<b?'blue':'')+'"></span>').join('')+'</div>').join('');out.textContent='Regarde la place occupée par le bleu sur chaque bande.'};
- button('Comparer les bandes',reveal,r);
+ button('Comparer les bandes',()=>{reveal();done()},r);
  const scores=document.createElement('div');scores.className='draw-compare';scores.setAttribute('aria-live','polite');el.append(scores);
  let count=0;const blue=[0,0],bags=Array.from(el.querySelectorAll('.pouch'));
  const test=button('Faire 10 tirages dans chaque sac',()=>{
@@ -155,10 +185,10 @@ function duelLab(el){
  },r);
  if(initial===0){reveal();out.textContent='Tu as bien compté les jetons bleus. Maintenant, regarde quelle place ils occupent dans chaque sac.'}
 }
-function wheelLab(el,fair){
+function wheelLab(el,fair,done){
  const widths=fair?[1,3,1,3,1,3]:[3,9];
  const pair=document.createElement('div');pair.className='pair';el.append(pair);
- let grid=false;
+ let grid=false, canAdjust=!fair;
  const wheels=[];
  function build(name,parts,editable){
   const card=document.createElement('div');pair.append(card);
@@ -172,7 +202,7 @@ function wheelLab(el,fair){
    disc.style.background=(grid?'repeating-conic-gradient(#101025 0deg 1.6deg, transparent 1.6deg 30deg),':'')+'conic-gradient('+stops.join(',')+')';
    wheel.setAttribute('aria-label',name+(grid?' · '+green()+' parts gagnantes sur 12':' · vert gagnant, violet perdant'));
    disc.replaceChildren();let angle=0;
-   if(editable&&!spinning&&!rotation)parts.slice(0,-1).forEach(n=>{angle+=n*30;const mark=document.createElement('span');mark.className='mark';mark.style.left=(50+48*Math.sin(angle*Math.PI/180))+'%';mark.style.top=(50-48*Math.cos(angle*Math.PI/180))+'%';disc.append(mark)});
+   if(editable&&canAdjust&&!spinning&&!rotation)parts.slice(0,-1).forEach(n=>{angle+=n*30;const mark=document.createElement('span');mark.className='mark';mark.style.left=(50+48*Math.sin(angle*Math.PI/180))+'%';mark.style.top=(50-48*Math.cos(angle*Math.PI/180))+'%';disc.append(mark)});
   };
   wheels.push(draw);draw();
   const reset=()=>{
@@ -197,8 +227,10 @@ function wheelLab(el,fair){
    tween.onfinish=()=>{finish();tween.cancel()};
   },r,'primary');
   if(!editable)return;
+  const settings=document.createElement('div');settings.hidden=!canAdjust;card.append(settings);
+  wheel.addEventListener('adjust-ready',()=>{settings.hidden=false;draw()});
   function move(i,delta){
-   if(spinning)return;
+   if(spinning||!canAdjust)return;
    reset();
    const next=Math.max(1-parts[i],Math.min(parts[i+1]-1,delta));
    parts[i]+=next;parts[i+1]-=next;draw();out.textContent=green()+' parts gagnantes sur 12.';
@@ -206,7 +238,7 @@ function wheelLab(el,fair){
   let drag=-1;
   function point(e){const rect=wheel.getBoundingClientRect();return ((Math.atan2(e.clientX-rect.left-rect.width/2,rect.top+rect.height/2-e.clientY)*180/Math.PI+360)%360)/30}
   wheel.onpointerdown=e=>{
-   if(spinning)return;
+   if(spinning||!canAdjust)return;
    reset();
    const at=point(e);let sum=0,best=.55;
    parts.slice(0,-1).forEach((n,i)=>{sum+=n;const dist=Math.min(Math.abs(at-sum),12-Math.abs(at-sum));if(dist<best){best=dist;drag=i}});
@@ -215,18 +247,45 @@ function wheelLab(el,fair){
   wheel.onpointermove=e=>{if(drag>=0){let at=Math.round(point(e)),current=parts.slice(0,drag+1).reduce((a,b)=>a+b);if(at-current>6)at-=12;if(current-at>6)at+=12;move(drag,at-current)}};
   wheel.onpointerup=wheel.onpointercancel=()=>{drag=-1};
   for(let i=0;i<parts.length;i+=2){
-   const adjust=row(card);adjust.append('Zone verte '+(i/2+1));
+   const adjust=row(settings);adjust.append('Zone verte '+(i/2+1));
    for(const d of [-1,1]){const b=button(d===1?'+':'−',()=>move(i,d),adjust);b.setAttribute('aria-label',(d===1?'Agrandir':'Réduire')+' la zone verte '+(i/2+1));controls.push(b)}
   }
-  controls.push(button('Vérifier le réglage',()=>out.textContent=green()===6?'Défi réussi ! Le vert occupe la moitié de la roue.':'Tu as '+green()+' parts gagnantes. Ajuste la roue pour en obtenir 6 sur 12.',card));
+  controls.push(button('Vérifier le réglage',()=>{
+   if(!grid){out.textContent='Affiche les 12 parts égales pour compter les parts vertes.';return}
+   if(green()!==6){out.textContent='Tu as '+green()+' parts vertes. Utilise + ou − pour atteindre 6 parts.';return}
+   out.textContent='Défi réussi ! Le vert occupe la moitié de la roue.';done();
+  },settings));
  }
  build(fair?'Roue de Zoum':'Roue de Maï',widths,true);
  if(fair)build('Roue de Maï',[6,6],false);
- const p=document.createElement('p');p.textContent=fair?'Vert = gagnant. Affiche les parts égales, puis donne à Zoum autant de chances qu’à Maï en gardant ses trois zones vertes.':'Vert = gagnant. Donne la même chance au vert et au violet en déplaçant la poignée ou avec les boutons.';el.prepend(p);
  const note=status(el);
- button('Afficher les 12 parts égales',()=>{grid=true;wheels.forEach(draw=>draw());note.textContent=fair?'Au départ, les trois zones vertes de Zoum couvraient 3 parts. Chez Maï, la zone verte en couvre 6.':'Observe le nombre de parts occupées par chaque couleur.'},el);
+ const showGrid=button('Afficher les 12 parts égales',()=>{
+  grid=true;wheels.forEach(draw=>draw());showGrid.hidden=true;
+  note.textContent='Chaque petite part a la même taille. Compte uniquement les parts vertes.';
+  if(!fair)return;
+  comparison.hidden=false;comparison.querySelector('h3').focus();
+ },el,'primary');el.insertBefore(showGrid,pair);
+ if(!fair)return;
+ const comparison=document.createElement('div');comparison.className='guide-card';comparison.hidden=true;el.append(comparison);
+ comparison.innerHTML='<h3 tabindex="-1">Compte les parts gagnantes</h3><p>Combien de petites parts vertes sur chaque roue ?</p>';
+ const counts=[undefined,undefined];
+ ['Zoum','Maï'].forEach((name,i)=>{
+  const label=document.createElement('strong');label.textContent='Roue de '+name;comparison.append(label);
+  choices(comparison,['3 parts','6 parts','9 parts'],j=>counts[i]=j);
+ });
+ const compareNote=status(comparison);
+ button('Vérifier les deux roues',()=>{
+  if(counts[0]===undefined||counts[1]===undefined){compareNote.textContent='Choisis un nombre de parts pour chaque roue.';return}
+  if(counts[0]!==0||counts[1]!==1){compareNote.textContent='Regarde seulement le vert. Si une zone verte est coupée par des traits, compte chaque petite part.';return}
+  if(canAdjust)return;
+  canAdjust=true;
+  note.textContent='Zoum : 3 parts gagnantes sur 12. Maï : 6 sur 12. Maï offre donc plus de chances au départ.';
+  comparison.replaceChildren(instruction('Défi de réglage','Garde les trois zones vertes de Zoum. Appuie sur + pour agrandir les zones jusqu’à obtenir six parts vertes au total, puis vérifie.'));
+  pair.querySelector('.wheel').dispatchEvent(new Event('adjust-ready'));
+  pair.querySelector('button[aria-label^="Agrandir"]').focus();
+ },comparison,'primary');
 }
-function coinLab(el){
+function coinLab(el,done){
  el.innerHTML='<p>Remplis chaque case en choisissant le résultat des deux pièces. Puis surligne les cases où il y a exactement un pile.</p><table><thead><tr><th>Pièce 1 / Pièce 2</th><th>Pile</th><th>Face</th></tr></thead><tbody><tr><th>Pile</th><td></td><td></td></tr><tr><th>Face</th><td></td><td></td></tr></tbody></table>';
  const labels=['Pile–pile','Pile–face','Face–pile','Face–face'],placed=[-1,-1,-1,-1],selected=new Set();
  const pickers=row(el),r=row(el),out=status(el);let item=0,mark=false;
@@ -239,9 +298,9 @@ function coinLab(el){
   if(!placed.every((v,i)=>v===i)){out.textContent='Lis d’abord la ligne pour la pièce 1, puis la colonne pour la pièce 2.';return}
   mark=true;pickers.hidden=true;cells.forEach(b=>b.setAttribute('aria-pressed','false'));out.textContent='Tableau complété. Touche les cases avec exactement un pile.';
  },r);
- button('Vérifier le surlignage',()=>out.textContent=mark&&selected.size===2&&selected.has(1)&&selected.has(2)?'Exact ! Deux résultats sur quatre contiennent exactement un pile.':'Cherche une case avec un pile et une face, dans chacun des deux ordres.',r);
+ button('Vérifier le surlignage',()=>{if(mark&&selected.size===2&&selected.has(1)&&selected.has(2)){out.textContent='Exact ! Deux résultats sur quatre contiennent exactement un pile.';done()}else out.textContent='Cherche une case avec un pile et une face, dans chacun des deux ordres.'},r);
 }
-function createLab(el){
+function createLab(el,done){
  el.innerHTML='<div class="stage"><div class="pouch"><span class="pouch-label">Sac de Zoum</span></div></div><p>Touche les jetons pour changer leur couleur. Le bleu fait gagner Zoum.</p>';
  const colors=Array(8).fill(0),labels=['Rose','Bleu','Vert'];let first;
  const r=row(el),out=status(el);
@@ -250,34 +309,35 @@ function createLab(el){
   const blue=colors.filter(x=>x===1).length,green=colors.filter(x=>x===2).length;
   if(blue!==3){out.textContent='Il y a '+blue+' bleus sur 8. Ajuste le sac pour obtenir 3 bleus.';return}
   if(first===undefined){first=green;out.textContent='Premier sac validé. Garde trois bleus et change le nombre de jetons verts.';return}
-  out.textContent=first===green?'La composition est identique. Change le nombre de jetons verts.':'Deux compositions validées ! Dans les deux sacs, Zoum a 3 chances sur 8.';
+  if(first===green){out.textContent='La composition est identique. Change le nombre de jetons verts.';return}
+  out.textContent='Deux compositions validées ! Dans les deux sacs, Zoum a 3 chances sur 8.';done();
  },el);
 }
-function surveyLab(el){
+function surveyLab(el,done){
  el.innerHTML='<p>Choisis les groupes à qui poser la même question. Les nombres sont ceux des élèves favorables au terrain de foot.</p>';
  const picked=new Set(),r=row(el),out=status(el),groups=[['Foot',8,8],['Bibliothèque',2,8],['Dessin',3,8],['Cour de récréation',4,8]];
- groups.forEach(([label,yes,n],i)=>{const b=button(label,()=>{if(picked.has(i))picked.delete(i);else picked.add(i);b.setAttribute('aria-pressed',picked.has(i));const data=[...picked].map(j=>groups[j]);out.textContent=data.map(([g,y,t])=>g+' : '+y+'/'+t).join(' · ')+(data.length?' · Total : '+data.reduce((s,x)=>s+x[1],0)+' sur '+data.reduce((s,x)=>s+x[2],0):'Choisis un groupe.')},r);b.setAttribute('aria-pressed','false')});
+ groups.forEach(([label,yes,n],i)=>{const b=button(label,()=>{if(picked.has(i))picked.delete(i);else picked.add(i);b.setAttribute('aria-pressed',picked.has(i));const data=[...picked].map(j=>groups[j]);if(picked.has(0)&&picked.size>=3)done();out.textContent=data.map(([g,y,t])=>g+' : '+y+'/'+t).join(' · ')+(data.length?' · Total : '+data.reduce((s,x)=>s+x[1],0)+' sur '+data.reduce((s,x)=>s+x[2],0):'Choisis un groupe.')},r);b.setAttribute('aria-pressed','false')});
 }
-function chartLab(el){
+function chartLab(el,done){
  const pair=document.createElement('div');pair.className='pair';el.append(pair);
  const chart=(min,card)=>{card.innerHTML='<h3>Axe de '+min+' à 55</h3><div class="plot">'+[48,52].map(n=>'<div class="bar" style="height:'+((n-min)/(55-min)*100)+'%">'+n+'</div>').join('')+'</div><div class="labels"><span>Avant</span><span>Après</span></div>'};
  const a=document.createElement('div'),b=document.createElement('div');pair.append(a,b);chart(45,a);chart(0,b);
  let normalized=false;const r=row(el),out=status(el);
- const toggle=button('Ramener le premier axe à zéro',()=>{normalized=!normalized;chart(normalized?0:45,a);toggle.textContent=normalized?'Remettre le départ à 45':'Ramener le premier axe à zéro';out.textContent='Les deux valeurs restent 48 et 52 livres.'},r);
+ const toggle=button('Ramener le premier axe à zéro',()=>{normalized=!normalized;chart(normalized?0:45,a);toggle.textContent=normalized?'Remettre le départ à 45':'Ramener le premier axe à zéro';out.textContent='Les deux valeurs restent 48 et 52 livres.';if(normalized)done()},r);
 }
-function seriesLab(el){
+function seriesLab(el,done){
  el.innerHTML='<p>Chaque roue de l’expérience a une moitié gagnante et une moitié perdante. Fais six lancers par roue et cherche au moins trois victoires de suite.</p>';
  const r=row(el),out=status(el),list=document.createElement('ol');el.append(list);let total=0,hits=0;
  button('Tester 5 roues équitables',()=>{
   list.replaceChildren();
   for(let i=0;i<5;i++){const a=Array.from({length:6},()=>pick(2)?'G':'P'),hit=a.join('').includes('GGG');total++;if(hit)hits++;const item=document.createElement('li');item.textContent=a.join(' · ')+(hit?' · série de 3 gains ou plus':'');list.append(item)}
-  out.textContent=hits+' roues sur '+total+' ont donné au moins une série de trois gains. G = gagné, P = perdu.';
+  out.textContent=hits+' roues sur '+total+' ont donné au moins une série de trois gains. G = gagné, P = perdu.';if(hits)done();
  },r);
 }
-function geoLab(el){
+function geoLab(el,done){
  el.innerHTML='<p>Géo 3 · Évolution fictive sur une année. Retourne les quatre cartes pour expliquer les 1 000 habitants de plus.</p>';
  const r=row(el),out=status(el),seen=new Set();
- [['Arrivées',500],['Départs',700],['Naissances',1500],['Décès',300]].forEach(([name,n])=>{button(name,e=>{e.currentTarget.textContent=name+' · '+n.toLocaleString('fr-FR');seen.add(name);if(seen.size===4)out.textContent='Naissances moins décès : +1 200. Arrivées moins départs : −200. Total : +1 000.'},r)});
+ [['Arrivées',500],['Départs',700],['Naissances',1500],['Décès',300]].forEach(([name,n])=>{button(name,e=>{e.currentTarget.textContent=name+' · '+n.toLocaleString('fr-FR');seen.add(name);if(seen.size===4){out.textContent='Naissances moins décès : +1 200. Arrivées moins départs : −200. Total : +1 000.';done()}},r)});
 }
 activities.forEach(([title],i)=>button(title,()=>open(i),$(i<7?'games':'cases'),i===1?'featured':''));
 if(location.hash==='#fete-foraine')open(1);
