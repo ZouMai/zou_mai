@@ -20,7 +20,10 @@
 .mirror .doll .top-layer:not([hidden]),.mirror .doll .bottom-layer:not([hidden]){animation:wear .22s ease-out both}@keyframes wear{from{transform:translateY(-5px) scale(.96);opacity:.5}to{transform:none;opacity:1}}
 .cabine{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start}.cabine .atelier{grid-template-columns:minmax(0,1fr) minmax(105px,.7fr);gap:10px;align-items:center}.cabine .mirror{height:clamp(230px,34vw,335px);min-height:0;border-radius:22px}.cabine .mirror:before{border-radius:16px}.cabine .wardrobe h4{margin:.28rem 0}.cabine .wardrobe .row{gap:4px;margin-bottom:.3rem}.cabine .wardrobe .art-icon{width:34px}.cabine .wardrobe .visual-card{padding:3px 4px;gap:2px;font-size:.68rem}.cabine .wardrobe .feedback{font-size:.77rem;line-height:1.2;min-height:2.4em;margin:.4rem 0 0}.cabine .wardrobe-frame{margin:0}.cabine .wardrobe-frame h3{margin:0}.cabine .wardrobe-frame p{margin:.3rem 0;font-size:.85rem}.cabine .wardrobe-frame .row{margin:.35rem 0}.cabine .wardrobe-frame .row button{padding:4px 9px;min-height:34px}.cabine .tree{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:6px 0}.cabine .tree:before{left:16.67%;right:16.67%;display:block}.cabine .tree-branch:before{left:50%}.cabine .tree-branch h4{padding:3px;margin:0 0 5px}.cabine .tree-branch h4 .art-icon{width:31px}.cabine .tree-leaves{grid-template-columns:1fr;margin-left:4px;padding-left:4px;gap:4px}.cabine .outfit-tile{min-height:48px;display:grid;grid-template-columns:auto 1fr;text-align:left;gap:3px;font-size:.68rem}.cabine .outfit-tile .empty{grid-column:1/-1;text-align:center}.cabine .doll.small{width:27px}.cabine .tree-root{font-size:.72rem;padding:3px 10px}.panel:has(.cabine){padding:clamp(9px,1.6vw,19px)}.panel:has(.cabine) .step-footer{margin:8px 0 0}.panel:has(.cabine) .step-footer .feedback:empty{display:none}main:has(.cabine){max-width:1240px;padding-block:14px}main:has(.cabine) header{display:none}main:has(.cabine) #title{font-size:clamp(1.25rem,3vw,2rem);margin:.35em 0}
 @media(max-width:700px){.cabine{grid-template-columns:1fr;gap:8px}.cabine .mirror{height:clamp(165px,29vh,235px)}.cabine .atelier{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cabine .tree-branch h4 .art-icon{width:26px}.cabine .outfit-tile{min-height:39px}.cabine .doll.small{width:22px}.cabine .wardrobe-frame h3{font-size:1.14rem}}
-.unavailable-icon,.proof-visual .cross{background:#41243b;color:#ffafbd;border-radius:10px;font-weight:900;padding:4px 11px;font-size:1.55rem}.proof-visual{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0;font-weight:800}.proof-visual>span{display:inline-flex;align-items:center;gap:3px;padding:4px 10px;background:#233b34;color:#b9ff9f;border-radius:9px}.proof-visual .proof-pair .art-icon{width:30px}.proof-visual .visual-card{font-size:.68rem}</style>
+.unavailable-icon,.proof-visual .cross{background:#41243b;color:#ffafbd;border-radius:10px;font-weight:900;padding:4px 11px;font-size:1.55rem}.proof-visual{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0;font-weight:800}.proof-visual>span{display:inline-flex;align-items:center;gap:3px;padding:4px 10px;background:#233b34;color:#b9ff9f;border-radius:9px}.proof-visual .proof-pair .art-icon{width:30px}.proof-visual .visual-card{font-size:.68rem}
+.line-card{background:#242d49;border:1px solid #6e80a8;border-radius:16px;padding:12px 16px}.line-card p{margin:0}.line-card h3{margin:.5rem 0 .1rem}.probability-scale{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding-top:10px}.probability-scale:before{content:"";position:absolute;top:3px;left:8px;right:8px;height:4px;border-radius:5px;background:linear-gradient(90deg,#ff93c2,#ffc681,#fff387,#96eeb4,#73f4ed)}.probability-scale button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.2;padding:8px 3px;min-height:84px;overflow-wrap:anywhere}.probability-scale button span{font-size:.77rem;color:#dce1f9}.probability-scale .correct-stop{border:2px solid #b9ff9f;background:#284337}.probability-scale .retry-stop{border-color:#ffb0ca}.probability-scale button:disabled{opacity:.68}
+@media(max-width:550px){.probability-scale{gap:3px}.probability-scale button{font-size:.72rem;min-height:76px}.probability-scale button span{font-size:.62rem}.line-card{padding:10px}}
+</style>
 <main><header><a class="brand" href="ressources.html">ZouMaï · Ressources</a><div class="brand">Mathématiques CM2</div><h1>Labo du hasard</h1></header>
 <div id="home"><p>Donne ton avis, fais l’expérience, puis vérifie ce que tu as trouvé.</p><h2>Tableaux et arbres</h2><div class="cards" id="enumeration"></div><h2>Jeux de hasard</h2><div class="cards" id="games"></div><h2>Enquêtes</h2><div class="cards" id="cases"></div></div>
 <article id="mission" hidden><button id="back">Toutes les missions</button><h2 id="title" tabindex="-1"></h2><blockquote id="claim"></blockquote><div id="vote"></div><div id="lab" class="panel" hidden></div><section id="proof" hidden></section><p id="result" class="feedback" aria-live="polite"></p></article>
@@ -50,7 +53,8 @@ const activities=[
 ['Trois victoires, est-ce une preuve ?','Maï dit « J’ai gagné trois fois de suite, donc la roue est truquée. » Que peux-tu conclure ?', ['La roue est truquée','La roue est équitable','On manque d’informations'],2,'Trois victoires peuvent se produire avec une roue équitable.','J’inspecte la taille des secteurs ou je fais beaucoup plus d’essais.','Je décide en regardant uniquement les trois victoires.',seriesLab],
 ['La carte qui pose question','Zoum dit « La ville est passée de 10 000 à 11 000 habitants. Elle attire forcément de nouveaux habitants ! » Qu’en penses-tu ?', ['Cette hausse suffit','Il faut regarder les arrivées et les départs'],1,'Les naissances dépassent les décès de 1 200 et il y a 200 départs de plus que d’arrivées. La ville grandit quand même de 1 000 habitants.','Je compare les arrivées aux départs pour voir si le solde des déplacements est positif.','Je regarde uniquement la population totale.',geoLab],
 ['Le menu de Zoum · Tableau','Zoum propose des pâtes ou du riz avec un yaourt ou une compote. Avec le riz, seule la compote est disponible. Combien de menus peut-il servir ?', ['2 menus','3 menus','4 menus'],1,'Deux menus avec les pâtes et un avec le riz : 2 + 1 = 3.', '', '',menuLab],
-['La cabine de Maï · Arbre et tableau','Maï a trois hauts et deux bas. Chaque tenue contient un haut et un bas. Combien de tenues différentes peut-elle composer ?', ['5 tenues','6 tenues','8 tenues'],1,'Pour chacun des trois hauts, il existe deux choix de bas. Les six chemins complets représentent six tenues différentes.','', '',outfitLab]
+['La cabine de Maï · Arbre et tableau','Maï a trois hauts et deux bas. Chaque tenue contient un haut et un bas. Combien de tenues différentes peut-elle composer ?', ['5 tenues','6 tenues','8 tenues'],1,'Pour chacun des trois hauts, il existe deux choix de bas. Les six chemins complets représentent six tenues différentes.','', '',outfitLab],
+['La ligne des probabilités','Range chaque événement sur la ligne, de impossible à certain.', [],0,'','','',probabilityLine]
 ];
 let active,initial,changed=new Set();
 const missions=[
@@ -66,7 +70,8 @@ const missions=[
  ['Vérifie si trois victoires peuvent arriver avec une roue équitable.','Teste cinq roues. Cherche G · G · G dans les résultats. Relance si tu ne vois aucune série.','Tu as observé une série de trois gains avec une roue équitable.'],
  ['Cherche ce qui explique la hausse de population.','Retourne les quatre cartes. Compare arrivées et départs, puis naissances et décès.','Les deux différences expliquent ensemble le changement de population.'],
  ['Compose un plat et un dessert pour chaque menu possible.','Place un dessert dans chaque case possible. Avec le riz, seule la compote est disponible. Utilise la croix pour le menu indisponible.','Le tableau contient trois menus possibles et une case barrée.'],
- ['Cherche combien de tenues on peut composer avec trois hauts et deux bas.','Habille Maï avec un haut et un bas. Les nouvelles tenues apparaissent automatiquement dans l’arbre.','Les six tenues sont trouvées. Dans l’arbre, chaque haut mène aux deux bas. Dans le tableau, chaque case est remplie.']
+ ['Cherche combien de tenues on peut composer avec trois hauts et deux bas.','Habille Maï avec un haut et un bas. Les nouvelles tenues apparaissent automatiquement dans l’arbre.','Les six tenues sont trouvées. Dans l’arbre, chaque haut mène aux deux bas. Dans le tableau, chaque case est remplie.'],
+ ['Range les événements du quotidien selon leurs chances de se produire.','Lis la situation, puis touche le mot qui correspond.','']
 ];
 function instruction(step, message){
  const guide=document.createElement('div');guide.className='guide-card';
@@ -97,10 +102,10 @@ function open(i){
   const next=button('Vérification express',showProof,footer,'primary');next.disabled=true;
   const done=()=>{next.disabled=false;if(i!==12)checkpoint.textContent=missions[i][2];};
   activities[i][7](lab,done);
-  if(i!==12){lab.prepend(guide);guide.tabIndex=-1;guide.focus()}
-  lab.append(footer);
+  if(i<12){lab.prepend(guide);guide.tabIndex=-1;guide.focus()}
+  if(i!==13)lab.append(footer);
  };
- if(i===12){$('vote').hidden=true;$('claim').hidden=true;startLab()}
+ if(i>=12){$('vote').hidden=true;$('claim').hidden=true;startLab()}
  else{
   $('vote').hidden=false;$('claim').hidden=false;
   choices($('vote'),options,j=>{
@@ -309,10 +314,11 @@ function wheelLab(el,fair,done){
 function coinLab(el,done){
  el.innerHTML='<p>Remplis chaque case en choisissant le résultat des deux pièces. Puis surligne les cases où il y a exactement un pile.</p><table><thead><tr><th>Pièce 1 / Pièce 2</th><th>Pile</th><th>Face</th></tr></thead><tbody><tr><th>Pile</th><td></td><td></td></tr><tr><th>Face</th><td></td><td></td></tr></tbody></table>';
  const labels=['Pile–pile','Pile–face','Face–pile','Face–face'],placed=[-1,-1,-1,-1],selected=new Set();
- const pickers=row(el),r=row(el),out=status(el);let item=0,mark=false;
+ const pickers=row(el),r=row(el),out=status(el);let item,mark=false;
  choices(pickers,labels,i=>{item=i;out.textContent=labels[i]+' sélectionné. Choisis sa case.'});
  const cells=Array.from(el.querySelectorAll('td')).map((td,i)=>button('Placer',()=>{
   if(mark){if(selected.has(i))selected.delete(i);else selected.add(i);cells[i].setAttribute('aria-pressed',selected.has(i));return}
+  if(item===undefined){out.textContent='Choisis d’abord un résultat à placer.';return}
   placed[i]=item;cells[i].textContent=labels[item];
  },td));
  button('Vérifier le tableau',()=>{
@@ -365,7 +371,7 @@ const outfitItems=['Jean','Short'];
 function menuLab(el,done){
  buildEnumerations(el,done,{
   groups:['Pâtes','Riz'],items:menuItems,tree:false,
-  cue:'Exemple : pâtes + yaourt. Le riz peut être servi avec la compote seulement.',
+  cue:'Lis le plat à gauche, puis le dessert en haut. Remplis chaque case ou barre-la si le menu est indisponible.',
   blocked:[1,0],
   name:'Menu'
  });
@@ -518,7 +524,7 @@ function buildEnumerations(el,done,{groups,items,tree,cue,name,blocked}){
  }
  el.append(layout);
  const body=tree?null:layout.createTBody();
- const values=groups.map(()=>items.map(()=>undefined));values[0][0]=0;
+ const values=groups.map(()=>items.map(()=>undefined));
  const cells=groups.map((group,g)=>{
   let branch;
   if(tree){
@@ -549,7 +555,6 @@ function buildEnumerations(el,done,{groups,items,tree,cue,name,blocked}){
     cell.setAttribute('aria-label',(tree?group+', branche '+(k+1):group+', colonne '+item)+' · '+(value===undefined?'À compléter':value===items.length?unavailable:group+' + '+pieces[value]));
    }
    paint();targets.set(cell,place);
-   if(g===0&&k===0){cell.classList.add('correct');cell.disabled=true}
    return cell;
   });
  });
@@ -569,9 +574,71 @@ function buildEnumerations(el,done,{groups,items,tree,cue,name,blocked}){
   feedback.textContent=(tree?'Arbre complet : compte les chemins qui vont jusqu’au bout.':'Tableau complet. Compte seulement les menus possibles.');done();
  },el,'primary');
 }
-const activityButtons=activities.map(([title],i)=>button(title,()=>open(i),$(i===5||i>=11?'enumeration':i<7?'games':'cases'),i===1?'featured':''));
+function probabilityLine(el){
+ const vocab=[
+  ['Impossible','Aucune chance'],
+  ['Peu probable','Moins d’une chance sur deux'],
+  ['Une chance sur deux','Autant de chances que cela arrive ou non'],
+  ['Très probable','Plus d’une chance sur deux'],
+  ['Certain','Ça arrive à coup sûr']
+ ];
+ const cases=[
+  ['Dans un tiroir, il y a quatre paires de chaussettes, toutes noires. Tu prends une paire sans regarder.','Prendre une paire blanche.',0,'Il n’y a aucune paire blanche.'],
+  ['Sur quatre tickets identiques, un seul offre un livre. Tu en tires un au hasard.','Gagner le livre.',1,'Un seul ticket sur quatre fait gagner le livre.'],
+  ['À la cantine, deux cartes identiques sont retournées. L’une montre une soupe, l’autre une salade. Tu en choisis une au hasard.','Tirer la carte « soupe ».',2,'Une carte sur deux montre une soupe.'],
+  ['Dans une boîte, il y a quatre crayons verts et un crayon orange. Tu en pioches un au hasard.','Piocher un crayon vert.',3,'Quatre crayons sur cinq sont verts.'],
+  ['Dans une corbeille, il y a des pommes et des poires, et seulement ces deux fruits. Tu prends un fruit.','Prendre une pomme ou une poire.',4,'Tous les fruits sont des pommes ou des poires.'],
+  ['Le distributeur contient cinq balles : quatre bleues et une jaune. Il en laisse tomber une au hasard.','Recevoir une balle bleue.',3,'Quatre balles sur cinq sont bleues.'],
+  ['Tu fais tourner la roue de la kermesse. Une moitié est rouge et l’autre est bleue.','La flèche s’arrête sur le bleu.',2,'Le bleu occupe exactement la moitié de la roue.'],
+  ['Le sac de sport contient uniquement trois ballons de basket et deux ballons de foot. Tu en prends un.','Prendre un ballon de rugby.',0,'Il n’y a aucun ballon de rugby dans le sac.'],
+  ['Dans une boîte de six feutres, deux sont violets et quatre sont noirs. Tu en prends un au hasard.','Prendre un feutre violet.',1,'Deux feutres sur six sont violets, soit moins de la moitié.'],
+  ['Les quatre cartes d’un jeu affichent les numéros 1, 2, 3 et 4. Tu en tires une.','Tirer un numéro inférieur à 5.',4,'Les quatre numéros sont inférieurs à 5.']
+ ];
+ let index=0,solved=false;
+ const progress=document.createElement('p');progress.className='step';el.append(progress);
+ const card=document.createElement('div');card.className='line-card';el.append(card);
+ const situation=document.createElement('p');const event=document.createElement('h3');
+ event.tabIndex=-1;card.append(situation,event);
+ const hint=document.createElement('p');hint.textContent='Touche la bonne place sur la ligne.';el.append(hint);
+ const scale=document.createElement('div');scale.className='probability-scale';scale.setAttribute('role','group');scale.setAttribute('aria-label','De impossible à certain');el.append(scale);
+ const stops=vocab.map(([word,meaning],j)=>{
+  const stop=button('',()=>classify(j),scale);
+  const title=document.createElement('strong');title.textContent=word;
+  const definition=document.createElement('span');definition.textContent=meaning;
+  stop.append(title,definition);return stop;
+ });
+ const out=status(el);
+ const next=button('Situation suivante',()=>{if(index===cases.length-1){index=0}else index++;render(true)},el,'primary');next.hidden=true;
+ function classify(j){
+  if(solved)return;
+  const [, ,answer,why]=cases[index];
+  stops.forEach(stop=>stop.classList.remove('correct-stop','retry-stop'));
+  if(j!==answer){
+   stops[j].classList.add('retry-stop');
+   out.textContent=answer===0?'Cherche si l’événement peut arriver au moins une fois.':answer===4?'Vérifie si l’événement arrive dans tous les cas.':'Compare les cas où cela arrive avec la moitié des possibilités.';
+   return;
+  }
+  solved=true;stops[j].classList.add('correct-stop');
+  stops.forEach((stop,k)=>{if(k!==j)stop.disabled=true});
+  out.textContent='✓ '+wordAt(j)+' · '+why;
+  next.textContent=index===cases.length-1?'Rejouer les 10 situations':'Situation suivante';
+  if(index===cases.length-1)progress.textContent='10 situations classées sur 10';
+  next.hidden=false;
+ }
+ function wordAt(i){return vocab[i][0]}
+ function render(focus){
+  solved=false;
+  progress.textContent='Situation '+(index+1)+' sur '+cases.length;
+  [situation.textContent,event.textContent]=cases[index];
+  stops.forEach(stop=>{stop.classList.remove('correct-stop','retry-stop');stop.disabled=false});
+  out.textContent='';next.hidden=true;
+  if(focus)event.focus();
+ }
+ render(false);
+}
+const activityButtons=activities.map(([title],i)=>button(title,()=>open(i),$(i===5||i===11||i===12?'enumeration':i<7||i===13?'games':'cases'),i===1?'featured':''));
 $('back').onclick=()=>{$('mission').hidden=true;$('home').hidden=false;window.scrollTo(0,0);activityButtons[active].focus()};
-const directMissions={'#fete-foraine':1,'#deux-pieces':5,'#tableau':11,'#arbre':12};
+const directMissions={'#fete-foraine':1,'#deux-pieces':5,'#tableau':11,'#arbre':12,'#ligne':13};
 function openDirect(){if(Object.hasOwn(directMissions,location.hash))open(directMissions[location.hash])}
 window.addEventListener('hashchange',openDirect);openDirect();
 </script></html>
