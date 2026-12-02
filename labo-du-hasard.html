@@ -9,9 +9,9 @@
 .pouch:after{content:"";position:absolute;top:3px;left:22%;width:56%;height:8px;border-radius:14px;background:repeating-linear-gradient(112deg,#71462d 0 2px,#e6c399 2px 6px);box-shadow:0 3px 4px #412419}.pouch-label{background:#473024;color:#fff4db;border:1px dashed #e7c89a;border-radius:6px;padding:3px 12px;font-weight:750}.pouch[data-shake=true]{animation:shake .45s ease both}.bag-window{display:grid;gap:8px;text-align:center}.tokens{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.token{box-shadow:inset 0 3px 5px #fff9,inset 0 -4px 5px #0005,0 4px 7px #0007;border:1px solid #fff6}.draw-slot{min-height:54px;display:grid;place-items:center}.draw-slot .token{animation:land .38s cubic-bezier(.15,.7,.25,1.3) both}
 @keyframes shake{20%,60%{transform:rotate(-10deg)}40%,80%{transform:rotate(10deg)}}@keyframes land{from{transform:translateY(-21px) scale(.5);opacity:.25}to{transform:none;opacity:1}}
 .wheel{border:6px solid #c39b54;box-shadow:0 0 0 2px #5e4234,0 10px 24px #000a,inset 0 0 0 2px #fff9;background:#19192b;isolation:isolate}.wheel:before{content:"";width:25px;height:28px;top:-18px;background:linear-gradient(135deg,#fff5bd,#f4a843 60%,#9c451f);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px #000)}.wheel-disc{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 15px #0008;will-change:transform}.wheel-disc:after{content:"";position:absolute;inset:42%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5b4,#b07c37 52%,#483021);box-shadow:0 2px 5px #000b;border:2px solid #ebc477}.wheel .mark{width:20px;height:20px;background:#fff1b7;box-shadow:0 1px 4px #0009}.wheel.spinning{cursor:progress}.wheel .result-mark{background:#ffdf80;border-color:#613d20}.die[data-rolling=true]{animation:shake .42s ease both}.proof-board{display:grid;gap:10px;margin:12px 0}.proof-slot{display:grid;gap:5px;border:1px dashed #7b8aac;background:#121629;border-radius:14px;padding:12px 14px;min-height:69px}.proof-slot strong{color:var(--cyan)}.proof-slot span{color:#e6e9ff}.proof-board~.row button[aria-pressed=true]{border-color:#b9f796;background:#243a32}.row button:disabled{opacity:.55;cursor:wait}.option-note{color:#d6dbf1}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.die{background:linear-gradient(145deg,#fff,#e1daee 75%,#a69fb7);box-shadow:inset 0 2px 3px #fff,0 5px 0 #857c99,0 10px 12px #08091599}.die svg{width:78%;height:78%}.die-stage{min-height:110px}.draw-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}.draw-compare p{margin:0;color:var(--cyan);font-weight:750}.step{color:var(--cyan);font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.instruction{font-size:clamp(1.13rem,2.7vw,1.42rem);font-weight:750;margin:.3rem 0 1rem}.guide-card{border:2px solid #5b889b;border-radius:16px;padding:14px;margin:12px 0;background:#15273a}.guide-card p{margin:.25rem 0}.guide-card h3{margin:.2rem 0}.step-footer{margin:18px 0}.step-footer button:disabled{opacity:.55;cursor:default}</style>
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.die{background:linear-gradient(145deg,#fff,#e1daee 75%,#a69fb7);box-shadow:inset 0 2px 3px #fff,0 5px 0 #857c99,0 10px 12px #08091599}.die svg{width:78%;height:78%}.die-stage{min-height:110px}.draw-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}.draw-compare p{margin:0;color:var(--cyan);font-weight:750}.step{color:var(--cyan);font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.instruction{font-size:clamp(1.13rem,2.7vw,1.42rem);font-weight:750;margin:.3rem 0 1rem}.guide-card{border:2px solid #5b889b;border-radius:16px;padding:14px;margin:12px 0;background:#15273a}.guide-card p{margin:.25rem 0}.guide-card h3{margin:.2rem 0}.step-footer{margin:18px 0}.step-footer button:disabled{opacity:.55;cursor:default}.enumeration{margin:1rem 0}.enumeration th{font-size:.92rem}.enumeration td,.enumeration th{border:1px solid #64657e}.enumeration .correct{border-color:var(--lime);background:#26382d}.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:16px;margin:12px 0}.tree-root{text-align:center;border:1px solid var(--cyan);border-radius:12px;margin:0 auto;padding:8px;width:fit-content}.tree-branch{position:relative;text-align:center;padding:12px 0 0}.tree-branch:before{content:"";position:absolute;top:0;left:50%;height:12px;border-left:2px solid #7d93ae}.tree-branch h4{margin:0 0 8px;padding:8px;background:#26344b;border-radius:10px}.tree-leaves{display:grid;gap:6px;margin-left:12px;padding-left:9px;border-left:2px solid #7d93ae}.tree-leaves button{position:relative}.tree-leaves button:before{content:"";position:absolute;top:50%;left:-11px;width:10px;border-top:2px solid #7d93ae}.piece-button{font-weight:750}</style>
 <main><header><a class="brand" href="ressources.html">ZouMaï · Ressources</a><div class="brand">Mathématiques CM2</div><h1>Labo du hasard</h1></header>
-<div id="home"><p>Donne ton avis, fais l’expérience, puis assemble les indices qui prouvent ta réponse.</p><div class="cards" id="games"></div><h2>Enquêtes</h2><div class="cards" id="cases"></div></div>
+<div id="home"><p>Donne ton avis, fais l’expérience, puis assemble les indices qui prouvent ta réponse.</p><h2>Tableaux et arbres</h2><div class="cards" id="enumeration"></div><h2>Jeux de hasard</h2><div class="cards" id="games"></div><h2>Enquêtes</h2><div class="cards" id="cases"></div></div>
 <article id="mission" hidden><button id="back">Toutes les missions</button><h2 id="title" tabindex="-1"></h2><blockquote id="claim"></blockquote><div id="vote"></div><div id="lab" class="panel" hidden></div><section id="proof" hidden></section><p id="result" class="feedback" aria-live="polite"></p></article>
 </main>
 <script>
@@ -37,7 +37,9 @@ const activities=[
 ['Le sondage trompeur','Zoum dit « Toute l’école veut un terrain de foot ! » Il a interrogé huit enfants à l’entraînement. Qui interroger ensuite ?', ['Uniquement son équipe','Des élèves de classes et de goûts variés','Uniquement ses amis'],1,'Interroger des élèves de classes et de goûts variés permet de recueillir davantage de points de vue.','Je choisis des élèves aux profils variés.','Je pose la question à plus de joueurs de la même équipe.',surveyLab],
 ['Les deux graphiques racontent-ils la même chose ?','Maï dit « Le premier graphique montre une hausse beaucoup plus forte. » Qu’en penses-tu ?', ['Le premier montre une plus forte hausse','Ils montrent la même hausse','Le second montre une plus forte hausse'],1,'Les deux graphiques montrent quatre emprunts de plus, de 48 à 52. Le départ de l’axe change l’impression visuelle.','Je compare les valeurs et le point de départ des axes.','Je compare seulement les hauteurs à l’œil.',chartLab],
 ['Trois victoires, est-ce une preuve ?','Maï dit « J’ai gagné trois fois de suite, donc la roue est truquée. » Que peux-tu conclure ?', ['La roue est truquée','La roue est équitable','On manque d’informations'],2,'Trois victoires peuvent se produire avec une roue équitable.','J’inspecte la taille des secteurs ou je fais beaucoup plus d’essais.','Je décide en regardant uniquement les trois victoires.',seriesLab],
-['La carte qui pose question','Zoum dit « La ville est passée de 10 000 à 11 000 habitants. Elle attire forcément de nouveaux habitants ! » Qu’en penses-tu ?', ['Cette hausse suffit','Il faut regarder les arrivées et les départs'],1,'Les naissances dépassent les décès de 1 200 et il y a 200 départs de plus que d’arrivées. La ville grandit quand même de 1 000 habitants.','Je compare les arrivées aux départs pour voir si le solde des déplacements est positif.','Je regarde uniquement la population totale.',geoLab]
+['La carte qui pose question','Zoum dit « La ville est passée de 10 000 à 11 000 habitants. Elle attire forcément de nouveaux habitants ! » Qu’en penses-tu ?', ['Cette hausse suffit','Il faut regarder les arrivées et les départs'],1,'Les naissances dépassent les décès de 1 200 et il y a 200 départs de plus que d’arrivées. La ville grandit quand même de 1 000 habitants.','Je compare les arrivées aux départs pour voir si le solde des déplacements est positif.','Je regarde uniquement la population totale.',geoLab],
+['Le menu de Zoum · Tableau','Zoum propose deux plats et trois desserts. Chaque menu contient un plat et un dessert. Combien de menus différents peut-il proposer ?', ['5 menus','6 menus','9 menus'],1,'Chacun des deux plats peut accompagner les trois desserts. Les six cases complétées représentent six menus différents.','', '',menuLab],
+['Les tenues de Maï · Arbre','Maï a trois hauts et deux bas. Chaque tenue contient un haut et un bas. Combien de tenues différentes peut-elle composer ?', ['5 tenues','6 tenues','8 tenues'],1,'Pour chacun des trois hauts, il existe deux choix de bas. Les six chemins complets représentent six tenues différentes.','', '',outfitLab]
 ];
 let active,initial,finalChoice,reason,secondProof,changed=new Set();
 const missions=[
@@ -51,7 +53,9 @@ const missions=[
  ['Choisis qui interroger pour recueillir des avis différents.','Sélectionne le groupe Foot et au moins deux autres groupes. Compare leurs réponses.','Tu as entendu des avis de plusieurs groupes.'],
  ['Vérifie si les deux graphiques montrent la même hausse.','Ramène le premier axe à zéro, puis lis les valeurs écrites sur les barres.','Les deux graphiques vont de 48 à 52 emprunts.'],
  ['Vérifie si trois victoires peuvent arriver avec une roue équitable.','Teste cinq roues. Cherche G · G · G dans les résultats. Relance si tu ne vois aucune série.','Tu as observé une série de trois gains avec une roue équitable.'],
- ['Cherche ce qui explique la hausse de population.','Retourne les quatre cartes. Compare arrivées et départs, puis naissances et décès.','Les deux différences expliquent ensemble le changement de population.']
+ ['Cherche ce qui explique la hausse de population.','Retourne les quatre cartes. Compare arrivées et départs, puis naissances et décès.','Les deux différences expliquent ensemble le changement de population.'],
+ ['Cherche combien de menus on peut composer avec deux plats et trois desserts.','Choisis un dessert, puis touche une case de sa colonne pour l’associer au plat de la ligne. La première case est donnée en exemple.','Le tableau est complet : à chaque plat correspondent trois desserts.'],
+ ['Cherche combien de tenues on peut composer avec trois hauts et deux bas.','Pour chaque haut, place les deux bas possibles au bout de ses branches. Le premier chemin est donné en exemple.','L’arbre est complet : chaque haut mène aux deux bas.']
 ];
 function instruction(step, message){
  const guide=document.createElement('div');guide.className='guide-card';
@@ -98,13 +102,15 @@ const proofPieces=[
  ['Premier groupe interrogé','Élèves à l’entraînement de foot','Élèves de toute l’école','Groupe à ajouter','Élèves de plusieurs classes et activités','Uniquement la même équipe de foot'],
  ['Avant','48 emprunts','45 emprunts','Après','52 emprunts','55 emprunts'],
  ['Une observation possible','Trois gains de suite sur une roue équitable','Une roue équitable alterne toujours gain et perte','Indication à chercher','La taille des zones gagnantes','La couleur préférée de Maï'],
- ['Arrivées moins départs','−200 habitants','+200 habitants','Naissances moins décès','+1 200 habitants','+1 000 habitants']
+ ['Arrivées moins départs','−200 habitants','+200 habitants','Naissances moins décès','+1 200 habitants','+1 000 habitants'],
+ ['Menus possibles pour un seul plat','3 menus','2 menus','Menus possibles pour les deux plats','6 menus','5 menus'],
+ ['Chemins possibles pour un seul haut','2 chemins','3 chemins','Chemins complets pour les trois hauts','6 chemins','5 chemins']
 ];
 function showProof(){
  if(!$('proof').hidden){$('proof').querySelector('h3').focus();return}
  const el=$('proof');el.hidden=false;el.innerHTML='<div class="step">3 / 3 · Prouve-le !</div><h3 tabindex="-1">Ton avis après l’expérience</h3>';
  const [, ,options,answer,lesson]=activities[active];
- const prompts=['Le 6 est-il devenu plus ou moins probable ?','Avant de modifier la roue de Zoum, quelle roue donnait le plus de chances ?','Quelle couleur a le plus de chances de sortir ?','Quel sac donne le plus de chances de tirer un bleu ?','Fallait-il modifier la roue pour la rendre équitable ?','Combien de chances d’obtenir exactement un pile ?','Combien de compositions sont possibles ?','Qui interroger ensuite ?','Les deux graphiques montrent-ils la même hausse ?','Que peux-tu conclure après trois victoires ?','La hausse de la population suffit-elle pour savoir si la ville attire des habitants ?'];
+ const prompts=['Le 6 est-il devenu plus ou moins probable ?','Avant de modifier la roue de Zoum, quelle roue donnait le plus de chances ?','Quelle couleur a le plus de chances de sortir ?','Quel sac donne le plus de chances de tirer un bleu ?','Fallait-il modifier la roue pour la rendre équitable ?','Combien de chances d’obtenir exactement un pile ?','Combien de compositions sont possibles ?','Qui interroger ensuite ?','Les deux graphiques montrent-ils la même hausse ?','Que peux-tu conclure après trois victoires ?','La hausse de la population suffit-elle pour savoir si la ville attire des habitants ?','Combien de menus différents le tableau contient-il ?','Combien de tenues différentes l’arbre contient-il ?'];
  const question=document.createElement('p');question.textContent=prompts[active];el.append(question);
  choices(el,options,i=>{finalChoice=i;$('result').textContent=''});
  const hint=document.createElement('p');hint.textContent='Retrouve ce que tu as observé. Touche une carte sous chaque case pour compléter ta preuve.';el.append(hint);
@@ -339,7 +345,79 @@ function geoLab(el,done){
  const r=row(el),out=status(el),seen=new Set();
  [['Arrivées',500],['Départs',700],['Naissances',1500],['Décès',300]].forEach(([name,n])=>{button(name,e=>{e.currentTarget.textContent=name+' · '+n.toLocaleString('fr-FR');seen.add(name);if(seen.size===4){out.textContent='Naissances moins décès : +1 200. Arrivées moins départs : −200. Total : +1 000.';done()}},r)});
 }
-activities.forEach(([title],i)=>button(title,()=>open(i),$(i<7?'games':'cases'),i===1?'featured':''));
-if(location.hash==='#fete-foraine')open(1);
-$('back').onclick=()=>{$('mission').hidden=true;$('home').hidden=false;window.scrollTo(0,0);Array.from(document.querySelectorAll('.cards button'))[active].focus()};
+const menuItems=['Yaourt','Compote','Poire'];
+const outfitItems=['Jean','Short'];
+function menuLab(el,done){
+ buildEnumerations(el,done,{
+  groups:['Pâtes','Riz'],items:menuItems,tree:false,
+  cue:'Dans la case modèle, on lit « Pâtes et yaourt ». Continue en croisant chaque ligne avec chaque colonne.',
+  name:'Menu'
+ });
+}
+function outfitLab(el,done){
+ buildEnumerations(el,done,{
+  groups:['T-shirt','Pull','Chemise'],items:outfitItems,tree:true,
+  cue:'Suis le chemin modèle : Tenue → T-shirt → Jean. Un chemin complet donne une tenue.',
+  name:'Tenue'
+ });
+}
+function buildEnumerations(el,done,{groups,items,tree,cue,name}){
+ const example=document.createElement('p');example.textContent=cue;el.append(example);
+ const picked=document.createElement('div');el.append(picked);
+ let choice;
+ const feedback=status(el);
+ choices(picked,items,i=>{choice=i;feedback.textContent=items[i]+' sélectionné. Choisis où le placer.'});
+ const layout=document.createElement(tree?'div':'table');layout.className=tree?'tree':'enumeration';
+ if(tree){
+  const root=document.createElement('p');root.className='tree-root';root.textContent=name;el.append(root);
+ }else{
+  const header=layout.createTHead().insertRow();
+  ['Plat / Dessert',...items].forEach(value=>{const th=document.createElement('th');th.scope='col';th.textContent=value;header.append(th)});
+ }
+ el.append(layout);
+ const body=tree?null:layout.createTBody();
+ const values=groups.map(()=>items.map(()=>undefined));values[0][0]=0;
+ const cells=groups.map((group,g)=>{
+  let branch;
+  if(tree){
+   const column=document.createElement('div');column.className='tree-branch';layout.append(column);
+   const head=document.createElement('h4');head.textContent=group;column.append(head);
+   branch=document.createElement('div');branch.className='tree-leaves';column.append(branch);
+  }else{
+   branch=body.insertRow();const head=document.createElement('th');head.scope='row';head.textContent=group;branch.append(head);
+  }
+  return items.map((item,k)=>{
+   const parent=tree?branch:branch.insertCell();
+   const cell=button('À compléter',()=>{
+    if(choice===undefined){feedback.textContent='Choisis d’abord '+(tree?'un bas':'un dessert')+'.';return}
+    values[g][k]=choice;cell.classList.remove('correct');paint();feedback.textContent='Combinaison placée : '+group+' + '+items[choice]+'.';
+   },parent,'piece-button');
+   function paint(){
+    const value=values[g][k];cell.textContent=value===undefined?'À compléter':group+' + '+items[value];
+    cell.setAttribute('aria-label',(tree?group+', branche '+(k+1):group+', colonne '+item)+' · '+cell.textContent);
+   }
+   paint();
+   if(g===0&&k===0){cell.classList.add('correct');cell.disabled=true}
+   return cell;
+  });
+ });
+ button(tree?'Vérifier mon arbre':'Vérifier mon tableau',()=>{
+  let issue='';
+  values.forEach((v,g)=>{
+   const complete=v.every(x=>x!==undefined);
+   const duplicate=complete&&new Set(v).size!==items.length;
+   v.forEach((x,k)=>cells[g][k].classList.toggle('correct',tree?complete&&!duplicate:x===k));
+   if(issue)return;
+   if(!complete){issue='Complète toutes les '+(tree?'branches de ':'cases de la ligne ')+groups[g]+'.';return}
+   if(tree&&duplicate){issue='Avec '+groups[g]+', tu as placé deux fois le même bas. Cherche le bas qui manque.';return}
+   if(!tree&&v.some((x,k)=>x!==k))issue='Sur la ligne '+groups[g]+', vérifie que chaque dessert correspond au titre de sa colonne.';
+  });
+  if(issue){feedback.textContent=issue;return}
+  feedback.textContent=(tree?'Arbre complet : compte les chemins qui vont jusqu’au bout.':'Tableau complet : compte les cases remplies, sans les titres.');done();
+ },el,'primary');
+}
+const activityButtons=activities.map(([title],i)=>button(title,()=>open(i),$(i===5||i>=11?'enumeration':i<7?'games':'cases'),i===1?'featured':''));
+$('back').onclick=()=>{$('mission').hidden=true;$('home').hidden=false;window.scrollTo(0,0);activityButtons[active].focus()};
+const directMissions={'#fete-foraine':1,'#deux-pieces':5,'#tableau':11,'#arbre':12};
+if(location.hash in directMissions)open(directMissions[location.hash]);
 </script></html>
