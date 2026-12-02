@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141026">
+<title>Aliénor et la « Chasse royale » · ZouMaï</title>
+<style>
+:root{color-scheme:dark;--ink:#fff5e3;--muted:#e3cfe0;--gold:#ffcf77;--pink:#ffa4da;--edge:#594067;--panel:#231a33}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top,#382245,#141026 40rem);font:1.1rem/1.6 system-ui,sans-serif}
+main{width:min(72rem,100% - 2rem);margin:auto;padding:1.5rem 0 3rem}
+a{color:var(--gold);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font:700 clamp(2.5rem,7vw,5.25rem)/1 Georgia,serif;margin:.5rem 0 1rem}
+h2{font-size:clamp(1.65rem,4vw,2.4rem);margin-top:0}
+header{margin:2rem 0}
+.eyebrow{color:var(--pink);font-weight:750;letter-spacing:.08em}
+header p{max-width:45ch}
+figure{margin:0}
+.picture{display:block;border:1px solid var(--edge);border-radius:1rem;overflow:hidden;background:var(--panel)}
+img{display:block;width:100%;height:auto}
+figcaption,footer{margin-top:.65rem;color:var(--muted);font-size:.93rem}
+section{margin-top:1.5rem;padding:clamp(1rem,4vw,2.1rem);border:1px solid var(--edge);border-radius:1rem;background:var(--panel)}
+.choices{display:flex;flex-wrap:wrap;gap:.55rem}
+button{color:var(--ink);background:#352549;border:1px solid #9777aa;border-radius:.65rem;min-height:44px;padding:.55rem .85rem;font:inherit;cursor:pointer;text-align:left}
+button:hover:not(:disabled),button.next{background:#533762}
+button:disabled{cursor:default}
+button.correct{border-color:#86f8be;background:#204332}
+button.incorrect{border-color:#ffa896;background:#582b37}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.feedback{color:#ffe0ad;min-height:1.65em;margin:.65rem 0}
+.counter{color:var(--pink);font-size:.9rem;font-weight:700}
+.prompt{font-size:1.2rem;margin:.5rem 0}
+.bio{max-width:72ch}
+details{margin-top:1rem}
+summary{cursor:pointer;color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+<a href="ressources.html#hd">Retour aux arts</a>
+<header>
+<p class="eyebrow">ARTS VISUELS · CM2</p>
+<h1>Aliénor et la « Chasse royale »</h1>
+<p>À Chinon, une peinture du Moyen Âge montre cinq cavaliers. Quels détails ont donné son nom à la scène ? Aliénor se cache-t-elle parmi eux ?</p>
+</header>
+<figure>
+<a class="picture" href="https://upload.wikimedia.org/wikipedia/commons/1/1d/Chasse_royale%2C_fresque_de_la_chapelle_Sainte-Radegonde.JPG" target="_blank" rel="noopener">
+<img width="1500" height="820" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Chasse_royale%2C_fresque_de_la_chapelle_Sainte-Radegonde.JPG" alt="Peinture murale de Chinon. Des cavaliers se suivent en rang au milieu de zones où la peinture s’est effacée.">
+</a>
+<figcaption>Chapelle Sainte-Radegonde, Chinon · Seconde moitié du XIIᵉ siècle. Clique sur la photo pour l’agrandir. Photo <a href="https://commons.wikimedia.org/wiki/File:Chasse_royale,_fresque_de_la_chapelle_Sainte-Radegonde.JPG">Chinpat, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+</figure>
+<section aria-labelledby="observe">
+<h2 id="observe">À la chasse aux détails</h2>
+<p>Observe les lignes, les couleurs des vêtements et la façon dont les cavaliers occupent le mur.</p>
+<div id="observation"></div>
+</section>
+<section aria-labelledby="clues">
+<h2 id="clues">Indice ou hypothèse ?</h2>
+<p>Un <strong>indice</strong> est un détail que tu peux repérer dans la peinture. Une <strong>hypothèse</strong> est une explication possible que tu proposes à partir des indices.</p>
+<div id="interpretation"></div>
+<details><summary>Lire les deux interprétations de la scène</summary>
+<p>Le faucon posé sur un poing ganté a donné l’idée d’une chasse au vol. Certains chercheurs proposent une autre lecture : le cortège pourrait représenter Aliénor conduite en captivité. Les couronnes font penser à une famille royale. L’identité des cavaliers et le sens de la scène restent discutés.</p></details>
+</section>
+<section aria-labelledby="life">
+<h2 id="life">Deux couronnes pour Aliénor</h2>
+<div class="bio">
+<p>Aliénor hérite de l’Aquitaine en <strong>1137</strong>. La même année, elle épouse Louis VII et devient reine de France. Leur mariage est annulé en <strong>1152</strong>. Elle épouse alors Henri Plantagenêt, qui devient roi d’Angleterre en <strong>1154</strong>. Aliénor devient reine d’Angleterre.</p>
+<p>Elle est la mère de Richard Cœur de Lion et de Jean sans Terre, qui deviennent tous les deux rois d’Angleterre. Après avoir soutenu la révolte de ses fils contre Henri II, Aliénor est gardée en captivité pendant de longues années. Elle meurt en <strong>1204</strong>. On peut voir son gisant, une sculpture qui la représente allongée, à l’abbaye de Fontevraud.</p>
+</div>
+<h3>Reconstitue la frise</h3>
+<p>Choisis à chaque tour l’événement qui s’est produit en premier parmi ceux qui restent.</p>
+<div id="timeline"></div>
+</section>
+<footer>Sources · <a href="https://www.ville-chinon.fr/fileadmin/contenu/documents/patrimoine/focus_chapelle_ste_radegonde-focusstc.pdf">Ville de Chinon</a> · <a href="https://www.persee.fr/doc/ccmed_0007-9731_1999_num_42_168_2766">Cahiers de civilisation médiévale</a> · <a href="https://www.fontevraud.fr/histoire-alienor-daquitaine-fontevraud/">Abbaye royale de Fontevraud</a></footer>
+</main>
+<script>
+const observations = [
+  ["Comment les cavaliers sont-ils disposés ?", ["En cercle", "À la suite les uns des autres", "En deux groupes face à face"], 1, "La succession des cavaliers entraîne le regard le long du mur."],
+  ["Quel accessoire distingue deux personnages ?", ["Une couronne", "Un casque à plume", "Un bouclier rond"], 0, "Les couronnes attirent le regard et signalent un rang élevé."],
+  ["Quel animal, en plus des chevaux, peut-on repérer ?", ["Un chien près des sabots", "Un cerf devant la troupe", "Un oiseau sur un poing"], 2, "Le faucon est un des indices qui ont donné l’idée d’une chasse."]
+];
+const interpretations = [
+  ["« Deux personnages portent une couronne. »", 0, "On peut montrer les deux couronnes sur la peinture."],
+  ["« L’un des personnages pourrait être Aliénor. »", 1, "Cette identification est une proposition discutée par les historiens."],
+  ["« Les cavaliers participent peut-être à une chasse au faucon. »", 1, "L’oiseau est visible. Le but de la sortie reste à interpréter."],
+  ["« Des parties de la peinture sont effacées. »", 0, "Les zones lacunaires font partie de ce qu’on observe aujourd’hui."]
+].map(([prompt, answer, explanation]) => [prompt, ["Indice visible", "Hypothèse"], answer, explanation]);
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+function quiz(root, questions) {
+  let index = 0;
+  let points = 0;
+  function show(moveFocus = false) {
+    root.replaceChildren();
+    if (index === questions.length) {
+      const result = element("p", points + " bonnes réponses sur " + questions.length + ".", "prompt");
+      result.tabIndex = -1;
+      const restart = element("button", "Rejouer", "next");
+      restart.onclick = () => { index = 0; points = 0; show(true); };
+      root.append(result, restart);
+      result.focus();
+      return;
+    }
+    const [question, labels, correct, explanation] = questions[index];
+    const prompt = element("h3", question, "prompt");
+    prompt.tabIndex = -1;
+    const choices = element("div", "", "choices");
+    const feedback = element("p", "", "feedback");
+    feedback.setAttribute("role", "status");
+    const next = element("button", index + 1 === questions.length ? "Voir le résultat" : "Question suivante", "next");
+    next.hidden = true;
+    next.onclick = () => { index += 1; show(true); };
+    const buttons = labels.map((label, choice) => {
+      const button = element("button", label);
+      button.onclick = () => {
+        if (choice === correct) points += 1;
+        buttons.forEach(option => { option.disabled = true; });
+        buttons[correct].classList.add("correct");
+        if (choice !== correct) button.classList.add("incorrect");
+        feedback.textContent = (choice === correct ? "Bien vu ! " : "Réponse : " + labels[correct] + ". ") + explanation;
+        next.hidden = false;
+        next.focus();
+      };
+      return button;
+    });
+    choices.append(...buttons);
+    root.append(element("p", "Question " + (index + 1) + " sur " + questions.length, "counter"), prompt, choices, feedback, next);
+    if (moveFocus) prompt.focus();
+  }
+  show();
+}
+
+quiz(document.querySelector("#observation"), observations);
+quiz(document.querySelector("#interpretation"), interpretations);
+
+const timeline = document.querySelector("#timeline");
+const dates = [
+  [1137, "Aliénor hérite de l’Aquitaine et devient reine de France."],
+  [1152, "Aliénor épouse Henri Plantagenêt."],
+  [1154, "Aliénor devient reine d’Angleterre."],
+  [1204, "Aliénor meurt et est inhumée à Fontevraud."]
+];
+const order = [2, 0, 3, 1];
+let position = 0;
+function showTimeline(moveFocus = false) {
+  const heading = element("h4", position === dates.length ? "Frise terminée !" : "Quel événement vient maintenant ?", "prompt");
+  heading.tabIndex = -1;
+  const list = element("ol", "");
+  dates.slice(0, position).forEach(([year, event]) => list.append(element("li", year + " — " + event)));
+  const choices = element("div", "", "choices");
+  const feedback = element("p", "", "feedback");
+  feedback.setAttribute("role", "status");
+  if (position === dates.length) {
+    const restart = element("button", "Recommencer", "next");
+    restart.onclick = () => { position = 0; showTimeline(true); };
+    choices.append(restart);
+  }
+  order.filter(index => index >= position).forEach(index => {
+    const button = element("button", dates[index][1]);
+    button.onclick = () => {
+      if (index !== position) {
+        feedback.textContent = "Cet événement vient plus tard. Essaie encore.";
+        return;
+      }
+      position += 1;
+      showTimeline(true);
+    };
+    choices.append(button);
+  });
+  timeline.replaceChildren(heading, list, choices, feedback);
+  if (moveFocus) heading.focus();
+}
+showTimeline();
+</script>
+</body>
+</html>
