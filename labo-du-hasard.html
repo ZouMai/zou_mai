@@ -315,28 +315,51 @@ function die(el,done){
 
 function wheels(el,done){
  const pair=node(el,'div','','pair');
- function wheel(name,green){
+ const rounds=node(el,'div');
+ const first={zoum:[0,1,2],mai:[0,1,2,3,4],zoumTotal:8,maiTotal:8};
+ const final={zoum:[0,1,4,5],mai:[0,2,4,6,8],zoumTotal:8,maiTotal:12};
+ function wheel(name){
   const card=node(pair,'div','','wheel-card');
   node(card,'h3',name);
   const disc=node(card,'div','','wheel');
   disc.setAttribute('role','img');
-  function paint(parts){
-   disc.style.background='repeating-conic-gradient(#101124 0deg 2deg,transparent 2deg 45deg), conic-gradient(#c8ff85 0deg '+(parts*45)+'deg,#996cf0 '+(parts*45)+'deg 360deg)';
-   disc.setAttribute('aria-label',parts+' parts vertes sur 8');
-  }
-  paint(green);
-  return paint;
+  return (green,total)=>{
+   const angle=360/total;
+   const sectors=Array.from({length:total},(_,i)=>(green.includes(i)?'#c8ff85':'#996cf0')+' '+(i*angle)+'deg '+((i+1)*angle)+'deg');
+   disc.style.background='repeating-conic-gradient(#101124 0deg 2deg,transparent 2deg '+angle+'deg), conic-gradient('+sectors.join(',')+')';
+   disc.setAttribute('aria-label',green.length+' parts vertes sur '+total);
+  };
  }
- wheel('Roue de Zoum',3);
- const paintMai=wheel('Roue de Maï',5);
- const next=task(el,'Au départ, quelle roue donne le plus de chances de gagner ?');
- const options=choices(next,['Zoum','Maï','Les deux se valent'],i=>{
-  if(i!==1){say('Compte les parts vertes de chaque roue. Chacune a huit parts égales.');return}
-  lock(options);say('Maï : 5 chances sur 8. Zoum : 3 chances sur 8.',true);adjust();
- });
- const say=feedback(next);
+ const paintZoum=wheel('Roue de Zoum');
+ const paintMai=wheel('Roue de Maï');
+ function round({zoum,mai,zoumTotal,maiTotal},hard){
+  rounds.replaceChildren();paintZoum(zoum,zoumTotal);paintMai(mai,maiTotal);
+  const part=task(rounds,hard?'Défi bonus · Les parts vertes sont dispersées':'Compte les chances de chaque roue');
+  node(part,'p',hard?'Compte les parts vertes et toutes les parts de chaque roue. Les deux roues ont des découpages différents.':'Compte les parts vertes sur toutes les parts. Tu peux écrire une fraction équivalente.');
+  const fields=node(part,'div','','pair');
+  let ready=0;
+  function finishCount(){if(++ready===2)compare()}
+  for(const [name,green,total] of [['Zoum',zoum,zoumTotal],['Maï',mai,maiTotal]]){
+   const box=node(fields,'section');
+   node(box,'h4','Chances de gagner de '+name);
+   countForm(box,green.length,total,green.length+' parts vertes sur '+total+'.',finishCount);
+  }
+  function compare(){
+   const compareTask=task(part,'Quelle roue donne le plus de chances de gagner ?');
+   const answers=choices(compareTask,['Zoum','Maï','Les deux se valent'],i=>{
+    if(i!==(hard?0:1)){
+     say(hard?'La roue de Zoum est verte à moitié. Vérifie si les 5 parts vertes de Maï font la moitié de ses 12 parts.':'Les roues ont le même nombre de parts. Compare les parts vertes.');
+     return;
+    }
+    lock(answers);say(hard?'Zoum : 4/8, soit 1/2. Maï : 5/12, soit moins de la moitié. Zoum gagne plus souvent.':'5 parts sur 8, c’est plus que 3 parts sur 8. Maï a plus de chances.',true);
+    if(hard)done();else adjust();
+   });
+   const say=feedback(compareTask);
+   focus(compareTask.querySelector('h3'));
+  }
+ }
  function adjust(){
-  const part=task(el,'Règle la roue de Maï pour qu’elle donne les mêmes chances que celle de Zoum.');
+  const part=task(rounds,'Règle la roue de Maï pour qu’elle donne les mêmes chances que celle de Zoum.');
   const row=node(part,'div','','row');
   let green=5;
   const less=button(row,'− Une part verte',()=>change(-1));
@@ -344,20 +367,20 @@ function wheels(el,done){
   const value=node(row,'span','5 parts vertes sur 8');
   value.setAttribute('aria-live','polite');
   function change(delta){
-   green+=delta;paintMai(green);
+   green+=delta;paintMai(Array.from({length:green},(_,i)=>i),8);
    less.disabled=green===0;more.disabled=green===8;
-   value.textContent=green+' parts vertes sur 8';
-   check('');
+   value.textContent=green+' parts vertes sur 8';check('');
   }
   const verify=button(part,'Vérifier le réglage',()=>{
-   if(green!==3){check('La roue de Zoum a 3 parts vertes sur 8. Compare les deux nombres de parts vertes.');return}
+   if(green!==3){check('La roue de Zoum a 3 parts vertes sur 8. Compare les parts vertes.');return}
    lock([less,more,verify]);
-   check('Même nombre de parts gagnantes, même nombre de parts au total : les roues donnent les mêmes chances.',true);
-   done();
+   check('Les deux roues donnent 3 chances sur 8.',true);
+   const next=button(part,'Défi bonus',()=>round(final,true),'primary');next.focus();
   },'primary');
   const check=feedback(part);
   focus(part.querySelector('h3'));
  }
+ round(first,false);
 }
 
 function coins(el,done){
@@ -405,9 +428,31 @@ function coins(el,done){
   }
   lock([...cards,verify]);
   say('Les quatre résultats sont à leur place. Pile puis face et face puis pile sont deux résultats différents.',true);
-  toggle=highlight(el,cells,[0,1,2],'Nouvelle règle : tu gagnes si pile apparaît au moins une fois.',part=>{
-   countForm(part,3,4,'Pile apparaît dans trois des quatre cases. Même pile–pile compte une seule fois.',done);
-  });
+  const rounds=[
+   ['Obtiens pile aux deux lancers.',[0],'Seul pile puis pile convient : 1 chance sur 4.'],
+   ['Obtiens exactement un pile.',[1,2],'Pile puis face et face puis pile conviennent : 2 sur 4, soit 1 sur 2.'],
+   ['Obtiens au moins un pile.',[0,1,2],'Pile puis pile convient aussi, et cette case ne compte qu’une fois : 3 sur 4.'],
+   ['Obtiens deux résultats identiques.',[0,3],'Pile puis pile et face puis face conviennent : 2 sur 4, soit 1 sur 2.'],
+   ['Obtiens trois piles en deux lancers.',[],'Deux lancers donnent au plus deux piles : c’est impossible.'],
+   ['Obtiens au moins un résultat, pile ou face.',[0,1,2,3],'Les quatre cases conviennent : c’est certain, 4 sur 4.']
+  ];
+  const rule=node(build,'p','','kicker');
+  table.before(rule);
+  const challenge=node(el,'div');
+  function play(index){
+   challenge.replaceChildren();
+   const [label,winning,why]=rounds[index];
+   rule.textContent='Défi '+(index+1)+' sur '+rounds.length+' · '+label;
+   cells.forEach(cell=>cell.disabled=false);
+   toggle=highlight(challenge,cells,winning,label,part=>{
+    countForm(part,winning.length,4,why,()=>{
+     if(index===rounds.length-1){done();return}
+     const next=button(part,'Défi suivant',()=>play(index+1),'primary');
+     next.focus();
+    });
+   });
+  }
+  play(0);
  },'primary');
  const say=feedback(build);
 }
@@ -499,7 +544,7 @@ function chest(el,done){
 const steps=[
  ['La ligne','Situe les chances des événements du quotidien.',line],
  ['Le dé','Observe les six faces d’un dé équilibré. Chacune a la même chance de sortir.',die],
- ['Les roues','À la fête foraine, on gagne quand la flèche s’arrête sur le vert. Chaque roue est divisée en huit parts de même taille.',wheels],
+ ['Les roues','À la fête foraine, on gagne quand la flèche s’arrête sur le vert. Chaque roue est divisée en parts de même taille.',wheels],
  ['Le tableau','On lance deux fois une pièce équilibrée. À chaque lancer, on peut obtenir pile ou face.',coins],
  ['L’arbre','Un chemin raconte les deux tirages dans l’ordre. À toi de construire tous les chemins.',chest]
 ];
