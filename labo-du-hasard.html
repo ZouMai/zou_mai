@@ -79,7 +79,7 @@ td button{width:100%;padding:5px 2px;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:450px){main{padding:12px}nav button{flex:1;padding:4px;font-size:.83rem}th{font-size:.8rem}.branch button{font-size:.72rem}table{border-spacing:3px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.dice-arena{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(160px,1fr);gap:16px;align-items:start}.dice-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:14px 0}.pip-face{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);aspect-ratio:1;min-width:0;min-height:0;padding:16%;align-items:center;justify-items:center;border:2px solid #dacff8;border-radius:22%;background:linear-gradient(145deg,#fff,#eae2fb 68%,#cab7ec);box-shadow:inset 0 2px 3px #fff,0 5px 0 #796498,0 9px 13px #05051c78}.pip{width:63%;aspect-ratio:1;border-radius:50%;background:#272149;box-shadow:inset 0 1px 2px #100a28}.pip-face[aria-pressed=true]{background:linear-gradient(145deg,#daff9d,#7ee9ac);border-color:#d6ff8c;box-shadow:0 4px 0 #42885e,0 0 13px #aaff8b78}.pip-face:disabled{opacity:1}.dice-tray{display:grid;justify-items:center;gap:7px;padding:20px 10px 12px;border:2px solid #8663a7;border-radius:22px;background:radial-gradient(ellipse at 50% 40%,#514170,#241b39 73%);box-shadow:inset 0 0 13px #09031e}.dice-tray p{text-align:center;margin:8px 0;font-weight:700}.pip-face.rolled{width:80px;padding:13px}.pip-face.rolling{animation:diceTumble .62s cubic-bezier(.27,.75,.45,1)}@keyframes diceTumble{0%{transform:none}30%{transform:translate(-12px,-17px) rotate(-95deg)}65%{transform:translate(12px,-8px) rotate(110deg)}100%{transform:none}}@media(max-width:600px){.dice-arena{grid-template-columns:1fr}.dice-tray{grid-template-columns:auto 1fr auto;align-items:center;padding:9px}.pip-face.rolled{width:44px;padding:7px}.dice-board{gap:4px}}@media(prefers-reduced-motion:reduce){.pip-face.rolling{animation:none}}</style>
 </head>
 <body>
 <main>
@@ -145,21 +145,25 @@ function countForm(parent,winners,total,explain,then){
   field.setAttribute('aria-label',label);
   return field;
  }
- const numerator=number('Nombre de résultats gagnants');
- node(fields,'span','chance(s) sur');
- const denominator=number('Nombre total de résultats possibles');
- const submit=node(fields,'button','Vérifier le calcul','primary');
+ const numerator=number('Numérateur de la probabilité');
+ node(fields,'span','/');
+ const denominator=number('Dénominateur de la probabilité');
+ const submit=node(fields,'button','Vérifier','primary');
  submit.type='submit';
  const say=feedback(form);
  form.addEventListener('submit',event=>{
   event.preventDefault();
   const values=[numerator,denominator].map(field=>field.value.trim());
   if(values.some(value=>!/^\d+$/.test(value))){
-   say('Écris les deux nombres : les résultats gagnants, puis tous les résultats possibles.');
+   say('Écris les deux nombres de la fraction.');
    return;
   }
-  if(Number(values[1])!==total){say('Pour le deuxième nombre, compte tous les résultats, même ceux qui ne gagnent pas.');return}
-  if(Number(values[0])!==winners){say('Pour le premier nombre, compte seulement les résultats allumés.');return}
+  const [num,den]=values.map(Number);
+  if(!den){say('Le nombre du bas doit être supérieur à zéro.');return}
+  if(num*total!==winners*den){
+   say('Compte les résultats gagnants sur tous les résultats. Tu peux aussi écrire une fraction équivalente.');
+   return;
+  }
   say(explain,true);
   lock([numerator,denominator,submit]);
   then();
@@ -191,11 +195,26 @@ function highlight(parent,controls,winning,question,after){
 function line(el,done){
  const vocab=['Impossible','Peu probable','Une chance sur deux','Très probable','Certain'];
  const cards=[
-  ['Dans un pot, il y a 4 crayons verts et 1 orange. Tu prends un crayon au hasard.','Tirer un crayon vert.',3,'Quatre crayons sur cinq sont verts : plus de la moitié.'],
-  ['Une boîte contient seulement des chaussettes noires. Tu en prends une.','Prendre une chaussette blanche.',0,'Aucune chaussette n’est blanche.'],
-  ['Deux tickets identiques au toucher sont mélangés. Un seul fait gagner.','Tirer le ticket gagnant.',2,'Un ticket sur deux fait gagner : exactement la moitié.'],
-  ['Dans une corbeille, il y a uniquement des pommes et des poires. Tu prends un fruit.','Prendre une pomme ou une poire.',4,'Tous les fruits sont des pommes ou des poires.'],
-  ['Dans un jeu de cinq cartes, une seule porte une étoile. Tu tires une carte au hasard.','Tirer une étoile.',1,'Une carte sur cinq porte une étoile : moins de la moitié.']
+  ['Dans le frigo de Zoum, il reste six yaourts. Ils sont tous à la fraise. Il en prend un.','Attraper un yaourt au cornichon.',0,'Aucun yaourt n’est au cornichon.'],
+  ['Maï ouvre son tiroir : huit chaussettes licorne et deux chaussettes à moustaches. Elle en pioche une au hasard.','Tirer une chaussette licorne.',3,'Huit chaussettes sur dix sont des licornes.'],
+  ['Deux enveloppes identiques : dans l’une, un bon pour un cookie ; dans l’autre, un bon pour ramasser les miettes. Maï en choisit une au hasard.','Gagner le cookie.',2,'Une enveloppe sur deux contient le bon pour le cookie.'],
+  ['Zoum pioche un déguisement dans une malle qui contient seulement des capes de super-héros.','Sortir une cape.',4,'Tous les déguisements dans la malle sont des capes.'],
+  ['Le distributeur contient neuf balles avec un sourire et une balle qui fait la grimace. Une balle sort au hasard.','Recevoir la balle qui fait la grimace.',1,'Une seule balle sur dix fait la grimace.'],
+  ['À la cantine des monstres, un panier contient uniquement quatre pommes et deux poires. Zoum prend un fruit.','Attraper une pizza.',0,'Une pizza ne fait pas partie des fruits du panier.'],
+  ['Le DJ de la kermesse mélange huit cartes : sept disent « Danse du robot » et une dit « Danse du poulpe ». Il en tire une au hasard.','Danser comme un robot.',3,'Sept cartes sur huit demandent la danse du robot.'],
+  ['Une roue a quatre parts égales : deux bananes et deux fraises. Maï la lance.','Tomber sur une banane.',2,'Deux parts sur quatre, c’est la moitié de la roue.'],
+  ['Dans la trousse de Maï, il n’y a que des gommes en forme de fromage. Elle en pioche une.','Piocher une gomme en forme de fromage.',4,'Toutes les gommes ont cette forme.'],
+  ['Dans un sac, il y a six petits canards identiques au toucher. Un seul porte une couronne. Tu en prends un au hasard.','Trouver le roi des canards.',1,'Un seul canard sur six porte la couronne.'],
+  ['Pour la photo, Zoum a seulement des chapeaux de sorcier et des casquettes. Il en prend un dans sa valise.','Sortir un bonnet de bain.',0,'La valise ne contient aucun bonnet de bain.'],
+  ['La boîte de biscuits contient six dinosaures et deux fusées. Maï en prend un au hasard.','Piocher un biscuit dinosaure.',3,'Six biscuits sur huit sont des dinosaures.'],
+  ['Zoum ferme les yeux et choisit un jeton parmi trois jetons « prout » et trois jetons « pouêt », identiques au toucher.','Tirer un jeton « pouêt ».',2,'Trois jetons sur six disent « pouêt » : c’est la moitié.'],
+  ['Tous les tickets de la tombola donnent un autocollant, et certains donnent aussi un badge. Tu prends un ticket.','Gagner au moins un autocollant.',4,'Chaque ticket donne un autocollant.'],
+  ['Une boîte contient deux crayons à paillettes et huit crayons ordinaires, de la même taille. Zoum pioche au hasard.','Tirer un crayon à paillettes.',1,'Deux crayons sur dix ont des paillettes.'],
+  ['La roue du goûter a huit parts égales : six parts « crêpe » et deux « tartine ». Tu tournes la roue.','Gagner une crêpe.',3,'Six des huit parts font gagner une crêpe.'],
+  ['Les cases de la marelle sont numérotées de 1 à 8. Maï tire l’un de ces numéros.','Tirer un numéro supérieur à 8.',0,'Le numéro 8 est le plus grand de la série.'],
+  ['Dans une boîte de jeu, il reste deux pièces rouges et deux bleues. Tu en pioches une au hasard.','Piocher une pièce bleue.',2,'Deux pièces sur quatre sont bleues.'],
+  ['Dans le train fantôme, toutes les places ont une ceinture jaune. Tu t’assois à une place libre.','Avoir une ceinture jaune.',4,'Toutes les places ont une ceinture jaune.'],
+  ['Dans un paquet de dix cartes, une seule dit « Ton cartable sait danser ». Tu tires une carte au hasard.','Tirer la carte du cartable danseur.',1,'Une carte sur dix montre cette phrase.']
  ];
  let index=0,solved=false;
  const scene=node(el,'div','','scene');
@@ -206,7 +225,7 @@ function line(el,done){
   if(solved)return;
   const [, ,correct,why]=cards[index];
   if(answer!==correct){
-   say('Cherche combien de résultats permettent que cela arrive. Compare avec la moitié.');
+   say(correct===0?'Est-ce que cela peut arriver au moins une fois ?':correct===4?'Vérifie si cela arrive dans tous les cas.':'Compare les résultats qui conviennent avec la moitié.');
    return;
   }
   solved=true;
@@ -229,37 +248,69 @@ function line(el,done){
 }
 
 function die(el,done){
- const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
- const board=node(el,'div','','row die-row');
- let toggle;
- const controls=faces.map((face,i)=>{
-  const control=button(board,face,()=>toggle(i));
-  control.setAttribute('aria-label','Face '+(i+1));
-  return control;
- });
- toggle=highlight(el,controls,[1,3,5],'Zoum gagne s’il obtient un nombre pair.',part=>{
-  countForm(part,3,6,'2, 4 et 6 font gagner : 3 chances sur 6.',practice);
- });
- function practice(){
-  const part=task(el,'Le prochain lancer');
-  node(part,'p','Maï a obtenu trois 6 de suite avec le même dé équilibré. Combien de chances a-t-elle d’obtenir un 6 au prochain lancer ?');
-  const answers=choices(part,['1 chance sur 6','Plus d’une chance sur 6','Moins d’une chance sur 6'],i=>{
-   if(i!==0){say('Regarde les six faces : combien portent un 6 ?',false);return}
-   say('Une seule des six faces porte un 6. Les trois lancers précédents ne changent aucune face.',true);
-   lock(answers);done();
+ const missions=[
+  ['Ouvre le coffre en faisant un 4.',[4],'Une seule face porte un 4 : 1 chance sur 6.'],
+  ['Fais un 7 pour réveiller le dragon.',[],'Le dé s’arrête à 6. Faire 7 est impossible : 0 sur 6.'],
+  ['Gagne si le nombre est inférieur à 7.',[1,2,3,4,5,6],'Toutes les faces conviennent. C’est certain : 6 sur 6, soit 1 sur 1.'],
+  ['Pour gagner, fais 5 ou 6.',[5,6],'Deux faces conviennent : 2 sur 6, soit 1 sur 3.'],
+  ['Le robot se réveille si tu fais un nombre pair.',[2,4,6],'Trois faces sur six conviennent : 3 sur 6, soit 1 sur 2.'],
+  ['Le loup gagne avec un nombre impair OU un nombre supérieur à 4.',[1,3,5,6],'1, 3, 5 et 6 font gagner. Le 5 compte une seule fois : 4 sur 6, soit 2 sur 3.'],
+  ['Maï vient de faire trois 6. Elle gagne si elle fait encore 6 au prochain lancer.',[6],'Le dé équilibré garde les mêmes faces. Il y a toujours 1 chance sur 6.']
+ ];
+ const pips=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+ function paintFace(face,value){
+  face.replaceChildren();
+  pips[value].forEach(i=>{
+   const pip=node(face,'span','','pip');pip.style.gridArea=(Math.floor(i/3)+1)+' / '+(i%3+1);
   });
-  const say=feedback(part);
-  const scene=node(part,'div','','row');
-  const result=node(scene,'span','⚅ ⚅ ⚅','roll');
-  result.setAttribute('role','status');
-  button(scene,'Essayer un lancer',()=>{
-   const value=Math.floor(Math.random()*6);
-   result.textContent=faces[value]+' ('+(value+1)+')';
-   result.classList.remove('turn');
-   requestAnimationFrame(()=>result.classList.add('turn'));
-  });
-  focus(part.querySelector('h3'));
  }
+ let index=0,rolling=false;
+ const arena=node(el,'div','','dice-arena');
+ const challenge=node(arena,'div');
+ const tray=node(arena,'div','','dice-tray');
+ const rolled=node(tray,'div','','pip-face rolled');rolled.setAttribute('aria-hidden','true');paintFace(rolled,1);
+ const live=node(tray,'p','À toi de lancer.');live.setAttribute('aria-live','polite');
+ const roll=button(tray,'Lancer le dé',()=>{
+  if(rolling)return;
+  rolling=true;roll.disabled=true;
+  const value=1+Math.floor(Math.random()*6);
+  const missionAtRoll=index;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shuffle=reduce?null:setInterval(()=>paintFace(rolled,1+Math.floor(Math.random()*6)),85);
+  rolled.classList.add('rolling');
+  setTimeout(()=>{
+   if(shuffle!==null)clearInterval(shuffle);
+   paintFace(rolled,value);rolled.classList.remove('rolling');
+   const wins=missions[missionAtRoll][1].includes(value);
+   if(index===missionAtRoll)live.textContent='Résultat : '+value+(wins?' · Gagné !':' · Ce lancer ne fait pas gagner.');
+   rolling=false;roll.disabled=false;
+  },reduce?0:620);
+ });
+ function render(){
+  challenge.replaceChildren();
+  const [question,winning,why]=missions[index];
+  node(challenge,'p','Défi '+(index+1)+' sur '+missions.length,'kicker');
+  const board=node(challenge,'div','','dice-board');
+  const controls=pips.slice(1).map((_,i)=>{
+   const face=button(board,'',()=>toggle(i),'pip-face');
+   face.setAttribute('aria-label','Face '+(i+1));paintFace(face,i+1);return face;
+  });
+  const toggle=highlight(challenge,controls,winning.map(n=>n-1),question,part=>{
+   const winCount=winning.length;
+   node(part,'p','Écris les chances sous forme de fraction. Tu peux simplifier.');
+   countForm(part,winCount,6,why,()=>{
+    if(index===missions.length-1){done();return}
+    const next=button(part,'Défi suivant',()=>{index++;render()},'primary');
+    next.focus();
+   });
+  });
+  const taskPanel=challenge.lastElementChild;
+  taskPanel.querySelector('p').after(board);
+  const prompt=challenge.querySelector('h3');
+  if(prompt)focus(prompt);
+  live.textContent='À toi de lancer.';
+ }
+ render();
 }
 
 function wheels(el,done){
