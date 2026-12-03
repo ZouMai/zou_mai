@@ -169,7 +169,7 @@ function countForm(parent,winners,total,explain,then){
   then();
  });
 }
-function highlight(parent,controls,winning,question,after){
+function highlight(parent,controls,winning,question,after,{allowNone=false}={}){
  const el=task(parent,question);
  node(el,'p','Touche les résultats qui font gagner. Tu peux modifier ta sélection avant de vérifier.');
  controls.forEach(control=>control.setAttribute('aria-pressed','false'));
@@ -178,13 +178,19 @@ function highlight(parent,controls,winning,question,after){
   if(selected.has(i))selected.delete(i);else selected.add(i);
   controls[i].setAttribute('aria-pressed',selected.has(i));
  };
+ const noFace=allowNone?button(el,'Aucune face · Impossible',()=>{
+  if(winning.length){say('Regarde les six faces : au moins une convient.');return}
+  selected.clear();controls.forEach(control=>control.setAttribute('aria-pressed','false'));
+  verify.click();
+ }):null;
  const verify=button(el,'Vérifier ma sélection',()=>{
   if([...selected].some(i=>!winning.includes(i))){
    say('Un résultat allumé ne respecte pas la règle. Relis-la et vérifie chaque résultat choisi.');
    return;
   }
   if(selected.size!==winning.length){say('Il manque au moins un résultat. Vérifie aussi ceux que tu as laissés éteints.');return}
-  lock([...controls,verify]);say('Tous les résultats gagnants sont allumés.',true);
+  lock([...controls,verify]);if(noFace)noFace.disabled=true;
+  say(winning.length?'Tous les résultats gagnants sont allumés.':'Aucun résultat ne convient.',true);
   after(el);
  },'primary');
  const say=feedback(el);
@@ -363,14 +369,17 @@ function die(el,done){
    face.setAttribute('aria-label','Face '+(i+1));paintFace(face,i+1);return face;
   });
   const toggle=highlight(challenge,controls,winning.map(n=>n-1),question,part=>{
-   const winCount=winning.length;
-   node(part,'p','Écris les chances sous forme de fraction. Tu peux simplifier.');
-   countForm(part,winCount,6,why,()=>{
+   function advance(){
     if(index===missions.length-1){done();return}
     const next=button(part,'Défi suivant',()=>{index++;render()},'primary');
     next.focus();
-   });
-  });
+   }
+   if(!winning.length){
+    node(part,'p',why,'pass');advance();return;
+   }
+   node(part,'p','Écris les chances sous forme de fraction. Tu peux simplifier.');
+   countForm(part,winning.length,6,why,advance);
+  },{allowNone:true});
   const taskPanel=challenge.lastElementChild;
   taskPanel.querySelector('p').after(board);
   const prompt=challenge.querySelector('h3');
