@@ -45,7 +45,7 @@
         width: min(100%, 15rem);
       }
     }
-  </style>
+  #mission-lecture{grid-column:1/-1;min-height:180px;border:2px solid #65edff!important;background:linear-gradient(135deg,#102b40,#19182f)!important;box-shadow:0 0 24px #49d9ff55;padding:24px;color:#fff}#mission-lecture h3{font-size:clamp(1.7rem,5vw,2.7rem);margin:8px 0}.rased-ready{display:block;color:#81f8ff;font-weight:900;letter-spacing:.08em;font-size:.8rem}.rased-pending{opacity:.62;cursor:default!important;pointer-events:none;filter:saturate(.6)}.rased-build{display:block;margin-top:12px;color:#ffdb78;font-weight:800}.rased-header p strong{display:block;color:#ffdb78;font-size:1.15rem;margin-bottom:8px}</style>
   <script src="site-tracking.js" defer></script>
 </head>
 <body class="rased-home" data-zm-no-neon>
@@ -54,7 +54,7 @@
       <div>
         <a href="index.html">← Accueil Zou Maï</a>
         <h1>Espace RASED</h1>
-        <p>Choisis une activité de lecture, d’écriture ou de maths.</p>
+        <p><strong>🚧 Attention : espace en construction.</strong> Mission Lecture est le seul parcours actuellement mis en avant. Les autres activités sont en cours de révision.</p>
       </div>
       <img class="rased-illustration" src="images/rased/accueil-rased.webp" width="960" height="640" alt="" decoding="async">
     </header>
@@ -71,25 +71,25 @@
         <img class="rased-illustration" src="images/rased/parcours-et-methode.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
         <div>
           <h2 id="titre-parcours">Parcours et méthode</h2>
-          <p class="rased-summary">Pour suivre une progression complète.</p>
+          <p class="rased-summary">Retrouve le parcours de Zoum. Les autres outils sont en construction.</p>
         </div>
       </div>
       <div class="rased-grid">
         <a class="rased-card" id="mission-lecture" href="https://mission-lecture-sensei-zou-mai.zou-mai.chatgpt.site/">
-          <h3>Mission Lecture</h3>
+          <span class="rased-ready">PARCOURS À DÉCOUVRIR</span><h3>Mission Lecture</h3>
           <p>Des parcours avec Zoum pour écouter, construire des mots et lire de petites histoires.</p>
           <span class="rased-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="rased-card" href="rased-app.html">
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Parcours du code</h3>
           <p>Avancer par étapes avec des consignes audio et des exercices adaptés.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="rased-card" href="methode-lecture/">
+          <span class="rased-build">🚧 En construction</span>
+        </div>
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Méthode de lecture</h3>
           <p>Ouvrir le manuel numérique du CP pour écouter, lire et écrire.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
+          <span class="rased-build">🚧 En construction</span>
+        </div>
       </div>
     </section>
     <section class="rased-section" id="sons" aria-labelledby="titre-sons">
@@ -98,21 +98,21 @@
         <h2 id="titre-sons">Écouter et manipuler les sons</h2>
       </div>
       <div class="rased-grid">
-        <a class="rased-card" href="cp-jentends-je-choisis.html">
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>J’entends, je choisis</h3>
           <p>Distinguer des sons, des syllabes et des mots proches.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="rased-card" href="rased-phonologie.html">
+          <span class="rased-build">🚧 En construction</span>
+        </div>
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Manipulations phonologiques</h3>
           <p>Fusionner, enlever, remplacer ou localiser un son.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="rased-card" href="cp-laboratoire-sons.html">
+          <span class="rased-build">🚧 En construction</span>
+        </div>
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Laboratoire des sons</h3>
           <p>Transformer et fabriquer des mots en jouant avec les sons.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
+          <span class="rased-build">🚧 En construction</span>
+        </div>
       </div>
     </section>
     <section class="rased-section" id="lecture" aria-labelledby="titre-lecture">
@@ -121,16 +121,16 @@
         <h2 id="titre-lecture">Lire</h2>
       </div>
       <div class="rased-grid">
-        <a class="rased-card" href="cp-lecture-syllabique.html">
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Lecture syllabique</h3>
           <p>S’entraîner à décoder les syllabes et les mots.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="rased-card" href="cp-fluence.html">
+          <span class="rased-build">🚧 En construction</span>
+        </div>
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Fluence · son OI</h3>
           <p>Lire des mots contenant OI avec de plus en plus d’aisance.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
+          <span class="rased-build">🚧 En construction</span>
+        </div>
       </div>
     </section>
     <section class="rased-section" id="encodage" aria-labelledby="titre-encodage">
@@ -139,16 +139,16 @@
         <h2 id="titre-encodage">Écrire les mots</h2>
       </div>
       <div class="rased-grid">
-        <a class="rased-card" href="cp-apprendre-encodage.html">
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Encodage guidé</h3>
           <p>Écouter, repérer les sons, puis construire et écrire le mot.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="rased-card" href="cp-encodage.html">
+          <span class="rased-build">🚧 En construction</span>
+        </div>
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Le labo des mots</h3>
           <p>Écrire les mots plus librement et reprendre ses erreurs.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
+          <span class="rased-build">🚧 En construction</span>
+        </div>
       </div>
     </section>
     <section class="rased-section" id="maths" aria-labelledby="titre-maths">
@@ -157,16 +157,16 @@
         <h2 id="titre-maths">Mathématiques</h2>
       </div>
       <div class="rased-grid">
-        <a class="rased-card" href="zoublocs.html">
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Zou’Blocs</h3>
           <p>Construire des nombres et manipuler les blocs en base dix.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="rased-card" href="rased-maths.html">
+          <span class="rased-build">🚧 En construction</span>
+        </div>
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Labo maths</h3>
           <p>Décomposer, comparer, se repérer sur une ligne et calculer.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
+          <span class="rased-build">🚧 En construction</span>
+        </div>
       </div>
     </section>
     <section class="rased-section" id="enseignant" aria-labelledby="titre-enseignant">
@@ -175,31 +175,31 @@
         <h2 id="titre-enseignant">Espace enseignant</h2>
       </div>
       <div class="rased-grid">
-        <a class="rased-card" href="rased-bilan-flash.html">
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Bilan flash</h3>
           <p>Repérer les points d’appui et les besoins de l’élève.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="rased-card" href="rased-microscope.html">
+          <span class="rased-build">🚧 En construction</span>
+        </div>
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Microscope de lecture</h3>
           <p>Observer les hésitations et les erreurs de décodage.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="rased-card" href="rased-strategies.html">
+          <span class="rased-build">🚧 En construction</span>
+        </div>
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Comment as-tu fait ?</h3>
           <p>Faire verbaliser la stratégie utilisée.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="rased-card" href="rased-enseignant.html">
+          <span class="rased-build">🚧 En construction</span>
+        </div>
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Mes suivis</h3>
           <p>Consulter les profils et les objectifs de travail.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="rased-card" href="rased-carnet.html">
+          <span class="rased-build">🚧 En construction</span>
+        </div>
+        <div class="rased-card rased-pending" aria-disabled="true">
           <h3>Carnet de séance</h3>
           <p>Garder une trace de l’aide apportée et des progrès.</p>
-          <span class="rased-arrow" aria-hidden="true">→</span>
-        </a>
+          <span class="rased-build">🚧 En construction</span>
+        </div>
       </div>
     </section>
   </main>
