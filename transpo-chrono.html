@@ -272,6 +272,7 @@ function validate(value){
     if(current().direction==='Présent → imparfait'){
       window.zoumaiTrackResult?.('Transpo Imparfait',1,1,{errors:mistakes});
     }
+    window.zoumaiTrackResult?.('Transpo Chrono',Math.max(0,targets.length-mistakes),targets.length,{errors:Math.min(100,mistakes)});
     celebrate();
   }
   refreshHud();
