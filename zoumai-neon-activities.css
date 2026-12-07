@@ -1,0 +1,20 @@
+/* Zou Maï shared neon palette */
+:root{color-scheme:dark;--ink:#e5edf9;--blue:#49e6ff;--teal:#49ffa3;--gold:#ffce55;--red:#ff627f;--bg:#090d18;--card:#151e30;--muted:#c4d2e8;--edge:#354563;--violet:#b58aff}
+body{background:radial-gradient(ellipse at 10% 0%,#152b43,transparent 45%),var(--bg);color:var(--ink)}
+button,input{color:var(--ink)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.top a,.skill .num,.hero h1{color:var(--blue)}
+.hero p,.group>p,.skill small,.level small,.hint,.kicker{color:var(--muted)}
+.group h2{color:var(--violet)}
+.panel,.skill,.level,.badge,.pill,.board,.answer,.entry,.ghost,.mastery div{background:var(--card);border-color:var(--edge);color:var(--ink)}
+.skill:hover,.skill:focus-visible,.level.active{border-color:var(--blue);background:#193046;box-shadow:0 0 15px #49e6ff30}
+.btn{background:var(--blue);color:#07141e}
+.ghost{color:var(--blue)}
+.boss{background:linear-gradient(135deg,#35245c,#182940);border:1px solid var(--violet);color:var(--ink)}
+.boss b,#score,#record,#global,#result,.mastery b{color:var(--gold)}
+.progress{background:#26334b}
+.answer.good,.entry.good,.feedback.ok{background:#123a30;border-color:var(--teal);color:var(--teal)}
+.answer.bad,.entry.bad,.feedback.ko{background:#421e31;border-color:var(--red);color:#ff9aab}
+.answer:disabled,.entry:disabled{opacity:1}
+.answer:hover:not(:disabled){border-color:var(--blue)}
+.entry::placeholder{color:var(--muted)}
