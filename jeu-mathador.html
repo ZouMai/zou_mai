@@ -152,7 +152,24 @@ body{background:radial-gradient(circle at 50% -8%,#5a66ff33 0,transparent 34%),r
  #game #target.target-display{width:min(210px,62vw)!important;height:min(210px,62vw)!important;
  font-size:clamp(6rem,27vw,8rem)!important;border-width:7px!important;outline-width:6px!important}
 }
-</style><style id="mathador-ranking-layout-fix">#rankings li{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:12px!important;padding:12px 14px 12px 56px!important;min-height:48px!important;overflow-wrap:anywhere!important}#rankings li::before{left:12px!important;top:50%!important;transform:translateY(-50%)!important}#rankings li strong{float:none!important;white-space:nowrap!important;text-align:right!important}@media(max-width:420px){#rankings li{padding-left:49px!important;font-size:.8rem!important}}</style></head>
+</style><style id="mathador-ranking-layout-fix">#rankings li{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:12px!important;padding:12px 14px 12px 56px!important;min-height:48px!important;overflow-wrap:anywhere!important}#rankings li::before{left:12px!important;top:50%!important;transform:translateY(-50%)!important}#rankings li strong{float:none!important;white-space:nowrap!important;text-align:right!important}@media(max-width:420px){#rankings li{padding-left:49px!important;font-size:.8rem!important}}</style><style id="mathador-neon-v6">
+:root{color-scheme:dark;--ink:#eef5ff;--blue:#00e5ff;--green:#57ffa8}
+body{background:radial-gradient(ellipse at top,#171132 0,transparent 45%),#05060b;color:#eef5ff}
+.wrap{overflow:visible}.top,.hero,.panel,.setup,#game{background:#0b0d17;border:1px solid #38365d;box-shadow:0 0 24px #7852ff18;color:#eef5ff}
+.hero{min-height:0;padding:24px}.hero h1{color:#65eeff;text-shadow:0 0 22px #00d9ff88}.hero .kicker,.top a,.fine a{color:#65eeff}
+.fine,.caption,.instructions{color:#b9c9e6}input{background:#080a13;color:white;border-color:#62619a}
+.primary{background:#62f0ff;color:#061019;box-shadow:0 0 16px #00d9ff55}.secondary{background:#17152b;color:#ddd5ff;border:1px solid #8261df}
+#game{overflow:visible}#game:before{display:none}.game-head{top:0;background:#080b16;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #43dfff;gap:8px}.game-head>strong{grid-column:1/-1;color:#d4c7ff}.stat{display:grid;place-items:center;text-align:center;border:1px solid #46416e;border-radius:10px;background:#15152a;color:#75efff;font-size:clamp(.75rem,2vw,1.15rem);padding:10px 5px;overflow-wrap:anywhere}.stat:nth-child(3){color:#66ffac}.stat:last-child{color:#f5ce70}
+.mission-banner{background:#17132c;border:1px solid #8261df;box-shadow:none}.mission-banner span{background:#262040;color:#d9baff}
+#game .target-zone .target-label{color:#e2c9ff!important}#game #target.target-display{background:#101124!important;color:#65eeff!important;border:2px solid #65eeff!important;outline:none!important;box-shadow:0 0 25px #00d9ff55,inset 0 0 25px #00d9ff22!important}
+.token,.op{background:#15172a;color:#f5f8ff;border:2px solid #45cfe9;box-shadow:0 0 12px #00d9ff33}.token:hover,.op:hover{background:#202744;box-shadow:0 0 18px #00d9ff55}.token.selected,.op.selected{background:#482a72;color:white;border-color:#dd9cff;animation:none;box-shadow:0 0 18px #c878ff88}.token.result{background:#103b32;border-color:#57ffa8}.token:after{display:none}.op:after{background:#d9baff;color:#140b26;border:0}
+.guide-step{background:#17172a;color:#bdc6de;border-color:#454366}.guide-step.active{background:#34245c;color:#fff;border-color:#c49aff;box-shadow:none}.guide-step.done{background:#123a30;color:#82ffbd;border-color:#57ffa8}
+.live-score{background:#101c20;border:1px solid #57ffa8;box-shadow:0 0 15px #57ffa833}.live-score span,.live-score strong{color:#72ffb6}.live-score strong{font-size:1.6rem}.steps li,.feedback,.solution{background:#14192b;color:#e5edff;border-color:#5965a3}.feedback.success{background:#10382a;color:#86ffb9}.feedback.error{background:#391d28;color:#ffc1ca}
+.actions{border-color:#38365d}.notice{background:#17182a;color:#d3d9ef}.rankings li,#rankings li:nth-child(n){background:#111522;color:#eaf4ff;border:1px solid #38365d}.rankings li:nth-child(1){border-color:#f5ce70!important}.rankings li strong{color:#72ffb6;font-size:1.15em}.rankings li:before{background:#28234a;color:#e8d5ff}.rankings li:nth-child(1):before{background:#f5ce70;color:#151018}
+.target-win{background:#102e27;color:#a6ffd0;border-color:#57ffa8;box-shadow:0 0 30px #57ffa866}.target-win b{color:#72ffb6;text-shadow:none}.target-win[hidden],[hidden]{display:none!important}
+#mathador-saved-dialog>div{background:#101421!important;color:#f0f7ff!important;border:1px solid #57ffa8!important;box-shadow:0 0 30px #57ffa855!important}#mathador-saved-dialog>div>p:first-of-type{color:#72ffb6!important}
+@media(max-width:600px){.hero{padding:14px}.hero h1{font-size:2.6rem}.tokens{display:flex;width:100%;gap:6px;flex-wrap:wrap}.token,.token:nth-child(5):last-child{width:auto;min-width:45px;min-height:56px;flex:0 1 calc(20% - 5px);padding:4px;font-size:1.35rem}.ops{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:9px}.op{width:100%;min-width:0;height:48px}.game-head{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{width:100%}.wrap{overflow:visible}}
+</style></head>
 <body>
 <main class="wrap">
 <header class="top"><a href="calcul-mental-series.html">← Arcade du calcul</a><a href="maths-lecons-cm2.html">Leçons de maths</a></header>
@@ -162,7 +179,7 @@ body{background:radial-gradient(circle at 50% -8%,#5a66ff33 0,transparent 34%),r
 <p class="fine">Quatre minutes par tirage. Seuls les résultats intermédiaires entiers positifs sont acceptés. Ce jeu Zou Maï est indépendant du <a href="https://www.mathador.fr/" target="_blank" rel="noopener noreferrer">jeu officiel Mathador ↗</a>.</p></section>
 <section class="panel setup"><label for="player-name">Ton prénom ou ton pseudo<input id="player-name" maxlength="18" autocomplete="nickname" placeholder="Ex. : Lou"></label><button class="primary" id="launch" type="button">Commencer le jeu →</button><span class="fine">Utilise un prénom ou un pseudo. N’écris pas ton nom de famille.</span><div class="level-note" id="level-info" aria-live="polite"></div><div id="journey" class="journey" aria-label="Étapes du parcours"></div></section>
 <section class="panel" id="game" hidden aria-label="Tirage Mathador">
-<div class="game-head"><strong id="series-label"></strong><span class="stat" id="clock" role="timer">04:00</span><span class="stat" id="best">Score du défi : 0 point</span></div>
+<div class="game-head"><strong id="series-label"></strong><span class="stat" id="clock" role="timer">04:00</span><span class="stat" id="best">Défi : 0 pt</span><span class="stat" id="total-score">Total : 0 pt</span></div>
 <div class="mission-banner"><span>⚡ MISSION</span><strong id="challenge-goal"></strong></div>
 <div class="target-zone"><div class="target-label">CIBLE À ATTEINDRE</div><div class="target-display" id="target"></div><div class="target-win" id="target-win" hidden role="status" aria-live="assertive"><span>🎉 BRAVO !</span><strong>CIBLE ATTEINTE</strong><b id="target-win-score">0 POINT</b><small>Tu peux valider ou continuer pour améliorer ton score.</small></div></div>
 <p class="caption">Cartes disponibles</p><div class="tokens" id="tokens"></div>
@@ -178,6 +195,6 @@ body{background:radial-gradient(circle at 50% -8%,#5a66ff33 0,transparent 34%),r
 <section class="panel"><h2 id="ranking-title">🏆 PODIUM · TOP 10 DE LA CLASSE</h2><p class="notice" id="ranking-note">Chargement du classement… Seuls les prénoms ou pseudos sont affichés.</p><ol class="rankings" id="rankings"></ol></section>
 </main>
 <script src="mathador-config.js?v=6"></script>
-<script src="jeu-mathador.js?v=10" defer></script>
+<script src="jeu-mathador.js?v=11" defer></script>
 <script src="site-tracking.js" defer></script>
 </body></html>
