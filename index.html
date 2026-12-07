@@ -1,58 +1,72 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="favicon.svg"><title>Zou Maï — Ressources pédagogiques</title><meta name="description" content="Zou Maï — ressources, jeux et projets pédagogiques pour la classe."><style>
-:root{--ink:#070809;--paper:#f3efe5;--yellow:#f2d31c;--red:#e04435;--line:rgba(7,8,9,.2)}*{box-sizing:border-box}html{background:#eee9de}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:Arial,Helvetica,sans-serif;background:#eee9de url("images/accueil-zou-mai.png") center/cover fixed no-repeat}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent 0 35%,rgba(247,243,233,.12) 48%,rgba(247,243,233,.2) 100%)}body::after{display:none}
-.page{width:min(1180px,92vw);min-height:100vh;margin:auto;display:grid;grid-template-rows:auto 1fr auto}header{display:flex;align-items:center;justify-content:space-between;padding:25px 0;border-bottom:2px solid rgba(7,8,9,.14)}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:1000;letter-spacing:.08em}.stamp{display:grid;place-items:center;width:36px;height:36px;background:var(--red);color:#fff;font-weight:1000;transform:rotate(-4deg);box-shadow:3px 3px 0 #000}nav{display:flex;align-items:center;justify-content:flex-end;gap:10px}nav a{display:block;width:128px;text-decoration:none;transition:transform .18s ease,filter .18s ease}nav img{display:block;width:100%;height:auto;border-radius:16px}nav a:hover,nav a:focus-visible{transform:translateY(-5px) scale(1.05) rotate(-1deg);filter:drop-shadow(0 8px 6px rgba(0,0,0,.28));outline:none}nav a:nth-child(even):hover{transform:translateY(-5px) scale(1.05) rotate(1deg)}main{display:flex;align-items:center;justify-content:flex-end;padding:35px 0 75px}h1{max-width:680px;margin:0;font-size:clamp(3.4rem,6.5vw,6.5rem);font-weight:1000;line-height:.84;letter-spacing:-.045em;text-transform:uppercase;overflow:visible}h1 span{display:block;padding-top:.08em;color:transparent;-webkit-text-stroke:2px var(--ink);overflow:visible}footer{display:flex;justify-content:flex-start;align-items:center;padding:18px 0 22px;border-top:2px solid rgba(7,8,9,.14);color:#2e2c29;font-size:.72rem;font-weight:1000;letter-spacing:.08em;text-transform:uppercase}@media(max-width:720px){body{background-position:30% center;background-attachment:scroll}body::before{background:rgba(247,243,233,.38)}header{padding:20px 0}.brand span:last-child{display:none}h1{font-size:clamp(3.5rem,19vw,6rem);line-height:.94;letter-spacing:-.02em}footer{gap:15px;align-items:flex-start;flex-direction:column}}
-
-.home-main{position:relative;width:56%;margin-left:auto;justify-content:center}
-.zm-start{display:block;width:min(620px,100%);text-decoration:none;animation:zm-pulse 1.7s ease-in-out infinite;transition:transform .2s ease,filter .2s ease}
-.zm-start img{display:block;width:100%;height:auto}
-.zm-start:hover,.zm-start:focus-visible{animation:zm-hover 650ms ease-in-out infinite alternate;filter:drop-shadow(0 16px 13px rgba(0,0,0,.32)) drop-shadow(0 0 18px rgba(242,211,28,.8));outline:none}.zm-start:hover img,.zm-start:focus-visible img{filter:saturate(1.12)}
-@keyframes zm-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}@keyframes zm-hover{from{transform:translateY(0) scale(1.04) rotate(-.6deg)}to{transform:translateY(-10px) scale(1.075) rotate(.6deg)}}
-@media (max-width:720px) {
-  body.home-page,
-  .home-page .page {
-    min-height: 100dvh;
-  }
-  .home-page .home-main {
-    width: 100%;
-    margin-left: 0;
-    padding: 12px 0 !important;
-  }
-  .home-page .zm-start {
-    width: min(92%, 50dvh, 560px);
-  }
-  .home-page footer {
-    padding-block: 10px 14px;
-  }
-  @media (display-mode: browser) {
-    .home-page footer {
-      padding-inline-end: 148px;
-    }
-  }
-  .home-page .home-header {
-    padding-block: 12px;
-    padding-inline-start: 118px;
-  }
-  .home-page .home-header nav {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: min(100%, 37dvh, 280px);
-    min-width: 0;
-    gap: 6px 10px !important;
-  }
-  .home-page .home-header nav a {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    padding: 0 !important;
-  }
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZouMaï · Le dojo du CM2</title><meta name="theme-color" content="#13151b"><meta name="description" content="ZouMaï, le dojo du CM2 : les ressources de la classe, des jeux et l’espace élève.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/zoumai-graffiti-180.png"><script src="pwa-splash.js" defer></script><script src="pwa-install.js" defer></script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--encre:#13151b;--carbone:#1b1e26;--papier:#fff1d7;--jaune:#ffdc3a;--bleu:#37c1ff;--rosé:#ff737a;--sauge:#7ddd72;--ligne:#45464c}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 2% 20%,#28445344,transparent 58%),radial-gradient(ellipse at 98% 75%,#5f2a3544,transparent 53%),var(--encre);color:var(--papier);font-family:system-ui,-apple-system,Arial,sans-serif}
+.wrap{width:min(1190px,100%);margin:auto;padding:0 clamp(14px,4vw,47px);display:flex;flex-direction:column;min-height:100dvh}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.identity{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--papier);font-weight:820}
+.identity img{display:block;width:94px;height:53px;object-fit:contain;background:#fff9e9;border-radius:6px;transform:rotate(-3deg);box-shadow:3px 4px 0 #07080c}
+.mast-tag{font-size:.72rem;color:#ddd5c5;letter-spacing:.14em;text-transform:uppercase;font-weight:750}
+.hero{min-width:0;display:grid;grid-template-columns:1.04fr 1fr;align-items:stretch;overflow:hidden;border:1px solid #474751;background:#1a1d26;border-radius:19px;box-shadow:0 12px 30px #090a0d91}
+.art{min-width:0;min-height:330px;position:relative;
+background:linear-gradient(90deg,transparent 61%,#1a1d2650 82%,#1a1d26 100%),linear-gradient(0deg,#151b2163,transparent 33%),url("images/accueil-zou-mai.png") left 45%/auto 115% no-repeat;background-color:#20252d}
+.art small{position:absolute;left:13px;bottom:13px;background:#141720;color:#fff4d8;border:1px solid #ffdc3a6e;border-radius:6px;padding:.24em .55em;font-size:.67rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2deg)}
+.copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:24px clamp(21px,4vw,48px) 25px 0}
+.copy::after{content:"";position:absolute;right:13px;top:15px;width:62px;height:62px;opacity:.63;pointer-events:none;background:radial-gradient(circle,#58bfff 1px,transparent 1.8px) left top/7px 7px;mask-image:linear-gradient(225deg,#000,transparent 72%)}
+.kicker{margin:0 0 .45rem;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:860;color:var(--jaune)}
+h1{font-size:clamp(2.6rem,6.6vw,5.75rem);letter-spacing:-.088em;line-height:.89;margin:0 0 .15em;font-weight:960;text-transform:uppercase}
+h1 span{display:inline-block;color:var(--jaune);transform:rotate(-2deg);transform-origin:left center}
+.copy .lead{margin:.65em 0 .75em;max-width:31ch;font-size:clamp(1rem,1.53vw,1.21rem);line-height:1.38;color:#eee3cf}
+.hero-link{display:block;position:relative;text-decoration:none;width:min(78%,340px);outline-offset:3px}
+.hero-link img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px #0e1017bb);transition:transform .17s ease}
+.hero-link:hover img,.hero-link:focus-visible img{transform:translateY(-3px) rotate(-1deg)}
+.destinations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:17px 0 17px}
+.entry{--c:var(--jaune);display:grid;grid-template-columns:minmax(47px,66px) minmax(0,1fr);align-items:center;gap:9px;padding:7px 10px 7px 7px;min-height:81px;min-width:0;background:#22242d;border:1px solid #4d4d53;border-bottom:3px solid var(--c);border-radius:11px;text-decoration:none;color:var(--papier);transition:background .15s,transform .15s}
+.entry:nth-child(2){--c:var(--bleu)}.entry:nth-child(3){--c:var(--rosé)}.entry:nth-child(4){--c:var(--sauge)}
+.entry:hover,.entry:focus-visible{background:#313641;transform:translateY(-2px)}
+.entry .sticker{display:block;background:#f6f1e7;aspect-ratio:1.03;border-radius:7px;overflow:hidden}
+.sticker img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 14%}
+.entry b{color:#fff3dc;font-size:clamp(.91rem,1.6vw,1.13rem);line-height:1.06;display:block;overflow-wrap:anywhere}
+.entry small{display:block;color:#ded6c9;font-size:.74rem;line-height:1.12;margin-top:.3em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #4b4b51;font-size:.72rem;color:#dfd7c8}
+.install-slot:empty{display:none}.install-slot button{position:static!important;padding:5px 8px!important;background:transparent!important;color:#eadba9!important;border:1px solid #766744!important;border-radius:7px!important;font:inherit!important;box-shadow:none!important}
+@media(min-width:1000px){.hero{min-height:390px}.copy{padding-right:30px}}
+@media(max-width:720px){.mast{padding:9px 0}.identity img{width:71px;height:39px}.mast-tag{font-size:.62rem}.hero{grid-template-columns:1fr;border-radius:14px}
+ .art{min-height:163px;background:linear-gradient(90deg,transparent 56%,#1a1d2670 85%,#1a1d26 100%),linear-gradient(0deg,#1a1d26,transparent 28%),url("images/accueil-zou-mai.png") left 40%/150% auto no-repeat;background-color:#1a1d26}
+ .art small{font-size:.57rem;bottom:7px;left:8px}
+ .copy{padding:5px 14px 10px}.copy::after{width:50px;height:50px;top:8px;right:10px}
+ .kicker{font-size:.62rem;margin-bottom:.3rem}
+ h1{font-size:clamp(2.32rem,9.3vw,3.8rem);letter-spacing:-.067em}
+ .copy .lead{font-size:.91rem;margin:.39em 0 .42em}.hero-link{width:min(55%,220px)}
+ .destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:11px 0 12px}
+ .entry{min-height:58px;grid-template-columns:42px minmax(0,1fr);gap:7px;padding:5px 6px 5px 5px;border-bottom-width:2px}
+ .entry small{font-size:.67rem}
+ footer{padding-top:8px}
 }
-@media (min-width:601px) and (max-width:720px) {
-  .home-page .home-header {
-    padding-inline-start: 166px;
-  }
-}
-@media(prefers-reduced-motion:reduce){.zm-start{animation:none}}
-</style><link rel="stylesheet" href="zoumai.css"><link rel="stylesheet" href="zoumai-brand.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101526"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/zoumai-graffiti-180.png"><script src="pwa-splash.js" defer></script><script src="pwa-install.js" defer></script></head><body class="home-page"><a class="zm-corner-logo" href="index.html" aria-label="Accueil Zou Maï"><img src="images/logo-zou-mai-sensei.png" alt="Logo Sensei Zou_Maï"></a><div class="page"><header class="home-header"><a class="brand" href="index.html"><span class="stamp">ぞ</span><span>ZOU MAÏ</span></a><nav aria-label="Navigation principale"><a href="ressources.html?v=20261125-gif-banner" aria-label="Ressources"><img src="images/bouton-ressources.webp" alt="Ressources"></a><a href="jeux.html" aria-label="Jeux"><img src="images/bouton-jeux.webp" alt="Jeux"></a><a href="espace-eleve.html" aria-label="Mon espace"><img src="images/bouton-mon-espace.webp" alt="Mon espace"></a><a href="cp-experimentation.html" aria-label="RASED"><img src="images/bouton-rased.webp" alt="RASED"></a></nav></header><main class="home-main" aria-label="Accueil Zou Maï"><a class="zm-start" href="ressources.html?v=20261125-gif-banner" aria-label="Accéder aux ressources"><img src="images/bouton-central-zoumai.webp" alt="Zou Maï, c’est parti !"></a></main><footer><span>Ressources pédagogiques · CM2</span></footer></div><script src="site-tracking.js" defer></script>
+@media(max-width:360px){.wrap{padding-inline:10px}.art{min-height:139px}.entry{grid-template-columns:37px minmax(0,1fr)}.entry small{font-size:.64rem}}
+@media(prefers-reduced-motion:reduce){.entry,.hero-link img{transition:none}}
+</style></head>
+<body class="home-page">
+<div class="wrap">
+<header class="mast"><a class="identity" href="index.html" aria-label="Accueil ZouMaï"><img src="images/logo-zou-mai-sensei.png" width="1495" height="1052" alt="Logo original Sensei ZouMaï"></a><span class="mast-tag">Le site de la classe</span></header>
+<main>
+<section class="hero" aria-labelledby="titre"><div class="art" role="img" aria-label="Zoum, le loup bleu couronné, sur le graffiti original"><small>Le mur de Zoum</small></div>
+<div class="copy"><p class="kicker">ZouMaï · Ressources et jeux</p><h1 id="titre">Le dojo<br>du <span>CM2</span></h1><p class="lead">Les leçons de la classe, les jeux et ton espace élève.</p><a class="hero-link" href="ressources.html?v=20261125-gif-banner"><img src="images/bouton-central-zoumai.webp" width="1000" height="457" alt="C’est parti ! Ouvrir les ressources"></a></div>
+</section>
+<nav class="destinations" aria-label="Les rubriques de ZouMaï">
+<a class="entry" href="ressources.html?v=20261125-gif-banner"><span class="sticker"><img src="images/bouton-ressources.webp" width="525" height="748" alt=""></span><span><b>Ressources</b><small>Les leçons de la classe</small></span></a>
+<a class="entry" href="jeux.html"><span class="sticker"><img src="images/bouton-jeux.webp" width="526" height="748" alt=""></span><span><b>Jeux</b><small>Jouer et s’entraîner</small></span></a>
+<a class="entry" href="espace-eleve.html"><span class="sticker"><img src="images/bouton-mon-espace.webp" width="526" height="748" alt=""></span><span><b>Mon espace</b><small>Se connecter</small></span></a>
+<a class="entry" href="cp-experimentation.html"><span class="sticker"><img src="images/bouton-rased.webp" width="526" height="748" alt=""></span><span><b>RASED</b><small>Les parcours d’aide</small></span></a>
+</nav>
+</main>
+<footer><span>ZouMaï · Ressources de classe</span><span class="install-slot" id="install-slot"></span></footer>
+</div>
+<script src="site-tracking.js" defer></script><script>window.addEventListener('load',()=>{const b=document.querySelector('button[aria-label="Installer l’application Zou_Maï"]');if(b)document.getElementById('install-slot').append(b);},{once:true});</script>
 </body></html>
