@@ -169,6 +169,25 @@ body{background:radial-gradient(ellipse at top,#171132 0,transparent 45%),#05060
 .target-win{background:#102e27;color:#a6ffd0;border-color:#57ffa8;box-shadow:0 0 30px #57ffa866}.target-win b{color:#72ffb6;text-shadow:none}.target-win[hidden],[hidden]{display:none!important}
 #mathador-saved-dialog>div{background:#101421!important;color:#f0f7ff!important;border:1px solid #57ffa8!important;box-shadow:0 0 30px #57ffa855!important}#mathador-saved-dialog>div>p:first-of-type{color:#72ffb6!important}
 @media(max-width:600px){.hero{padding:14px}.hero h1{font-size:2.6rem}.tokens{display:flex;width:100%;gap:6px;flex-wrap:wrap}.token,.token:nth-child(5):last-child{width:auto;min-width:45px;min-height:56px;flex:0 1 calc(20% - 5px);padding:4px;font-size:1.35rem}.ops{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:9px}.op{width:100%;min-width:0;height:48px}.game-head{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{width:100%}.wrap{overflow:visible}}
+</style><style id="mathador-neon-contrast-v7">
+html body{background:#050509!important;color:#c5d4ee!important}
+body .wrap .panel,body .wrap #game,body .wrap .hero,body .wrap .setup{background:#0b0c16!important;color:#c5d4ee!important;border:1px solid #6751b9!important}
+body .wrap h1{color:#39eaff!important;text-shadow:0 0 20px #00d9ff!important}
+body .wrap h2,body .wrap #ranking-title{color:#d39bff!important;letter-spacing:.04em}
+body .wrap .hero p,body .wrap .rules,body .wrap .setup label{color:#b4c6ef!important}
+body .wrap .rules strong,body .wrap .caption{color:#58e5ff!important}
+body .wrap #rankings li{background:#101021!important;color:#62e9ff!important;border:1px solid #453b80!important;min-height:60px!important}
+body .wrap #rankings li span{color:#62e9ff!important;font-weight:800!important}
+body .wrap #rankings li strong{color:#63ff9c!important;font-size:1.55rem!important;font-weight:950!important;text-shadow:0 0 12px #63ff9c66!important}
+body .wrap #rankings li:first-child{background:#211b16!important;border-color:#ffc857!important}
+body .wrap #rankings li:first-child span,body .wrap #rankings li:first-child strong{color:#ffc857!important;text-shadow:0 0 12px #ffc85766!important}
+body .wrap #ranking-note{color:#bca5ed!important;background:#151125!important}
+body .wrap #clock{color:#38eaff!important}body .wrap #best,body .wrap #live-score{color:#63ff9c!important;text-shadow:0 0 10px #63ff9c55!important}body .wrap #total-score{color:#ffc857!important}
+body .wrap #series-label,body .wrap .mission-banner strong{color:#d39bff!important}
+body .wrap .token,body .wrap .op{color:#62e9ff!important}body .wrap .token.result{color:#63ff9c!important}body .wrap .token.selected,body .wrap .op.selected{color:#f0b0ff!important}
+body .wrap .instructions,body .wrap .steps li{color:#a7c7ff!important}
+body .wrap .hero .kicker{color:#39eaff!important}
+body .wrap .version-tag{color:#a995de;font-size:.7rem;letter-spacing:.12em;text-align:right}
 </style></head>
 <body>
 <main class="wrap">
@@ -193,8 +212,8 @@ body{background:radial-gradient(ellipse at top,#171132 0,transparent 45%),#05060
 <button class="primary" type="button" id="next" hidden>Défi suivant →</button>
 </section>
 <section class="panel"><h2 id="ranking-title">🏆 PODIUM · TOP 10 DE LA CLASSE</h2><p class="notice" id="ranking-note">Chargement du classement… Seuls les prénoms ou pseudos sont affichés.</p><ol class="rankings" id="rankings"></ol></section>
-</main>
+<p class="version-tag">MATADOR · NEON V7</p></main>
 <script src="mathador-config.js?v=6"></script>
-<script src="jeu-mathador.js?v=11" defer></script>
+<script src="jeu-mathador.js?v=12" defer></script>
 <script src="site-tracking.js" defer></script>
 </body></html>
