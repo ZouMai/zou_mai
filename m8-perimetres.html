@@ -12,6 +12,7 @@
  #s2 .line label{font-size:.87em;margin:0}#s2 .note{font-size:.92em}#s2 .chip{font-size:.73em}
 }
 
+.round-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:.65em 0}.round-level{text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px;line-height:1.26;padding:.54em .62em}.round-level small{font-weight:550;font-size:.73em}.round-level.primary:hover{color:#102a31;background:#b1ffed}@media(max-width:540px){.round-levels{grid-template-columns:1fr}}
 .sprint-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #round-score{font-variant-numeric:tabular-nums;background:#162f43;border:1px solid #68ffdf;padding:.25em .6em;border-radius:20px;white-space:nowrap;line-height:1.2}
 #round-issue:focus,#round-result:focus{outline:none}
@@ -27,13 +28,17 @@
 <section id="s2" aria-labelledby="h2" hidden><div class="grid"><div class="panel visual"><svg id="work" viewBox="0 0 420 252" role="img" aria-label="Rectangle sur quadrillage, une case mesure un centimètre de côté"></svg><p class="micro">Un côté de carreau mesure 1 cm. Le contour et les carreaux représentent deux grandeurs différentes.</p></div><div class="panel"><h2 id="h2" tabindex="-1">Change la forme, garde le tour</h2><p>Fabrique deux rectangles différents dont le périmètre mesure 20 cm. Tourner un rectangle ne compte pas.</p><div class="line"><label for="width">Côté horizontal : <span id="vW">4 cm</span></label><input id="width" type="range" min="1" max="9" value="4"></div><div class="line"><label for="height">Côté vertical : <span id="vH">3 cm</span></label><input id="height" type="range" min="1" max="9" value="3"></div><button id="save">Garder ce rectangle</button><p class="note" id="worknote" aria-live="polite"></p><div id="saved"></div></div></div></section>
 <section id="s3" aria-labelledby="h3" hidden><div class="grid"><div class="panel visual"><p class="crumb" id="exercise-label"></p><svg id="practice" viewBox="0 0 420 252" role="img" aria-label="Figure du problème"></svg><p class="micro">Schéma non à l’échelle. Utilise les mesures écrites.</p></div><div class="panel"><h2 id="h3" tabindex="-1">Calcule et explique</h2><p id="exercise-question"></p><p class="micro">Écris d’abord ton calcul sur l’ardoise, puis entre la réponse et son unité.</p><form id="answer" class="formrow"><input aria-label="Valeur de la réponse" id="value" type="text" inputmode="decimal" autocomplete="off" placeholder="…"><select aria-label="Unité" id="unit"><option value="">Unité ?</option><option>cm</option><option>m</option><option>cm²</option><option>m²</option></select><button class="primary" type="submit">Vérifier</button></form><p id="review" class="note" aria-live="polite">Vérifie que les côtés sont dans la même unité.</p><div class="row"><button type="button" id="hint">Un indice</button><button type="button" id="correction">Voir le calcul</button><button type="button" id="another">Exercice suivant →</button></div></div></div></section>
 <section id="s4" aria-labelledby="h4" hidden><div class="grid">
-<div class="panel visual"><p class="crumb" id="round-label">Le mini-défi</p><svg id="sprint-visual" viewBox="0 0 420 252" role="img" aria-label="Figure du mini-défi"></svg><p class="micro" id="round-caption">Cinq situations inédites pour vérifier ce que tu as compris.</p></div>
+<div class="panel visual"><p class="crumb" id="round-label">Deux niveaux au choix</p><svg id="sprint-visual" viewBox="0 0 420 252" role="img" aria-label="Figure du mini-défi"></svg><p class="micro" id="round-caption">Commence par le niveau qui te convient.</p></div>
 <div class="panel"><div class="sprint-head"><h2 id="h4" tabindex="-1">Mini-défi des périmètres</h2><output id="round-score" aria-label="Score">0 / 5</output></div>
-<div id="round-start"><p>Cinq questions, un point par bonne réponse. Pas de chronomètre. À 5/5, un badge surprise !</p><button class="primary" type="button" id="start-round">Commencer le défi</button></div>
+<div id="round-start"><p>Choisis ton niveau. Cinq questions, un point par bonne réponse, sans chronomètre. À 5/5, un badge surprise !</p>
+<div class="round-levels" role="group" aria-label="Choisir le niveau">
+<button class="round-level primary" type="button" id="start-accessible"><strong>Accessible</strong><small>Petits nombres entiers, mêmes unités, tous les côtés indiqués.</small></button>
+<button class="round-level" type="button" id="start-difficile"><strong>Difficile</strong><small>Le défi d’origine : décimaux, conversion et longueur manquante.</small></button>
+</div></div>
 <div id="round-play" hidden><p id="round-issue" tabindex="-1"></p>
 <form id="round-answer" class="formrow"><input aria-label="Réponse du mini-défi" id="round-value" type="text" inputmode="decimal" autocomplete="off" placeholder="…"><select aria-label="Unité du mini-défi" id="round-unit"><option value="">Unité ?</option><option>cm</option><option>m</option><option>cm²</option><option>m²</option></select><button class="primary" id="round-check" type="submit">Valider</button></form>
 <p id="round-note" class="note" role="status">Une seule réponse complète compte.</p><button id="round-next" type="button" hidden>Continuer →</button></div>
-<div id="round-end" hidden><h3 id="round-result" tabindex="-1"></h3><div id="round-reward"></div><div id="round-review"></div><div id="round-collection"></div><div class="row"><button id="round-restart" class="primary" type="button">Rejouer</button><button id="round-train" type="button">Revenir à l’entraînement</button></div></div>
+<div id="round-end" hidden><h3 id="round-result" tabindex="-1"></h3><div id="round-reward"></div><div id="round-review"></div><div id="round-collection"></div><div class="row"><button id="round-restart" class="primary" type="button">Rejouer</button><button id="round-change" type="button">Changer de niveau</button><button id="round-train" type="button">Revenir à l’entraînement</button></div></div>
 </div></div></section>
 <div class="foot"><button id="prev" type="button">← Précédent</button><small id="foottext"></small><button class="primary" id="next" type="button">Suivant →</button></div>
 </main><article class="mémo"><h1>M8. Les périmètres</h1><p><strong>Le périmètre d’une figure est la longueur de son contour.</strong> Pour un polygone, on additionne les longueurs de tous les côtés.</p><p>Avant de calculer, on exprime toutes les longueurs dans la même unité. Le périmètre s’exprime en mm, cm, m, etc., pas en cm² ou en m².</p><div class="bloc"><h2>Un carré</h2><p><strong>P = 4 × c</strong>, avec c = longueur du côté.</p><p>Exemple : côté 4 cm → 4 × 4 cm = 16 cm.</p></div><div class="bloc"><svg viewBox="0 0 160 85" aria-hidden="true"><rect x="10" y="12" width="100" height="51" fill="none" stroke="#181838" stroke-width="2"/><text x="60" y="80" text-anchor="middle" fill="#222" font-size="12">7 cm</text><text x="117" y="42" fill="#222" font-size="12">4 cm</text></svg><h2>Un rectangle</h2><p><strong>P = 2 × (L + l)</strong>, avec L = longueur et l = largeur.</p><p>Exemple : 7 + 4 + 7 + 4 = 22 ; le périmètre est de 22 cm.</p></div><footer><p><strong>À ne pas confondre :</strong> le périmètre mesure le tour ; l’aire mesure la surface à l’intérieur.</p></footer></article>
@@ -54,6 +59,7 @@ const shapes={
  rect:{points:[[78,60],[343,60],[343,189],[78,189]],texts:[[210,37],[374,124],[210,213],[46,124]]},
  square:{points:[[133,53],[295,53],[295,209],[133,209]],texts:[[214,32],[330,132],[214,231],[98,132]]},
  irregular:{points:[[128,46],[321,59],[345,180],[116,191]],texts:[[220,31],[375,118],[229,215],[83,114]]},
+ triangle:{points:[[108,195],[300,195],[108,62]],texts:[[205,222],[227,104],[69,125]]},
  notch:{points:[[93,48],[324,48],[324,117],[235,117],[235,195],[93,195]],texts:[[213,28],[357,83],[283,138],[266,161],[165,218],[60,114]]}
 };
 function draw(sel,key,labels,marked=[]){
@@ -89,13 +95,21 @@ const questions=[
 let qi=0;function qview(){const [t,q,k,ls]=questions[qi];$('#exercise-label').textContent=(qi+1)+' / '+questions.length+' · '+t;$('#exercise-question').textContent=q;$('#value').value='';$('#unit').value='';draw('#practice',k,ls);review('#review','Écris la réponse dans l’unité demandée.');}qview();
 $('#answer').onsubmit=e=>{e.preventDefault();const [, , ,,answer,unit,tip,calc]=questions[qi],raw=$('#value').value.trim().replace(',','.'),u=$('#unit').value;if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw)||!u){review('#review','Entre un nombre et choisis son unité.',true);return;}if(u!==unit){review('#review',u.endsWith('²')?'On cherche une longueur, pas une aire. Choisis cm ou m.':'Vérifie l’unité demandée dans l’énoncé.',true);return;}if(Math.abs(Number(raw)-answer)<1e-8)review('#review','Oui. '+calc);else review('#review','Pas encore. '+tip,true);};
 $('#hint').onclick=()=>review('#review',questions[qi][6]);$('#correction').onclick=()=>review('#review',questions[qi][7]);$('#another').onclick=()=>{qi=(qi+1)%questions.length;qview();};
-const rounds=[
+const difficultRounds=[
  ['Tour d’un carré','Un carré a un côté de 5,5 cm. Quel est son périmètre ?','square',['5,5 cm','?','?','?'],22,'cm','4 × 5,5 = 22 : son périmètre est de 22 cm.'],
  ['Ruban pour un cadre','Un cadre mesure 9 cm de long sur 3 cm de large. Quelle longueur de ruban faut-il pour l’entourer ?','rect',['9 cm','3 cm','?','?'],24,'cm','2 × (9 + 3) = 24 : il faut 24 cm de ruban.'],
  ['Une figure à quatre côtés','Quel est le périmètre de cette figure ?','irregular',['4 m','6 m','3 m','5 m'],18,'m','4 + 6 + 3 + 5 = 18 : le périmètre est de 18 m.'],
  ['Deux unités','Un rectangle mesure 2 m de long et 75 cm de large. Quel est son périmètre en centimètres ?','rect',['2 m','75 cm','?','?'],550,'cm','2 m = 200 cm. 2 × (200 + 75) = 550 : le périmètre est de 550 cm.'],
  ['Retrouve la largeur','Le périmètre d’un rectangle est de 34 m et sa longueur est de 11 m. Quelle est sa largeur ?','rect',['11 m','?','11 m','?'],6,'m','34 ÷ 2 = 17 ; 17 − 11 = 6 : la largeur est de 6 m.']
 ];
+const accessibleRounds=[
+ ['Le tour d’un cadre','Additionne les quatre longueurs. Quel est le périmètre du cadre en cm ?','rect',['5 cm','3 cm','5 cm','3 cm'],16,'cm','5 + 3 + 5 + 3 = 16. Le périmètre du cadre est de 16 cm.'],
+ ['Le bord d’un carré','Quel est le périmètre du carré en cm ?','square',['5 cm','5 cm','5 cm','5 cm'],20,'cm','5 + 5 + 5 + 5 = 20, ou 4 × 5 = 20. Le périmètre est de 20 cm.'],
+ ['Une figure à trois côtés','Fais le tour du triangle. Quel est son périmètre en cm ?','triangle',['4 cm','5 cm','3 cm'],12,'cm','4 + 5 + 3 = 12. Le périmètre du triangle est de 12 cm.'],
+ ['Autour du potager','Quelle longueur de clôture faut-il pour faire le tour du potager en m ?','rect',['6 m','3 m','6 m','3 m'],18,'m','6 + 3 + 6 + 3 = 18. Il faut 18 m de clôture.'],
+ ['Quatre côtés différents','Additionne les quatre longueurs. Quel est le périmètre de cette figure en cm ?','irregular',['3 cm','5 cm','2 cm','4 cm'],14,'cm','3 + 5 + 2 + 4 = 14. Le périmètre est de 14 cm.']
+];
+let rounds=accessibleRounds,roundLevel='Accessible';
 let round=0,points=0,decisions=[],locked=true,timer;
 const rvalue=$('#round-value'),runit=$('#round-unit'),rcheck=$('#round-check'),rnext=$('#round-next');
 function score(){ $('#round-score').textContent=points+' / '+rounds.length; }
@@ -103,7 +117,7 @@ function drill(i){
  clearTimeout(timer);
  round=i;locked=false;
  const [title,prompt,k,ls]=rounds[i];
- $('#round-label').textContent='Question '+(i+1)+' / '+rounds.length+' · '+title;
+ $('#round-label').textContent='Question '+(i+1)+' / '+rounds.length+' · '+roundLevel+' · '+title;
  $('#round-caption').textContent='Schéma non à l’échelle. Lis bien les mesures.';
  $('#round-issue').textContent=prompt;
  draw('#sprint-visual',k,ls);
@@ -114,7 +128,7 @@ function drill(i){
 function finish(){
  clearTimeout(timer);
  $('#round-play').hidden=true;$('#round-end').hidden=false;
- $('#round-label').textContent='Défi terminé';
+ $('#round-label').textContent='Défi terminé · '+roundLevel;
  $('#round-caption').textContent='Les corrections restent disponibles.';
  $('#round-result').textContent=points+' / '+rounds.length+' point'+(points===1?'':'s');
  const details=document.createElement('details'),summary=document.createElement('summary'),ol=document.createElement('ol');
@@ -126,11 +140,20 @@ function finish(){
  if(active===4)$('#round-result').focus({preventScroll:true});
 }
 const forward=()=>{clearTimeout(timer);if(round+1<rounds.length)drill(round+1);else finish();};
-function start(){
+function start(level){
+ roundLevel=level;rounds=level==='Difficile'?difficultRounds:accessibleRounds;
  points=0;decisions=[];score();
  $('#round-start').hidden=true;$('#round-end').hidden=true;$('#round-play').hidden=false;drill(0);
 }
-$('#start-round').onclick=$('#round-restart').onclick=start;
+$('#start-accessible').onclick=()=>start('Accessible');
+$('#start-difficile').onclick=()=>start('Difficile');
+$('#round-restart').onclick=()=>start(roundLevel);
+$('#round-change').onclick=()=>{
+ clearTimeout(timer);points=0;decisions=[];locked=true;score();
+ $('#round-label').textContent='Deux niveaux au choix';$('#round-caption').textContent='Commence par le niveau qui te convient.';
+ $('#round-end').hidden=true;$('#round-play').hidden=true;$('#round-start').hidden=false;
+ draw('#sprint-visual','rect',['?','?','?','?'],[0,1,2,3]);$('#start-accessible').focus({preventScroll:true});
+};
 $('#round-train').onclick=()=>go(3);
 rnext.onclick=forward;
 $('#round-answer').onsubmit=e=>{
@@ -147,3 +170,4 @@ function fromAnchor(){const i=sections.indexOf(location.hash.slice(1));go(i<0?0:
 window.addEventListener('hashchange',fromAnchor);
 fromAnchor();
 </script></body></html>
+
