@@ -33,12 +33,13 @@
     if (!API) return;
     try {
       const result = await request();
+      if (!Array.isArray(result.ranking)) throw Error('Classement indisponible');
       $('rankings').replaceChildren();
       result.ranking.forEach(p => {
         const item = document.createElement('li');
-        item.textContent = p.name;
+        const name = document.createElement('span'); name.textContent = p.name; item.appendChild(name);
         const points = document.createElement('strong');
-        points.textContent = p.points + ' pts';
+        points.textContent = (Number(p.points) || 0) + ' pts';
         item.appendChild(points); $('rankings').appendChild(item);
       });
       if (!result.ranking.length) {
@@ -107,10 +108,10 @@
       Number.isInteger(p.completed) && Array.isArray(p.points))
       .map(p => ({name:p.name,completed:p.completed,points:p.points.reduce((sum,n) => sum + (Number(n)||0),0)}))
       .sort((a,b) => b.points-a.points || b.completed-a.completed || a.name.localeCompare(b.name,'fr')).slice(0,10);
-    if (!ranking.length) { const item = document.createElement('li'); item.textContent = 'Aucun parcours commencé.'; list.appendChild(item); }
+    if (!ranking.length) { const item = document.createElement('li'); item.textContent = 'Aucun score enregistré sur cet appareil.'; list.appendChild(item); }
     ranking.forEach(p => {
       const item = document.createElement('li');
-      item.textContent = p.name;
+      const name = document.createElement('span'); name.textContent = p.name; item.appendChild(name);
       const points = document.createElement('strong'); points.textContent = p.points + ' pts';
       item.appendChild(points); list.appendChild(item);
     });
@@ -450,7 +451,8 @@
   function render() {
     $('target').textContent = draw.target;
     renderClock();
-    $('best').textContent = 'Ce défi : ' + best + ' point' + (best > 1 ? 's' : '');
+    $('best').textContent = 'Défi : ' + best + ' pt' + (best > 1 ? 's' : '');
+    const total = $('total-score'); if (total) total.textContent = 'Total : ' + player.points.reduce((sum,n)=>sum+(Number(n)||0),0) + ' pts';
     let box = $('tokens');
     box.replaceChildren();
     tokens.forEach(token => {
