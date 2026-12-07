@@ -2,25 +2,48 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calcul mental CM2 · Zou Maï</title>
 <style>
-:root{--ink:#122033;--blue:#3047d8;--teal:#079d82;--gold:#f4b72b;--red:#d95555;--bg:#f3f0e8;--card:#fff}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 8% 5%,#dbe9ff,transparent 27%),radial-gradient(circle at 92% 40%,#d8f5eb,transparent 30%),var(--bg)}
-button,input{font:inherit}.wrap{max-width:1120px;margin:auto;padding:18px 16px 70px}.top,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top a{color:#243b8f;font-weight:850;text-decoration:none}
-.hero{display:flex;align-items:center;gap:18px;margin:25px 0}.hero img{width:88px}.hero h1{font-size:clamp(2.25rem,7vw,4.6rem);line-height:.95;letter-spacing:-.06em;margin:4px 0}.hero p{margin:8px 0;color:#536174;font-weight:650}.badge,.pill{display:inline-block;background:#fff;border:1px solid #d8deea;border-radius:99px;padding:5px 11px;font-size:.78rem;font-weight:850}
-.panel{background:var(--card);border:2px solid #dfe4ed;border-radius:24px;padding:clamp(16px,3vw,26px);margin:15px 0;box-shadow:0 10px 28px #1a2a4710}.hidden{display:none!important}
-.group{margin:28px 0}.group h2{font-size:1.45rem;margin:0 0 4px}.group>p{color:#657184;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.skill{position:relative;text-align:left;border:2px solid #d8deea;border-radius:18px;background:#fff;padding:15px;min-height:142px;color:var(--ink);cursor:pointer;transition:.15s}.skill:hover,.skill:focus-visible{border-color:var(--blue);transform:translateY(-2px)}.skill b{display:block;font-size:1.03rem;margin:6px 0}.skill small{color:#657184}.skill .num{font-size:.72rem;font-weight:900;color:var(--blue)}.skill .icon{font-size:1.55rem}.skill.done:after{content:"✓";position:absolute;right:10px;top:9px;color:var(--teal);font-weight:900}
-.boss{border:0;background:linear-gradient(135deg,#222c70,#4a36b4);color:#fff;border-radius:20px;padding:18px;text-align:left;cursor:pointer;width:100%;margin-top:10px}.boss b{font-size:1.3rem}.boss small{display:block;opacity:.82;margin-top:4px}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.level{border:2px solid #d7ddea;border-radius:15px;background:#fff;padding:14px;text-align:left;cursor:pointer}.level.active{border-color:var(--blue);background:#eef0ff}.level strong{display:block}.level small{color:#657184}
-.btn{border:0;border-radius:13px;background:var(--blue);color:#fff;font-weight:850;padding:12px 18px;cursor:pointer}.ghost{border:1px solid #cbd4e5;background:#f5f7fb;color:#253766;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}
-.progress{height:10px;background:#e6e9f1;border-radius:10px;overflow:hidden;margin:15px 0 22px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));transition:.25s}
-.board{text-align:center;background:#f7f9fc;border:1px solid #dce3ed;border-radius:20px;padding:clamp(20px,5vw,38px);min-height:280px}.kicker{font-size:.78rem;font-weight:900;color:#66758a;text-transform:uppercase;letter-spacing:.08em}.question{font-size:clamp(1.65rem,5vw,3rem);font-weight:900;margin:14px 0 22px}.hint{color:#66758a;margin:-12px 0 20px}
-.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px;margin:auto}.answer{min-height:62px;border:2px solid #b9c6df;background:#fff;border-radius:15px;font-size:1.3rem;font-weight:850;cursor:pointer}.answer.good{background:#daf7ed;border-color:var(--teal)}.answer.bad{background:#ffe5e5;border-color:var(--red)}
-.entry{width:min(330px,95%);padding:13px;border:2px solid #aebbd6;border-radius:13px;text-align:center;font-size:1.35rem}.feedback{margin:15px auto 0;max-width:650px;padding:12px;border-radius:12px;font-weight:800}.feedback.ok{background:#dcf8ee;color:#08644d}.feedback.ko{background:#fff0e5;color:#8b411d}
-.mastery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.mastery div{background:#f3f5f9;border-radius:10px;padding:8px;font-size:.78rem}.mastery b{display:block;font-size:1rem}
+
+:root{--ink:#e5edf9;--blue:#49e6ff;--teal:#49ffa3;--gold:#ffce55;--red:#ff627f;--bg:#090d18;--card:#151e30}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 8% 5%,#152b43,transparent 27%),radial-gradient(circle at 92% 40%,#14233b,transparent 30%),var(--bg)}
+button,input{font:inherit}.wrap{max-width:1120px;margin:auto;padding:18px 16px 70px}.top,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top a{color:#49e6ff;font-weight:850;text-decoration:none}
+.hero{display:flex;align-items:center;gap:18px;margin:25px 0}.hero img{width:88px}.hero h1{font-size:clamp(2.25rem,7vw,4.6rem);line-height:.95;letter-spacing:-.06em;margin:4px 0}.hero p{margin:8px 0;color:#c4d2e8;font-weight:650}.badge,.pill{display:inline-block;background:#151e30;border:1px solid #354563;border-radius:99px;padding:5px 11px;font-size:.78rem;font-weight:850}
+.panel{background:var(--card);border:2px solid #354563;border-radius:24px;padding:clamp(16px,3vw,26px);margin:15px 0;box-shadow:0 10px 28px #1a2a4710}.hidden{display:none!important}
+.group{margin:28px 0}.group h2{font-size:1.45rem;margin:0 0 4px}.group>p{color:#c4d2e8;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.skill{position:relative;text-align:left;border:2px solid #354563;border-radius:18px;background:#151e30;padding:15px;min-height:142px;color:var(--ink);cursor:pointer;transition:.15s}.skill:hover,.skill:focus-visible{border-color:var(--blue);transform:translateY(-2px)}.skill b{display:block;font-size:1.03rem;margin:6px 0}.skill small{color:#c4d2e8}.skill .num{font-size:.72rem;font-weight:900;color:var(--blue)}.skill .icon{font-size:1.55rem}.skill.done:after{content:"✓";position:absolute;right:10px;top:9px;color:var(--teal);font-weight:900}
+.boss{border:0;background:linear-gradient(135deg,#222c70,#4a36b4);color:#151e30;border-radius:20px;padding:18px;text-align:left;cursor:pointer;width:100%;margin-top:10px}.boss b{font-size:1.3rem}.boss small{display:block;opacity:.82;margin-top:4px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.level{border:2px solid #354563;border-radius:15px;background:#151e30;padding:14px;text-align:left;cursor:pointer}.level.active{border-color:var(--blue);background:#193046}.level strong{display:block}.level small{color:#c4d2e8}
+.btn{border:0;border-radius:13px;background:var(--blue);color:#151e30;font-weight:850;padding:12px 18px;cursor:pointer}.ghost{border:1px solid #354563;background:#151e30;color:#49e6ff;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}
+.progress{height:10px;background:#26334b;border-radius:10px;overflow:hidden;margin:15px 0 22px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));transition:.25s}
+.board{text-align:center;background:#101827;border:1px solid #354563;border-radius:20px;padding:clamp(20px,5vw,38px);min-height:280px}.kicker{font-size:.78rem;font-weight:900;color:#c4d2e8;text-transform:uppercase;letter-spacing:.08em}.question{font-size:clamp(1.65rem,5vw,3rem);font-weight:900;margin:14px 0 22px}.hint{color:#c4d2e8;margin:-12px 0 20px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px;margin:auto}.answer{min-height:62px;border:2px solid #49e6ff;background:#151e30;border-radius:15px;font-size:1.3rem;font-weight:850;cursor:pointer}.answer.good{background:#123a30;border-color:var(--teal)}.answer.bad{background:#421e31;border-color:var(--red)}
+.entry{width:min(330px,95%);padding:13px;border:2px solid #49e6ff;border-radius:13px;text-align:center;font-size:1.35rem}.feedback{margin:15px auto 0;max-width:650px;padding:12px;border-radius:12px;font-weight:800}.feedback.ok{background:#123a30;color:#49ffa3}.feedback.ko{background:#421e31;color:#ff9aab}
+.mastery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.mastery div{background:#101827;border-radius:10px;padding:8px;font-size:.78rem}.mastery b{display:block;font-size:1rem}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.mastery{grid-template-columns:repeat(2,1fr)}.hero img{width:68px}.skill{min-height:132px}.levels{grid-template-columns:1fr}.answers{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.grid{grid-template-columns:1fr}.answers{grid-template-columns:1fr 1fr}.question{font-size:1.65rem}}
-</style><link rel="stylesheet" href="zoumai-neon-activities.css?v=1"></head>
-<body><main class="wrap">
+
+/* Zou Maï shared neon palette */
+:root{color-scheme:dark;--ink:#e5edf9;--blue:#49e6ff;--teal:#49ffa3;--gold:#ffce55;--red:#ff627f;--bg:#090d18;--card:#151e30;--muted:#c4d2e8;--edge:#354563;--violet:#b58aff}
+body{background:radial-gradient(ellipse at 10% 0%,#152b43,transparent 45%),var(--bg);color:var(--ink)}
+button,input{color:var(--ink)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.top a,.skill .num,.hero h1{color:var(--blue)}
+.hero p,.group>p,.skill small,.level small,.hint,.kicker{color:var(--muted)}
+.group h2{color:var(--violet)}
+.panel,.skill,.level,.badge,.pill,.board,.answer,.entry,.ghost,.mastery div{background:var(--card);border-color:var(--edge);color:var(--ink)}
+.skill:hover,.skill:focus-visible,.level.active{border-color:var(--blue);background:#193046;box-shadow:0 0 15px #49e6ff30}
+.btn{background:var(--blue);color:#07141e}
+.ghost{color:var(--blue)}
+.boss{background:linear-gradient(135deg,#35245c,#182940);border:1px solid var(--violet);color:var(--ink)}
+.boss b,#score,#record,#global,#result,.mastery b{color:var(--gold)}
+.progress{background:#26334b}
+.answer.good,.entry.good,.feedback.ok{background:#123a30;border-color:var(--teal);color:var(--teal)}
+.answer.bad,.entry.bad,.feedback.ko{background:#421e31;border-color:var(--red);color:#ff9aab}
+.answer:disabled,.entry:disabled{opacity:1}
+.answer:hover:not(:disabled){border-color:var(--blue)}
+.entry::placeholder{color:var(--muted)}
+
+body.zm-mental{background:#090d18;color:#e5edf9} .zm-mental .skill{border-color:#49e6ff;box-shadow:0 0 9px #49e6ff25} .zm-mental .question{color:#49e6ff} .zm-mental .board{background:#101827} .zm-mental .btn{color:#07141e} .zm-mental .skill b{color:#e5edf9} .zm-mental .hero h1{color:#49e6ff} .zm-mental .level.active{border-color:#49e6ff} .zm-mental .boss small{color:#e5edf9}</style></head>
+<body class="zm-mental" data-zm-no-neon><main class="wrap">
 <header class="top"><a href="ressources.html#ma">← ZOU MAÏ · MATHS</a><a href="maths-lecons-cm2.html">Leçons</a></header>
 <section class="hero"><div><span class="badge">CM2 · AUTOMATISMES</span><h1>Calcul mental</h1><p>17 compétences. Une progression claire. Tu t'entraînes là où tu en as besoin.</p></div><img src="images/loup-bleu-original.png" alt="Le loup bleu de Zou Maï"></section>
 
