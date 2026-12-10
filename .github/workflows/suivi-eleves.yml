@@ -1,0 +1,34 @@
+name: Raccordement automatique du suivi élève
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'raccorder-suivi.py'
+      - '.github/workflows/suivi-eleves.yml'
+permissions:
+  contents: write
+concurrency:
+  group: suivi-eleves-main
+  cancel-in-progress: false
+jobs:
+  raccordement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Raccorder les pages et vérifier
+        run: |
+          python3 raccorder-suivi.py
+          python3 raccorder-suivi.py --check
+      - name: Enregistrer les raccordements
+        run: |
+          git config user.name "ZouMai automation"
+          git config user.email "actions@users.noreply.github.com"
+          git add -- '*.html'
+          if ! git diff --cached --quiet; then
+            git commit -m "Raccorder automatiquement les ressources au suivi élève"
+            git push origin HEAD:main
+          fi
