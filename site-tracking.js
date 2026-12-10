@@ -47,7 +47,7 @@
   function record(type, activity, score, maxScore, extra = {}) {
     const session = currentSession();
     if (!session) return Promise.resolve(false);
-    return request('record', session, {...extra, type, path, activity, score, maxScore}).then(Boolean);
+    return request('record', session, {...extra, type, path, activity, score, maxScore}).then(result => { if (!result && type === 'result') { window.dispatchEvent(new CustomEvent('zoumai-sync-error', {detail:{activity}})); if (badge?.isConnected) badge.shadowRoot.querySelector('span').textContent = 'Résultat non synchronisé'; } return Boolean(result); });
   }
 
   function showBadge(nickname) {
