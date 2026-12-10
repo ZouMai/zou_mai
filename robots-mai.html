@@ -21,6 +21,35 @@ details{margin-top:12px;font-size:.85rem;color:var(--muted)}summary{cursor:point
 .play>section[aria-labelledby=heading]{display:contents}.play #step,.play #heading,.play #prompt{order:-2;margin:0}.play #step{padding-top:2px}.play #heading{font-size:1.25rem}.play #prompt{font-size:.87rem}.play #pick{order:-1}.play #coach{margin:0}.play #status{margin:0}.play details{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){.robot{transition:none}}
+
+/* Plateau néon : couleurs d'ambiance distinctes des informations de jeu. */
+.boardpanel{position:relative;background:radial-gradient(ellipse at 2% 5%,#1d486445 0,transparent 58%),radial-gradient(ellipse at 100% 100%,#7a326445 0,transparent 57%),#181f38;border-color:#536591;box-shadow:0 10px 24px #080c22a0}
+.boardpanel .meta .pill:first-child{color:#d9faff;border-color:#4c8198;background:#182f48}
+.boardpanel .score{border-color:#60b3a5;background:#0d3440;color:#a6fce3}
+.board{
+ --trace:#a2ffe5;
+ border-color:#74dff9;
+ background:
+ radial-gradient(ellipse at 10% 12%,#1b436b 0,transparent 57%),
+ radial-gradient(ellipse at 93% 94%,#4a285c 0,transparent 54%),
+ linear-gradient(135deg,#10243f,#171c36 54%,#28233f);
+ box-shadow:0 0 0 1px #bdefff55,0 0 16px #47cde957,inset 0 0 25px #0a1028b0;
+}
+.board::after{content:'';position:absolute;inset:2px;z-index:6;border-radius:4px;pointer-events:none;background:
+ linear-gradient(#c0f9ff,#c0f9ff) top left/13px 2px,linear-gradient(#c0f9ff,#c0f9ff) top left/2px 13px,
+ linear-gradient(#ffc8ee,#ffc8ee) bottom right/13px 2px,linear-gradient(#ffc8ee,#ffc8ee) bottom right/2px 13px;
+ background-repeat:no-repeat;opacity:.82}
+.cell{border:1px solid #7fabe352;transition:background-color .12s}
+.cell:nth-child(2n){background:#b3bffc07}
+.wall{background:#cafaff;box-shadow:0 0 3px #79e7ff,0 0 8px #61dafaad}
+.cell[data-dock]{background:repeating-linear-gradient(45deg,#ff85d827 0 6px,transparent 6px 12px),#3e204f;box-shadow:inset 0 0 0 2px #ffa6e4,inset 0 0 13px #fa7ec382}
+.cell[data-dock]::before{color:#fff3fb;text-shadow:0 0 5px #ff8cde,0 0 9px #ff89dc;font-weight:850}
+.cell.track{background:color-mix(in srgb,var(--trace) 28%,transparent);box-shadow:inset 0 -3px color-mix(in srgb,var(--trace) 64%,transparent)}
+.cell[data-dock].track{background:repeating-linear-gradient(45deg,#ff85d840 0 6px,transparent 6px 12px),#50335a}
+.cell.stop::after{z-index:4;border-color:var(--trace);box-shadow:0 0 6px color-mix(in srgb,var(--trace) 56%,transparent)}
+.robot{box-shadow:0 3px #07111f,0 0 8px color-mix(in srgb,var(--bot) 62%,transparent)}
+.robot[aria-pressed=true]{box-shadow:0 0 14px var(--bot),0 0 0 2px #142441;outline-color:#fff9fc}
+@media(prefers-reduced-motion:reduce){.cell{transition:none}}
 </style></head>
 <body><main class="wrap"><header><a class="wordmark" href="index.html">ZOUMAÏ</a><a class="back" href="jeux.html">← Tous les jeux</a></header><div class="hero"><img src="assets/avatar-mai.webp" width="72" height="72" alt=""><div><div class="kicker">Atelier de logique</div><h1>Les Robots de Maï</h1><p>Un robot ne freine pas. À toi de prévoir où il va s’arrêter !</p></div></div>
 <nav class="tabs" aria-label="Choisir un mode"><button aria-pressed="true" data-mode="learn">Apprendre<span>3 essais guidés</span></button><button aria-pressed="false" data-mode="daily">Grille du jour<span>Une différente chaque jour</span></button><button aria-pressed="false" data-mode="train">Entraînement<span>440 grilles, 3 niveaux</span></button></nav>
@@ -97,7 +126,7 @@ function allowed(i){return !(mode==='learn'&&lesson===1&&i===1)}
 function choose(i){if(!allowed(i)||done||locked||i>=pos.length)return;selected=i;clearHint();render();if(mode==='learn'&&lesson===2&&i===1&&history.length===0)say('Zoum est sélectionné. Essaie la flèche vers le bas.');}
 function stopAt(state,r,d){let p=state[r],x;while((x=table[p][d])>=0&&!state.includes(x))p=x;return p;}
 function clearTrack(){tiles.forEach(c=>c.classList.remove('track','stop'))}
-function preview(r,d){clearTrack();if(done)return;let p=pos[r],q;while((q=table[p][d])>=0&&!pos.includes(q)){p=q;tiles[p].classList.add('track');}if(p!==pos[r])tiles[p].classList.add('stop');}
+function preview(r,d){clearTrack();if(done)return;board.style.setProperty('--trace',colors[r]);let p=pos[r],q;while((q=table[p][d])>=0&&!pos.includes(q)){p=q;tiles[p].classList.add('track');}if(p!==pos[r])tiles[p].classList.add('stop');}
 function clearHint(){hint=null;clearTrack()}
 function paintHint(){if(!hint)return;preview(hint[0],hint[1]);robots[hint[0]].classList.add('hintbot');all('[data-dir]')[hint[1]].classList.add('point');}
 function render(){
