@@ -20,13 +20,14 @@
 #round-review details{margin-bottom:.55em}
 #round-review ol{font-size:.92em}
 #round-note{margin-top:.45em}
+#s3 .primary:hover:not(:disabled){color:#102a31;background:#b1ffed}#s3 .primary:disabled{opacity:.62;cursor:default}#s3 progress{display:block;margin:.7em 0}#s3 #exercise-question{font-weight:680}@media(max-width:720px){#s3 .visual svg{min-height:145px;max-height:155px}#s3 .grid{gap:9px}}
 </style></head>
 <body><main class="wrap"><div class="mast"><div class="brand"><img src="images/logo-zou-mai-sensei.png" alt=""><span>ZOU MAÏ · GRANDEURS ET MESURES</span></div><div class="row"><a class="backsite" href="maths-lecons-cm2.html#m8">← Leçons de maths</a><button id="print" type="button">Imprimer le mémo</button><button id="full" type="button">Plein écran</button></div></div>
 <p class="crumb">M8 · Mathématiques CM2</p><h1>Les périmètres</h1><p class="lead">Suis le contour d’une figure, calcule sa longueur et vérifie ton raisonnement.</p><nav class="tabs" aria-label="Étapes de la leçon"></nav>
 <section id="s0" aria-labelledby="h0"><div class="grid"><div class="panel visual"><svg id="walk" viewBox="0 0 420 252" role="img" aria-label="Enclos rectangulaire étiqueté en mètres"></svg><p class="micro">En classe : fais le tour d’une figure avec une ficelle. Puis tends-la pour mesurer.</p></div><div class="panel"><h2 id="h0" tabindex="-1">Fais le tour de l’enclos</h2><p>On veut poser une clôture tout autour. Sur l’ardoise, écris les longueurs qu’il faut additionner.</p><div class="row" id="walkbuttons"></div><p class="note" id="walknote" aria-live="polite">Choisis les côtés, l’un après l’autre.</p><button id="reset">Repartir du début</button><details><summary>Pourquoi pas des mètres carrés ?</summary><p>On mesure la longueur de la clôture, pas la surface du terrain. Le résultat est en mètres.</p></details></div></div></section>
 <section id="s1" aria-labelledby="h1" hidden><div class="grid"><div class="panel visual"><div class="row" id="examples" aria-label="Figure à choisir"></div><svg id="demo" viewBox="0 0 420 252" role="img" aria-label="Figure et mesures des côtés"></svg><p class="micro">Observe les longueurs et les côtés de même mesure.</p></div><div class="panel"><h2 id="h1" tabindex="-1">Des côtés au calcul</h2><p id="method"></p><div class="row" id="demobuttons"><button id="write">Voir l’addition</button><button id="formula">Voir le calcul plus court</button></div><p id="demonote" class="note" aria-live="polite">Avant d’afficher, essaie sur l’ardoise.</p><details><summary>À retenir dans le cahier</summary><p>Additionne les longueurs de tous les côtés d’un polygone. Vérifie d’abord qu’elles sont dans la même unité.</p><p>Carré : P = 4 × c. Rectangle : P = 2 × (L + l).</p></details></div></div></section>
 <section id="s2" aria-labelledby="h2" hidden><div class="grid"><div class="panel visual"><svg id="work" viewBox="0 0 420 252" role="img" aria-label="Rectangle sur quadrillage, une case mesure un centimètre de côté"></svg><p class="micro">Un côté de carreau mesure 1 cm. Le contour et les carreaux représentent deux grandeurs différentes.</p></div><div class="panel"><h2 id="h2" tabindex="-1">Change la forme, garde le tour</h2><p>Fabrique deux rectangles différents dont le périmètre mesure 20 cm. Tourner un rectangle ne compte pas.</p><div class="line"><label for="width">Côté horizontal : <span id="vW">4 cm</span></label><input id="width" type="range" min="1" max="9" value="4"></div><div class="line"><label for="height">Côté vertical : <span id="vH">3 cm</span></label><input id="height" type="range" min="1" max="9" value="3"></div><button id="save">Garder ce rectangle</button><p class="note" id="worknote" aria-live="polite"></p><div id="saved"></div></div></div></section>
-<section id="s3" aria-labelledby="h3" hidden><div class="grid"><div class="panel visual"><p class="crumb" id="exercise-label"></p><svg id="practice" viewBox="0 0 420 252" role="img" aria-label="Figure du problème"></svg><p class="micro">Schéma non à l’échelle. Utilise les mesures écrites.</p></div><div class="panel"><h2 id="h3" tabindex="-1">Calcule et explique</h2><p id="exercise-question"></p><p class="micro">Écris d’abord ton calcul sur l’ardoise, puis entre la réponse et son unité.</p><form id="answer" class="formrow"><input aria-label="Valeur de la réponse" id="value" type="text" inputmode="decimal" autocomplete="off" placeholder="…"><select aria-label="Unité" id="unit"><option value="">Unité ?</option><option>cm</option><option>m</option><option>cm²</option><option>m²</option></select><button class="primary" type="submit">Vérifier</button></form><p id="review" class="note" aria-live="polite">Vérifie que les côtés sont dans la même unité.</p><div class="row"><button type="button" id="hint">Un indice</button><button type="button" id="correction">Voir le calcul</button><button type="button" id="another">Exercice suivant →</button></div></div></div></section>
+<section id="s3" aria-labelledby="h3" hidden><div class="grid" id="practice-play"><div class="panel visual"><p class="crumb" id="exercise-label"></p><svg id="practice" viewBox="0 0 420 252" role="img"></svg><p class="micro" id="practice-caption">Schéma non à l’échelle. Utilise les mesures écrites.</p></div><div class="panel"><h2 id="h3" tabindex="-1">Périmètres de tête</h2><p class="micro">Pas besoin de poser le calcul. Écris seulement le nombre : l’unité est déjà donnée.</p><progress id="practice-progress" max="10" value="0" aria-label="Progression de l’entraînement" style="width:100%;height:.65rem;accent-color:#73f5df"></progress><p id="exercise-question"></p><form id="answer" class="formrow"><input aria-label="Valeur de la réponse" id="value" type="text" inputmode="decimal" autocomplete="off" placeholder="…"><span class="chip" id="practice-unit"></span><button class="primary" id="practice-check" type="submit">Vérifier</button></form><p id="review" class="note" aria-live="polite"></p><div class="row"><button type="button" id="hint">Un indice</button><button type="button" id="correction">Voir le calcul</button><button type="button" id="another" hidden>Exercice suivant →</button></div></div></div><div class="panel" id="practice-end" hidden><h3 id="practice-finish" tabindex="-1">Entraînement terminé</h3><p>Pour retrouver une longueur à partir du périmètre :</p><p><strong>Carré :</strong> je partage le périmètre en quatre. <strong>Rectangle :</strong> je prends la moitié du périmètre, puis je retire le côté connu.</p><div class="row"><button type="button" class="primary" id="practice-restart">Recommencer</button><button type="button" id="practice-challenge">Passer au mini-défi →</button></div></div></section>
 <section id="s4" aria-labelledby="h4" hidden><div class="grid">
 <div class="panel visual"><p class="crumb" id="round-label">Deux niveaux au choix</p><svg id="sprint-visual" viewBox="0 0 420 252" role="img" aria-label="Figure du mini-défi"></svg><p class="micro" id="round-caption">Commence par le niveau qui te convient.</p></div>
 <div class="panel"><div class="sprint-head"><h2 id="h4" tabindex="-1">Mini-défi des périmètres</h2><output id="round-score" aria-label="Score">0 / 5</output></div>
@@ -47,10 +48,10 @@
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
 const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
 const btn=(label,fn)=>{const a=document.createElement('button');a.type='button';a.textContent=label;a.onclick=fn;return a;};
-const steps=[['Découvrir','Suivre le contour'],['Comprendre','Passer au calcul'],['Manipuler','Construire deux rectangles'],['S’entraîner','Calculer et justifier'],['Mini-défi','Cinq questions, des points']];
+const steps=[['Découvrir','Suivre le contour'],['Comprendre','Passer au calcul'],['Manipuler','Construire deux rectangles'],['S’entraîner','Du simple au complexe'],['Mini-défi','Cinq questions, des points']];
 const sections=['decouverte','calcul','atelier','entrainement','defi'];
 let active=0;
-function go(i,focus=true){active=i;steps.forEach((s,j)=>{ $('#s'+j).hidden=i!==j;$('.tabs').children[j].setAttribute('aria-current',i===j?'step':'false');});$('#prev').disabled=i===0;$('#next').disabled=i===steps.length-1;$('#next').style.visibility=i===steps.length-1?'hidden':'visible';$('#prev').style.visibility=i===0?'hidden':'visible';$('#foottext').textContent='Étape '+(i+1)+' sur '+steps.length;$('#next').textContent=i===3?'Mini-défi →':'Suivant →';if(focus)$('#h'+i).focus({preventScroll:true});window.scrollTo(0,0);}
+function go(i,focus=true){active=i;steps.forEach((s,j)=>{ $('#s'+j).hidden=i!==j;$('.tabs').children[j].setAttribute('aria-current',i===j?'step':'false');});$('#prev').disabled=i===0;$('#next').disabled=i===steps.length-1;$('#next').style.visibility=i===steps.length-1?'hidden':'visible';$('#prev').style.visibility=i===0?'hidden':'visible';$('#foottext').textContent='Étape '+(i+1)+' sur '+steps.length;$('#next').textContent=i===3?'Mini-défi →':'Suivant →';if(focus)(i===3&&!$('#practice-end').hidden?$('#practice-finish'):$('#h'+i)).focus({preventScroll:true});window.scrollTo(0,0);}
 const bar=$('.tabs');steps.forEach(([a,b],i)=>{const el=btn('',()=>go(i));el.innerHTML=(i+1)+'. '+a+'<small>'+b+'</small>';bar.append(el);});
 $('#prev').onclick=()=>go(Math.max(0,active-1));$('#next').onclick=()=>go(Math.min(steps.length-1,active+1));$('#print').onclick=()=>print();
 $('#full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});};
@@ -84,17 +85,72 @@ function grid(){const [a,b]=sizes(),u=21,x0=110,y0=23,x=a*u,y=b*u;let d='';for(l
 function review(sel,t,bad=false){const n=$(sel);n.textContent=t;n.classList.toggle('bad',bad);}
 w.oninput=h.oninput=grid;grid();
 $('#save').onclick=()=>{const [a,b]=sizes();if(a+b!==10){review('#worknote','Le tour mesure '+2*(a+b)+' cm. Change un côté pour arriver à 20 cm.',true);return;}const key=[Math.max(a,b),Math.min(a,b)].join(' × ');if(boards.includes(key)){review('#worknote','Tu as déjà gardé ce rectangle. Le tourner ne change rien.',true);return;}boards.push(key);const r=document.createElement('span');r.className='chip';r.textContent=key+' cm : aire '+(a*b)+' cm²';$('#saved').append(r);review('#worknote',boards.length===1?'Un rectangle trouvé. Cherche une autre forme avec ce même tour.':'Même périmètre : 20 cm. Compare les aires : elles peuvent être différentes.');};
+const practiceStages=['Faire le tour','Utiliser les côtés égaux','Calculer avec des demis','Retrouver le côté du carré','Retrouver un côté du rectangle'];
 const questions=[
- ['Un cadre à entourer','Un cadre rectangulaire mesure 8 cm sur 5 cm. Quelle longueur de ruban faut-il pour faire le tour ?','rect',['8 cm','5 cm','?','?'],26,'cm','Le rectangle a deux côtés de 8 cm et deux de 5 cm.','2 × (8 + 5) = 26. Il faut 26 cm de ruban.'],
- ['Un parterre carré','Chaque côté mesure 6 m. Quel est le périmètre du parterre ?','square',['6 m','?','?','?'],24,'m','Il y a quatre côtés de même longueur.','4 × 6 = 24. Le périmètre est de 24 m.'],
- ['Attention aux unités','La longueur du rectangle est 1 m et sa largeur 60 cm. Calcule le périmètre en centimètres.','rect',['1 m','60 cm','?','?'],320,'cm','Convertis d’abord 1 m en 100 cm.','2 × (100 + 60) = 320. Le périmètre est de 320 cm.'],
- ['Un coin à contourner','Calcule le périmètre de cette figure en L. Compte aussi les deux côtés du creux.','notch',['8 m','3 m','3 m','2 m','5 m','5 m'],26,'m','La figure a six côtés. Suis-les sans en sauter.','8 + 3 + 3 + 2 + 5 + 5 = 26. Le périmètre est de 26 m.'],
- ['Des longueurs décimales','Une figure a quatre côtés. Calcule la longueur de tout le contour.','irregular',['4,5 cm','3,2 cm','4,8 cm','3,1 cm'],15.6,'cm','Aligne les virgules si tu poses ton addition.','4,5 + 3,2 + 4,8 + 3,1 = 15,6. Le périmètre est de 15,6 cm.'],
- ['La largeur manque','Un rectangle a un périmètre de 30 m. Sa longueur est 9 m. Quelle est sa largeur ?','rect',['9 m','?','9 m','?'],6,'m','30 m contient deux longueurs et deux largeurs. Commence par calculer la moitié de 30 m.','30 ÷ 2 = 15 ; 15 − 9 = 6. La largeur est de 6 m.']
-];
-let qi=0;function qview(){const [t,q,k,ls]=questions[qi];$('#exercise-label').textContent=(qi+1)+' / '+questions.length+' · '+t;$('#exercise-question').textContent=q;$('#value').value='';$('#unit').value='';draw('#practice',k,ls);review('#review','Écris la réponse dans l’unité demandée.');}qview();
-$('#answer').onsubmit=e=>{e.preventDefault();const [, , ,,answer,unit,tip,calc]=questions[qi],raw=$('#value').value.trim().replace(',','.'),u=$('#unit').value;if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw)||!u){review('#review','Entre un nombre et choisis son unité.',true);return;}if(u!==unit){review('#review',u.endsWith('²')?'On cherche une longueur, pas une aire. Choisis cm ou m.':'Vérifie l’unité demandée dans l’énoncé.',true);return;}if(Math.abs(Number(raw)-answer)<1e-8)review('#review','Oui. '+calc);else review('#review','Pas encore. '+tip,true);};
-$('#hint').onclick=()=>review('#review',questions[qi][6]);$('#correction').onclick=()=>review('#review',questions[qi][7]);$('#another').onclick=()=>{qi=(qi+1)%questions.length;qview();};
+ [0,'Quel est le périmètre de ce triangle ?','triangle',['4 cm','5 cm','3 cm'],12,'cm','Additionne les trois côtés.', '4 + 5 + 3 = 12 cm.'],
+ [0,'Quel est le périmètre de cette figure à quatre côtés ?','irregular',['4 m','6 m','3 m','5 m'],18,'m','Fais le tour une seule fois : il y a quatre côtés.','4 + 6 + 3 + 5 = 18 m.'],
+ [1,'Ce carré a un côté de 6 m. Quel est son périmètre ?','square',['6 m','','',''],24,'m','Un carré a quatre côtés de même longueur.','4 × 6 = 24 m.'],
+ [1,'Ce rectangle a des côtés de 7 cm et 3 cm. Quel est son périmètre ?','rect',['7 cm','3 cm','',''],20,'cm','Additionne deux côtés voisins, puis double le résultat.','7 + 3 = 10, donc 2 × 10 = 20 cm.'],
+ [2,'Ce rectangle mesure 5,5 m de long et 3,5 m de large. Quel est son périmètre ?','rect',['5,5 m','3,5 m','',''],18,'m','Mets les deux demis ensemble : 0,5 + 0,5 = 1.','5,5 + 3,5 = 9, donc 2 × 9 = 18 m.'],
+ [2,'Le côté du carré mesure 4,5 cm. Quel est son périmètre ?','square',['4,5 cm','','',''],18,'cm','Deux côtés font 4,5 + 4,5 = 9 cm. Il en faut quatre.','4 × 4 cm + 4 demis de cm = 16 cm + 2 cm = 18 cm.'],
+ [3,'Le périmètre de ce carré est de 28 cm. Quelle est la longueur d’un côté ?','square',['?','','',''],7,'cm','Quel nombre, multiplié par 4, donne 28 ?','28 ÷ 4 = 7 cm.','28 cm'],
+ [3,'Le périmètre de ce carré est de 18 m. Quelle est la longueur d’un côté ?','square',['?','','',''],4.5,'m','16 m, c’est 4 m par côté. Il reste 2 m à partager entre les quatre côtés.','18 ÷ 4 = 4,5 m.','18 m'],
+ [4,'Le périmètre du rectangle est de 30 m. Sa longueur est de 9 m. Quelle est sa largeur ?','rect',['9 m','?','',''],6,'m','La moitié du périmètre donne une longueur et une largeur. Retire ensuite les 9 m.','30 ÷ 2 = 15, puis 15 − 9 = 6 m.','30 m'],
+ [4,'Le périmètre du rectangle est de 25 cm. Sa longueur est de 8 cm. Quelle est sa largeur ?','rect',['8 cm','?','',''],4.5,'cm','La moitié de 25, c’est 12,5. Retire la longueur connue.','25 ÷ 2 = 12,5, puis 12,5 − 8 = 4,5 cm.','25 cm']
+]; 
+const mentalInput=$('#value'),mentalCheck=$('#practice-check'),mentalNext=$('#another');
+let qi=0,mentalTimer,mentalLocked=false;
+function qview(focus=false){
+ const [step,q,k,ls,,,,,p]=questions[qi];clearTimeout(mentalTimer);mentalLocked=false;
+ $('#practice-end').hidden=true;$('#practice-play').hidden=false;
+ $('#exercise-label').textContent=(qi+1)+' / '+questions.length+' · '+practiceStages[step];
+ $('#exercise-question').textContent=q;$('#practice-progress').value=qi;
+ $('#practice-unit').textContent=questions[qi][5];mentalInput.value='';
+ mentalInput.disabled=mentalCheck.disabled=false;mentalNext.hidden=true;
+ mentalNext.textContent=qi+1===questions.length?'Terminer →':'Exercice suivant →';
+ $('#practice-caption').textContent=p?'Périmètre : '+p+' · Schéma non à l’échelle.':step>0?'Les côtés qui portent le même nombre de traits ont la même longueur.':'Schéma non à l’échelle. Utilise les mesures écrites.';
+ draw('#practice',k,ls);$('#practice').setAttribute('aria-label',q);
+ const fig=$('#practice');
+ if(step>0){
+  const pts=shapes[k].points;
+  pts.forEach(([x,y],i)=>{
+   const [ex,ey]=pts[(i+1)%pts.length],dx=ex-x,dy=ey-y,L=Math.hypot(dx,dy),tx=dx/L,ty=dy/L;
+   const n=k==='rect'&&i%2===1?2:1;
+   for(let j=0;j<n;j++){
+    const t=(j-(n-1)/2)*8,mx=(x+ex)/2+t*tx,my=(y+ey)/2+t*ty;
+    const mark=document.createElementNS('http://www.w3.org/2000/svg','line');
+    for(const [a,v] of Object.entries({x1:mx-8*ty,y1:my+8*tx,x2:mx+8*ty,y2:my-8*tx,stroke:'#ffdf77','stroke-width':3,'stroke-linecap':'round'}))mark.setAttribute(a,v);
+    fig.append(mark);
+   }
+  });
+ }
+ review('#review',step===2||qi===7||qi===9?'Pour écrire un demi : 0,5.':'');
+ if(focus&&active===3){
+  if(matchMedia('(pointer:fine)').matches)mentalInput.focus({preventScroll:true});
+  else {$('#exercise-question').setAttribute('tabindex','-1');$('#exercise-question').focus({preventScroll:true});}
+ }
+}
+function nextMental(){
+ clearTimeout(mentalTimer);
+ if(qi+1<questions.length){qi++;qview(true);return;}
+ $('#practice-play').hidden=true;$('#practice-end').hidden=false;
+ if(active===3)$('#practice-finish').focus({preventScroll:true});
+}
+$('#answer').onsubmit=e=>{
+ e.preventDefault();if(mentalLocked)return;
+ const [,,,,target,,tip,calc]=questions[qi],raw=mentalInput.value.trim().replace(',','.');
+ if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw)){review('#review','Entre seulement un nombre. Pour un demi, écris 0,5.',true);return;}
+ if(Math.abs(Number(raw)-target)>1e-8){review('#review','Pas encore. '+tip,true);mentalInput.select();return;}
+ mentalLocked=true;mentalNext.hidden=true;mentalInput.disabled=mentalCheck.disabled=true;
+ review('#review','✓ '+calc);$('#practice-progress').value=qi+1;
+ mentalTimer=setTimeout(nextMental,1100);
+};
+$('#hint').onclick=()=>{if(!mentalLocked)review('#review',questions[qi][6]);};
+$('#correction').onclick=()=>{if(!mentalLocked){review('#review',questions[qi][7]);mentalNext.hidden=false;}};
+mentalNext.onclick=nextMental;
+$('#practice-restart').onclick=()=>{qi=0;qview(true);};
+$('#practice-challenge').onclick=()=>go(4);
+qview();
 const difficultRounds=[
  ['Tour d’un carré','Un carré a un côté de 5,5 cm. Quel est son périmètre ?','square',['5,5 cm','?','?','?'],22,'cm','4 × 5,5 = 22 : son périmètre est de 22 cm.'],
  ['Ruban pour un cadre','Un cadre mesure 9 cm de long sur 3 cm de large. Quelle longueur de ruban faut-il pour l’entourer ?','rect',['9 cm','3 cm','?','?'],24,'cm','2 × (9 + 3) = 24 : il faut 24 cm de ruban.'],
