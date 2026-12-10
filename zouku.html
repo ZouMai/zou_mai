@@ -500,7 +500,7 @@ async function showZoukuVictoryGif(l){
 function checkWin(){
  const n=sizes[level],positions=[];for(let i=0;i<marks.length;i++)if(marks[i]===2)positions.push(i);
  if(positions.length!==n||positions.some(conflict)||positions.some(i=>i%n!==solution[Math.floor(i/n)]))return;
- won=true;renderHints();clearInterval(timer);const epoch=gameEpoch;
+ if(!won)window.zoumaiTrackResult?.('Zouku niveau '+(level+1),1,1);won=true;renderHints();clearInterval(timer);const epoch=gameEpoch;
  $('#notice').textContent='Grille résolue ! Tous les loups ont trouvé leur place.';
  victoryTimer=setTimeout(()=>{
   if(epoch!==gameEpoch||!won)return;
