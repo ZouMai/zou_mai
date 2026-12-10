@@ -92,4 +92,4 @@ $('check').onclick=()=>{if(done)return;if(verify()){done=true;$('reward-number')
   round=0;
   start();
 };$('level').onchange=()=>{level=+$('level').value;sessionOffset=r(0,8);round=0;start()};$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})};document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(!done)$('check').click();else $('next').click()}});start()})();
-</script></body></html>
+</script><script src="site-tracking.js" defer data-zm-student-only></script></body></html>
