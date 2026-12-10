@@ -108,9 +108,19 @@ function qview(focus=false){
  $('#practice-unit').textContent=questions[qi][5];mentalInput.value='';
  mentalInput.disabled=mentalCheck.disabled=false;mentalNext.hidden=true;
  mentalNext.textContent=qi+1===questions.length?'Terminer →':'Exercice suivant →';
- $('#practice-caption').textContent=p?'Périmètre : '+p+' · Schéma non à l’échelle.':step>0?'Les côtés qui portent le même nombre de traits ont la même longueur.':'Schéma non à l’échelle. Utilise les mesures écrites.';
+ $('#practice-caption').textContent=step>0?'Les côtés qui portent le même nombre de traits ont la même longueur.':'Schéma non à l’échelle. Utilise les mesures écrites.';
  draw('#practice',k,ls);$('#practice').setAttribute('aria-label',q);
  const fig=$('#practice');
+ if(p){
+  const center=shapes[k].points.reduce((xy,pt)=>[xy[0]+pt[0]/4,xy[1]+pt[1]/4],[0,0]);
+  const group=document.createElementNS('http://www.w3.org/2000/svg','g');
+  group.setAttribute('transform','translate('+(center[0]-72)+' '+(center[1]-24)+')');
+  group.setAttribute('aria-hidden','true');
+  group.innerHTML='<rect width="144" height="48" rx="10" fill="#15243c" stroke="#fff1a4" stroke-width="1.5"/>'+
+   '<path transform="translate(9 9)" d="M4 28C9 26 10 13 14 6C17 1 24 0 25 6C27 12 19 18 12 15M2 9C5 4 11 2 17 2" fill="none" stroke="#fff1a4" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>'+
+   '<text x="35" y="24.5" dominant-baseline="middle" fill="#fff1a4" font-size="23" font-weight="850">= '+p+'</text>';
+  fig.append(group);
+ }
  if(step>0){
   const pts=shapes[k].points;
   pts.forEach(([x,y],i)=>{
