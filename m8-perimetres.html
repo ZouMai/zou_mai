@@ -165,7 +165,7 @@ const difficultRounds=[
  ['Tour d’un carré','Un carré a un côté de 5,5 cm. Quel est son périmètre ?','square',['5,5 cm','?','?','?'],22,'cm','4 × 5,5 = 22 : son périmètre est de 22 cm.'],
  ['Ruban pour un cadre','Un cadre mesure 9 cm de long sur 3 cm de large. Quelle longueur de ruban faut-il pour l’entourer ?','rect',['9 cm','3 cm','?','?'],24,'cm','2 × (9 + 3) = 24 : il faut 24 cm de ruban.'],
  ['Une figure à quatre côtés','Quel est le périmètre de cette figure ?','irregular',['4 m','6 m','3 m','5 m'],18,'m','4 + 6 + 3 + 5 = 18 : le périmètre est de 18 m.'],
- ['Deux unités','Un rectangle mesure 2 m de long et 75 cm de large. Quel est son périmètre en centimètres ?','rect',['2 m','75 cm','?','?'],550,'cm','2 m = 200 cm. 2 × (200 + 75) = 550 : le périmètre est de 550 cm.'],
+ ['Deux unités','Un rectangle mesure 2 m de long et 75 cm de large. Quel est son périmètre ? Tu peux répondre en mètres ou en centimètres.','rect',['2 m','75 cm','?','?'],550,'cm','2 m = 200 cm. 2 × (200 + 75) = 550 : le périmètre est de 550 cm, soit 5,5 m.'],
  ['Retrouve la largeur','Le périmètre d’un rectangle est de 34 m et sa longueur est de 11 m. Quelle est sa largeur ?','rect',['11 m','?','11 m','?'],6,'m','34 ÷ 2 = 17 ; 17 − 11 = 6 : la largeur est de 6 m.']
 ];
 const accessibleRounds=[
@@ -226,7 +226,9 @@ $('#round-answer').onsubmit=e=>{
  e.preventDefault();if(locked)return;
  const raw=rvalue.value.trim().replace(',','.'),u=runit.value;
  if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw)||!u){review('#round-note','Entre un nombre et choisis son unité.',true);return;}
- const [,,,,target,unit,expl]=rounds[round], ok=u===unit&&Math.abs(Number(raw)-target)<1e-8;
+ const [,,,,target,unit,expl]=rounds[round];
+ const toCm={cm:1,m:100};
+ const ok=Object.hasOwn(toCm,u)&&Object.hasOwn(toCm,unit)&&Math.abs(Number(raw)*toCm[u]-target*toCm[unit])<1e-8;
  locked=true;rvalue.disabled=runit.disabled=rcheck.disabled=true;decisions[round]=ok;
  if(ok){points++;score();review('#round-note','Bonne réponse : +1 point.');timer=setTimeout(forward,520);}
  else{review('#round-note','Pas de point pour cette réponse. '+expl,true);rnext.textContent=round+1===rounds.length?'Voir mon score →':'Continuer →';rnext.hidden=false;rnext.focus({preventScroll:true});}
