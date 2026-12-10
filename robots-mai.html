@@ -50,6 +50,15 @@ details{margin-top:12px;font-size:.85rem;color:var(--muted)}summary{cursor:point
 .robot{box-shadow:0 3px #07111f,0 0 8px color-mix(in srgb,var(--bot) 62%,transparent)}
 .robot[aria-pressed=true]{box-shadow:0 0 14px var(--bot),0 0 0 2px #142441;outline-color:#fff9fc}
 @media(prefers-reduced-motion:reduce){.cell{transition:none}}
+
+.landing{position:absolute;inset:1px;z-index:3;display:grid;place-items:center;min-width:0;min-height:0;margin:0;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--landing,#b3ffed);touch-action:manipulation}
+.landing::after{content:'';width:35%;height:35%;min-width:11px;min-height:11px;max-width:23px;max-height:23px;border:2px solid currentColor;border-radius:50%;background:#172a43b8;box-shadow:0 0 2px #fff,0 0 8px currentColor,inset 0 0 4px currentColor}
+.landing:hover:not(:disabled),.landing:focus-visible{background:color-mix(in srgb,currentColor 16%,transparent);border-color:currentColor}
+.landing:hover::after,.landing:focus-visible::after{background:currentColor}
+.cell[data-dock] .landing{border:2px dashed currentColor}
+.cell[data-dock] .landing::after{justify-self:end;align-self:start;margin:1px;width:9px;height:9px;min-width:0;min-height:0;background:#fff2fb}
+.cell.stop::after,.cell[data-dock]::before,.landing::after{pointer-events:none}
+.legend .landing-note{color:var(--mint);font-weight:750}
 </style></head>
 <body><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><defs>
  <linearGradient id="fond" x2="1" y2="1"><stop stop-color="#161b36"/><stop offset="1" stop-color="#251b37"/></linearGradient>
@@ -143,7 +152,7 @@ details{margin-top:12px;font-size:.85rem;color:var(--muted)}summary{cursor:point
  </g>
 </defs></svg><main class="wrap"><header><a class="wordmark" href="index.html">ZOUMAÏ</a><a class="back" href="jeux.html">← Tous les jeux</a></header><div class="hero"><img src="assets/avatar-mai.webp" width="72" height="72" alt=""><div><div class="kicker">Atelier de logique</div><h1>Les Robots de Maï</h1><p>Un robot ne freine pas. À toi de prévoir où il va s’arrêter !</p></div></div>
 <nav class="tabs" aria-label="Choisir un mode"><button aria-pressed="true" data-mode="learn">Apprendre<span>3 essais guidés</span></button><button aria-pressed="false" data-mode="daily">Grille du jour<span>Une différente chaque jour</span></button><button aria-pressed="false" data-mode="train">Entraînement<span>440 grilles, 3 niveaux</span></button></nav>
-<div class="play"><section class="panel boardpanel" aria-label="Plateau de jeu"><div class="meta"><span class="pill" id="boardLabel"></span><span class="pill score" id="count">0 coup</span></div><div class="board" id="board" tabindex="0" role="group" aria-label="Plateau. Utilise les flèches pour déplacer le robot sélectionné."><div class="cells" id="cells"></div></div><div class="botbar" id="botbar" aria-label="Choisir un robot"></div><div class="controls" id="dirs" aria-label="Directions du robot"><button data-dir="0" aria-label="Monter">↑<small>Haut</small></button><button data-dir="1" aria-label="Aller à droite">→<small>Droite</small></button><button data-dir="2" aria-label="Descendre">↓<small>Bas</small></button><button data-dir="3" aria-label="Aller à gauche">←<small>Gauche</small></button></div><div class="legend"><b>◎</b> Borne d’arrivée de Maï <span>·</span> Trait blanc : mur</div></section>
+<div class="play"><section class="panel boardpanel" aria-label="Plateau de jeu"><div class="meta"><span class="pill" id="boardLabel"></span><span class="pill score" id="count">0 coup</span></div><div class="board" id="board" tabindex="0" role="group" aria-label="Plateau. Utilise les flèches pour déplacer le robot sélectionné."><div class="cells" id="cells"></div></div><div class="botbar" id="botbar" aria-label="Choisir un robot"></div><div class="controls" id="dirs" aria-label="Directions du robot"><button data-dir="0" aria-label="Monter">↑<small>Haut</small></button><button data-dir="1" aria-label="Aller à droite">→<small>Droite</small></button><button data-dir="2" aria-label="Descendre">↓<small>Bas</small></button><button data-dir="3" aria-label="Aller à gauche">←<small>Gauche</small></button></div><div class="legend"><b>◎</b> Borne d’arrivée de Maï <span>·</span> Trait cyan : mur <span>·</span> <span class="landing-note">○ Point lumineux : arrêt possible</span></div></section>
 <section class="panel" aria-labelledby="heading"><span class="kicker" id="step"></span><h2 id="heading"></h2><p id="prompt"></p><div id="coach" class="tutor" hidden></div><div class="row navgrid" id="pick" hidden><label for="level">Niveau</label><select id="level"><option value="0">Accessible</option><option value="1">Stratégie</option><option value="2">Expert · 4 pions</option></select><button id="prevGrid" aria-label="Grille précédente">←</button><button id="nextGrid" aria-label="Grille suivante">→</button></div>
 <p class="story" id="status" role="status" aria-live="polite"></p><div class="row"><button id="undo">↶ Annuler</button><button id="reset">Recommencer</button><button id="hint">Un indice</button><button class="primary" id="continue" hidden>Suite →</button></div>
 <details><summary>Règle du jeu et raccourcis</summary><p>Choisis un robot, puis une direction. Il glisse tout droit et s’arrête juste avant le bord, un mur ou un autre robot. Le robot rose de Maï doit <strong>s’arrêter</strong> sur la borne rose : passer dessus ne suffit pas.</p><p>Au clavier : touches 1 à 4 pour choisir un robot, puis les flèches. « Annuler » revient d’un coup en arrière. Aucun chrono.</p></details></section></div><footer>Les réussites restent dans ce navigateur. Aucun compte n’est nécessaire.</footer></main>
@@ -155,7 +164,7 @@ const names=['Maï','Zoum','Totoro','Calcifer'], colors=['#ff9bdf','#8ee5fc','#b
 const headIds=['head-mai','head-zoum','head-totoro','head-calcifer'];
 function headMarkup(i){return '<svg class="head-art" viewBox="0 0 220 220" aria-hidden="true"><use href="#'+headIds[i]+'" width="220" height="220"/></svg>';}
 const tutors=[
- {data:[5,[],[11],14,[[0,1]]],title:'Un robot glisse jusqu’au bord',prompt:'Maï est déjà sélectionnée. Appuie sur → Droite pour atteindre la borne rose.',coach:'Tu ne choisis pas le nombre de cases. <b>Un seul coup</b> peut faire traverser plusieurs cases.',success:'Tu as trouvé ! Maï s’arrête au bord, même si tu n’as appuyé qu’une fois.'},
+ {data:[5,[],[11],14,[[0,1]]],title:'Un robot glisse jusqu’au bord',prompt:'Maï est déjà sélectionnée. Touche la case éclairée à droite, sur la borne rose, ou appuie sur la flèche →.',coach:'Tu ne choisis pas le nombre de cases. <b>Un seul coup</b> peut faire traverser plusieurs cases.',success:'Tu as trouvé ! Maï s’arrête au bord, même si tu n’as appuyé qu’une fois.'},
  {data:[5,[],[11,14],13,[[0,1]]],title:'Un robot peut servir de butée',prompt:'Zoum se trouve devant le bord. Appuie sur → Droite avec Maï. Où va-t-elle s’arrêter ?',coach:'Quand la case suivante est occupée, le robot s’arrête <b>juste avant</b>. Pour cet essai, Zoum reste en place.',success:'Oui ! Zoum arrête Maï sur la borne. Sans lui, elle irait trop loin.'},
  {data:[5,[[14,19]],[11,4],13,[[1,2],[0,1]]],title:'Prépare le chemin avec Zoum',prompt:'Sélectionne Zoum et fais-le descendre. Ensuite, sélectionne Maï et fais-la glisser à droite.',coach:'Si Maï part tout de suite à droite, elle dépasse la borne. <b>Vérifie d’abord où elle pourra s’arrêter.</b>',success:'Bien joué ! Déplacer Zoum d’abord a permis à Maï de s’arrêter au bon endroit.'}
 ];
@@ -184,7 +193,7 @@ function renderCopy(){
   const a=mode==='daily'?getDaily():null;const type=a?a[2]:level;
   $('#step').textContent=mode==='daily'?'Grille du jour · '+levels[type]:'Entraînement · '+levels[type];
   $('#heading').textContent=mode==='daily'?new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long'}).format(new Date()):'Grille '+(indices[level]+1)+' sur '+BANK[level].length;
-  $('#heading').style.textTransform='capitalize';$('#prompt').textContent='Fais arrêter le robot de Maï sur la borne rose. Tu peux déplacer les autres robots pour l’aider.';
+  $('#heading').style.textTransform='capitalize';$('#prompt').textContent='Choisis un robot : ses cases d’arrêt s’allument. Clique sur l’une d’elles pour le faire glisser. Maï doit s’arrêter sur la borne rose.';
   $('#prevGrid').disabled=indices[level]===0;$('#nextGrid').disabled=indices[level]===BANK[level].length-1;
   $('#boardLabel').textContent=n+' × '+n+' · '+levels[type];
   const best=read('best',{})[boardId];
@@ -216,6 +225,21 @@ function clearTrack(){tiles.forEach(c=>c.classList.remove('track','stop'))}
 function preview(r,d){clearTrack();if(done)return;board.style.setProperty('--trace',colors[r]);let p=pos[r],q;while((q=table[p][d])>=0&&!pos.includes(q)){p=q;tiles[p].classList.add('track');}if(p!==pos[r])tiles[p].classList.add('stop');}
 function clearHint(){hint=null;clearTrack()}
 function paintHint(){if(!hint)return;preview(hint[0],hint[1]);robots[hint[0]].classList.add('hintbot');all('[data-dir]')[hint[1]].classList.add('point');}
+
+function showLandings(){
+ for(const dot of board.querySelectorAll('.landing'))dot.remove();
+ if(done)return;
+ for(let d=0;d<4;d++){
+  const p=stopAt(pos,selected,d);if(p===pos[selected])continue;
+  const dot=document.createElement('button');dot.type='button';dot.className='landing';dot.tabIndex=-1;
+  dot.dataset.landing=String(p);dot.dataset.direction=String(d);dot.style.setProperty('--landing',colors[selected]);
+  const label=(p===goal?'Borne, ':'Case d’arrêt, ')+'ligne '+(1+Math.floor(p/n))+', colonne '+(1+p%n)+' : '+names[selected]+' '+dirNames[d];
+  dot.setAttribute('aria-label',label);dot.title=label;
+  dot.onpointerenter=()=>preview(selected,d);dot.onpointerleave=()=>{clearTrack();paintHint()};
+  dot.onclick=()=>{moved(d);if(!done)board.focus({preventScroll:true});};
+  tiles[p].append(dot);
+ }
+}
 function render(){
  pos.forEach((p,i)=>{
   const r=robots[i];r.style.setProperty('--x',((p%n+.5)*100/n)+'%');r.style.setProperty('--y',((Math.floor(p/n)+.5)*100/n)+'%');
@@ -226,7 +250,7 @@ function render(){
  all('[data-dir]').forEach((b,d)=>{b.disabled=done||stopAt(pos,selected,d)===pos[selected];b.classList.remove('point');});
  $('#count').textContent=history.length+' coup'+(history.length!==1?'s':'');$('#undo').disabled=!history.length||locked;$('#hint').disabled=done;$('#continue').hidden=!done;
  $('#continue').textContent=mode==='learn'?(lesson===2?'Jouer la grille du jour →':'Essai suivant →'):mode==='daily'?'M’entraîner →':'Grille suivante →';
- paintHint();
+ showLandings();paintHint();
 }
 function moved(d){if(done||locked)return;
  const from=pos[selected],stop=stopAt(pos,selected,d);
@@ -282,6 +306,8 @@ document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!e.ta
  const d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);if(d!==-1){e.preventDefault();moved(d);}
  if(['1','2','3','4'].includes(e.key)){e.preventDefault();choose(+e.key-1);}
 });
-if(location.hash==='#quatre'){level=2;$('#level').value='2';modeTo('train');}
+function openFour(){level=2;$('#level').value='2';modeTo('train');}
+window.addEventListener('hashchange',()=>{if(location.hash==='#quatre')openFour();});
+if(location.hash==='#quatre')openFour();
 else if(read('learn',false))modeTo('daily');else prepare();
 </script></body></html>
