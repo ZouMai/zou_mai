@@ -30,11 +30,11 @@
 <section id="s3" aria-labelledby="h3" hidden><div class="grid" id="practice-play"><div class="panel visual"><p class="crumb" id="exercise-label"></p><svg id="practice" viewBox="0 0 420 252" role="img"></svg><p class="micro" id="practice-caption">Schéma non à l’échelle. Utilise les mesures écrites.</p></div><div class="panel"><h2 id="h3" tabindex="-1">Périmètres de tête</h2><p class="micro">Pas besoin de poser le calcul. Écris seulement le nombre : l’unité est déjà donnée.</p><progress id="practice-progress" max="10" value="0" aria-label="Progression de l’entraînement" style="width:100%;height:.65rem;accent-color:#73f5df"></progress><p id="exercise-question"></p><form id="answer" class="formrow"><input aria-label="Valeur de la réponse" id="value" type="text" inputmode="decimal" autocomplete="off" placeholder="…"><span class="chip" id="practice-unit"></span><button class="primary" id="practice-check" type="submit">Vérifier</button></form><p id="review" class="note" aria-live="polite"></p><div class="row"><button type="button" id="hint">Un indice</button><button type="button" id="correction">Voir le calcul</button><button type="button" id="another" hidden>Exercice suivant →</button></div></div></div><div class="panel" id="practice-end" hidden><h3 id="practice-finish" tabindex="-1">Entraînement terminé</h3><p>Pour retrouver une longueur à partir du périmètre :</p><p><strong>Carré :</strong> je partage le périmètre en quatre. <strong>Rectangle :</strong> je prends la moitié du périmètre, puis je retire le côté connu.</p><div class="row"><button type="button" class="primary" id="practice-restart">Recommencer</button><button type="button" id="practice-challenge">Passer au mini-défi →</button></div></div></section>
 <section id="s4" aria-labelledby="h4" hidden><div class="grid">
 <div class="panel visual"><p class="crumb" id="round-label">Deux niveaux au choix</p><svg id="sprint-visual" viewBox="0 0 420 252" role="img" aria-label="Figure du mini-défi"></svg><p class="micro" id="round-caption">Commence par le niveau qui te convient.</p></div>
-<div class="panel"><div class="sprint-head"><h2 id="h4" tabindex="-1">Mini-défi des périmètres</h2><output id="round-score" aria-label="Score">0 / 5</output></div>
-<div id="round-start"><p>Choisis ton niveau. Cinq questions, un point par bonne réponse, sans chronomètre. À 5/5, un badge surprise !</p>
+<div class="panel"><div class="sprint-head"><h2 id="h4" tabindex="-1">Mini-défi des périmètres</h2><output id="round-score" aria-label="Score">0 / 10</output></div>
+<div id="round-start"><p>Choisis ton niveau. Dix questions par niveau, un point par bonne réponse, sans chronomètre. À 10/10, un badge surprise !</p>
 <div class="round-levels" role="group" aria-label="Choisir le niveau">
 <button class="round-level primary" type="button" id="start-accessible"><strong>Accessible</strong><small>Petits nombres entiers, mêmes unités, tous les côtés indiqués.</small></button>
-<button class="round-level" type="button" id="start-difficile"><strong>Difficile</strong><small>Le défi d’origine : décimaux, conversion et longueur manquante.</small></button>
+<button class="round-level" type="button" id="start-difficile"><strong>Difficile</strong><small>Demis, conversions et longueurs à retrouver.</small></button>
 </div></div>
 <div id="round-play" hidden><p id="round-issue" tabindex="-1"></p>
 <form id="round-answer" class="formrow"><input aria-label="Réponse du mini-défi" id="round-value" type="text" inputmode="decimal" autocomplete="off" placeholder="…"><select aria-label="Unité du mini-défi" id="round-unit"><option value="">Unité ?</option><option>cm</option><option>m</option><option>cm²</option><option>m²</option></select><button class="primary" id="round-check" type="submit">Valider</button></form>
@@ -48,7 +48,7 @@
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
 const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
 const btn=(label,fn)=>{const a=document.createElement('button');a.type='button';a.textContent=label;a.onclick=fn;return a;};
-const steps=[['Découvrir','Suivre le contour'],['Comprendre','Passer au calcul'],['Manipuler','Construire deux rectangles'],['S’entraîner','Du simple au complexe'],['Mini-défi','Cinq questions, des points']];
+const steps=[['Découvrir','Suivre le contour'],['Comprendre','Passer au calcul'],['Manipuler','Construire deux rectangles'],['S’entraîner','Du simple au complexe'],['Mini-défi','Dix questions, des points']];
 const sections=['decouverte','calcul','atelier','entrainement','defi'];
 let active=0;
 function go(i,focus=true){active=i;steps.forEach((s,j)=>{ $('#s'+j).hidden=i!==j;$('.tabs').children[j].setAttribute('aria-current',i===j?'step':'false');});$('#prev').disabled=i===0;$('#next').disabled=i===steps.length-1;$('#next').style.visibility=i===steps.length-1?'hidden':'visible';$('#prev').style.visibility=i===0?'hidden':'visible';$('#foottext').textContent='Étape '+(i+1)+' sur '+steps.length;$('#next').textContent=i===3?'Mini-défi →':'Suivant →';if(focus)(i===3&&!$('#practice-end').hidden?$('#practice-finish'):$('#h'+i)).focus({preventScroll:true});window.scrollTo(0,0);}
@@ -67,6 +67,16 @@ function draw(sel,key,labels,marked=[]){
  const {points:p,texts:t}=shapes[key],poly=p.map(x=>x.join(',')).join(' ');
  $(sel).innerHTML='<polygon points="'+poly+'" fill="#284c59"/>'+p.map(([x,y],i)=>{const [xx,yy]=p[(i+1)%p.length];return '<line class="figure-line '+(marked.includes(i)?'mark':'')+'" x1="'+x+'" y1="'+y+'" x2="'+xx+'" y2="'+yy+'"/>';}).join('')+t.map(([x,y],i)=>'<text class="svg-label" x="'+x+'" y="'+y+'">'+labels[i]+'</text>').join('');
 }
+function showPerimeter(fig,k,p){
+  const center=shapes[k].points.reduce((xy,pt)=>[xy[0]+pt[0]/4,xy[1]+pt[1]/4],[0,0]);
+  const group=document.createElementNS('http://www.w3.org/2000/svg','g');
+  group.setAttribute('transform','translate('+(center[0]-72)+' '+(center[1]-24)+')');
+  group.setAttribute('aria-hidden','true');
+  group.innerHTML='<rect width="144" height="48" rx="10" fill="#15243c" stroke="#fff1a4" stroke-width="1.5"/>'+
+   '<path transform="translate(9 9)" d="M4 28C9 26 10 13 14 6C17 1 24 0 25 6C27 12 19 18 12 15M2 9C5 4 11 2 17 2" fill="none" stroke="#fff1a4" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>'+
+   '<text x="35" y="24.5" dominant-baseline="middle" fill="#fff1a4" font-size="23" font-weight="850">= '+p+'</text>';
+  fig.append(group);
+ }
 let marked=[];
 const names=['Haut','Droite','Bas','Gauche'], metres=[7,4,7,4];
 function walk(){draw('#walk','rect',metres.map(n=>n+' m'),marked);$('#walkbuttons').replaceChildren(...names.map((n,i)=>{const b=btn(n,()=>{if(!marked.includes(i))marked.push(i);walk();$('#walkbuttons').children[i].focus();});b.className='edge-btn'+(marked.includes(i)?' mark':'');b.setAttribute('aria-pressed',String(marked.includes(i)));return b;}));$('#walknote').textContent=!marked.length?'Choisis les côtés, l’un après l’autre.':marked.length<4?'Côtés choisis : '+marked.map(i=>metres[i]).join(' + ')+' m. Il reste '+(4-marked.length)+' côté(s).':marked.map(i=>metres[i]).join(' + ')+' = 22. Il faut 22 m de clôture.';}
@@ -111,16 +121,7 @@ function qview(focus=false){
  $('#practice-caption').textContent=step>0?'Les côtés qui portent le même nombre de traits ont la même longueur.':'Schéma non à l’échelle. Utilise les mesures écrites.';
  draw('#practice',k,ls);$('#practice').setAttribute('aria-label',q);
  const fig=$('#practice');
- if(p){
-  const center=shapes[k].points.reduce((xy,pt)=>[xy[0]+pt[0]/4,xy[1]+pt[1]/4],[0,0]);
-  const group=document.createElementNS('http://www.w3.org/2000/svg','g');
-  group.setAttribute('transform','translate('+(center[0]-72)+' '+(center[1]-24)+')');
-  group.setAttribute('aria-hidden','true');
-  group.innerHTML='<rect width="144" height="48" rx="10" fill="#15243c" stroke="#fff1a4" stroke-width="1.5"/>'+
-   '<path transform="translate(9 9)" d="M4 28C9 26 10 13 14 6C17 1 24 0 25 6C27 12 19 18 12 15M2 9C5 4 11 2 17 2" fill="none" stroke="#fff1a4" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>'+
-   '<text x="35" y="24.5" dominant-baseline="middle" fill="#fff1a4" font-size="23" font-weight="850">= '+p+'</text>';
-  fig.append(group);
- }
+ if(p)showPerimeter(fig,k,p);
  if(step>0){
   const pts=shapes[k].points;
   pts.forEach(([x,y],i)=>{
@@ -166,14 +167,24 @@ const difficultRounds=[
  ['Ruban pour un cadre','Un cadre mesure 9 cm de long sur 3 cm de large. Quelle longueur de ruban faut-il pour l’entourer ?','rect',['9 cm','3 cm','?','?'],24,'cm','2 × (9 + 3) = 24 : il faut 24 cm de ruban.'],
  ['Une figure à quatre côtés','Quel est le périmètre de cette figure ?','irregular',['4 m','6 m','3 m','5 m'],18,'m','4 + 6 + 3 + 5 = 18 : le périmètre est de 18 m.'],
  ['Deux unités','Un rectangle mesure 2 m de long et 75 cm de large. Quel est son périmètre ? Tu peux répondre en mètres ou en centimètres.','rect',['2 m','75 cm','?','?'],550,'cm','2 m = 200 cm. 2 × (200 + 75) = 550 : le périmètre est de 550 cm, soit 5,5 m.'],
- ['Retrouve la largeur','Le périmètre d’un rectangle est de 34 m et sa longueur est de 11 m. Quelle est sa largeur ?','rect',['11 m','?','11 m','?'],6,'m','34 ÷ 2 = 17 ; 17 − 11 = 6 : la largeur est de 6 m.']
+ ['Retrouve la largeur','Le périmètre d’un rectangle est de 34 m et sa longueur est de 11 m. Quelle est sa largeur ?','rect',['11 m','?','11 m','?'],6,'m','34 ÷ 2 = 17 ; 17 − 11 = 6 : la largeur est de 6 m.','34 m'],
+ ["Un triangle et des demis","Quel est le périmètre de ce triangle ?","triangle",["5,5 cm","6,5 cm","6 cm"],18,"cm","5,5 + 6,5 = 12 ; 12 + 6 = 18 cm."],
+ ["Deux demis à réunir","Quel est le périmètre de ce rectangle ?","rect",["8,5 m","4,5 m","",""],26,"m","8,5 + 4,5 = 13 ; 2 × 13 = 26 m."],
+ ["Un côté du carré","Le périmètre du carré est de 32 cm. Quelle est la longueur d’un côté ?","square",["?","","",""],8,"cm","32 ÷ 4 = 8 cm.","32 cm"],
+ ["Un côté avec un demi","Le périmètre du carré est de 22 m. Quelle est la longueur d’un côté ?","square",["?","","",""],5.5,"m","22 ÷ 4 = 5,5 m : 20 ÷ 4 = 5 et 2 ÷ 4 = 0,5.","22 m"],
+ ["Un dernier côté à retrouver","Le périmètre du rectangle est de 27 cm. Sa longueur mesure 9 cm. Quelle est sa largeur ?","rect",["9 cm","?","",""],4.5,"cm","27 ÷ 2 = 13,5 ; 13,5 − 9 = 4,5 cm.","27 cm"]
 ];
 const accessibleRounds=[
  ['Le tour d’un cadre','Additionne les quatre longueurs. Quel est le périmètre du cadre en cm ?','rect',['5 cm','3 cm','5 cm','3 cm'],16,'cm','5 + 3 + 5 + 3 = 16. Le périmètre du cadre est de 16 cm.'],
  ['Le bord d’un carré','Quel est le périmètre du carré en cm ?','square',['5 cm','5 cm','5 cm','5 cm'],20,'cm','5 + 5 + 5 + 5 = 20, ou 4 × 5 = 20. Le périmètre est de 20 cm.'],
  ['Une figure à trois côtés','Fais le tour du triangle. Quel est son périmètre en cm ?','triangle',['4 cm','5 cm','3 cm'],12,'cm','4 + 5 + 3 = 12. Le périmètre du triangle est de 12 cm.'],
  ['Autour du potager','Quelle longueur de clôture faut-il pour faire le tour du potager en m ?','rect',['6 m','3 m','6 m','3 m'],18,'m','6 + 3 + 6 + 3 = 18. Il faut 18 m de clôture.'],
- ['Quatre côtés différents','Additionne les quatre longueurs. Quel est le périmètre de cette figure en cm ?','irregular',['3 cm','5 cm','2 cm','4 cm'],14,'cm','3 + 5 + 2 + 4 = 14. Le périmètre est de 14 cm.']
+ ['Quatre côtés différents','Additionne les quatre longueurs. Quel est le périmètre de cette figure en cm ?','irregular',['3 cm','5 cm','2 cm','4 cm'],14,'cm','3 + 5 + 2 + 4 = 14. Le périmètre est de 14 cm.'],
+ ["Tour du tapis","Le tapis est carré. Quel est son périmètre ?","square",["7 cm","7 cm","7 cm","7 cm"],28,"cm","4 × 7 = 28 cm."],
+ ["Bord de la terrasse","Quelle longueur faut-il pour faire le tour de la terrasse ?","rect",["8 m","2 m","8 m","2 m"],20,"m","8 + 2 + 8 + 2 = 20 m."],
+ ["Un panneau en triangle","Quel est le périmètre du panneau triangulaire ?","triangle",["8 cm","10 cm","6 cm"],24,"cm","8 + 10 + 6 = 24 cm."],
+ ["Tout le contour du L","Quel est le périmètre de la figure en L ?","notch",["9 cm","3 cm","4 cm","2 cm","5 cm","5 cm"],28,"cm","9 + 3 + 4 + 2 + 5 + 5 = 28 cm."],
+ ["Le tour de la place","La place est carrée. Quel est son périmètre ?","square",["9 m","9 m","9 m","9 m"],36,"m","4 × 9 = 36 m."]
 ];
 let rounds=accessibleRounds,roundLevel='Accessible';
 let round=0,points=0,decisions=[],locked=true,timer;
@@ -182,11 +193,11 @@ function score(){ $('#round-score').textContent=points+' / '+rounds.length; }
 function drill(i){
  clearTimeout(timer);
  round=i;locked=false;
- const [title,prompt,k,ls]=rounds[i];
+ const [title,prompt,k,ls,,,,p]=rounds[i];
  $('#round-label').textContent='Question '+(i+1)+' / '+rounds.length+' · '+roundLevel+' · '+title;
  $('#round-caption').textContent='Schéma non à l’échelle. Lis bien les mesures.';
  $('#round-issue').textContent=prompt;
- draw('#sprint-visual',k,ls);
+ draw('#sprint-visual',k,ls);if(p)showPerimeter($('#sprint-visual'),k,p);
  rvalue.value='';runit.value='';rvalue.disabled=runit.disabled=rcheck.disabled=false;rnext.hidden=true;
  review('#round-note','Une seule réponse complète compte.');
  if(active===4)rvalue.focus({preventScroll:true});
@@ -203,6 +214,8 @@ function finish(){
  details.append(summary,ol);$('#round-review').replaceChildren(details);
  const prize=$('#round-reward');prize.replaceChildren();if(points===rounds.length)window.ZouMaiMiniBadges?.win(8,prize);else prize.append('Tu peux revoir les corrections et retenter quand tu veux.');
  window.ZouMaiMiniBadges?.collection($('#round-collection'));
+ prize.querySelectorAll('img[alt]').forEach(img=>img.alt=img.alt.replace('5 sur 5','10 sur 10'));
+ const empty=$('#round-collection details > p');if(empty)empty.textContent='Dans ce mini-défi, le badge se débloque avec un 10/10.';
  if(active===4)$('#round-result').focus({preventScroll:true});
 }
 const forward=()=>{clearTimeout(timer);if(round+1<rounds.length)drill(round+1);else finish();};
