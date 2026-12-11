@@ -429,7 +429,7 @@ body.resources-page{
 
 <a href="apropos.html">À PROPOS</a>
 </nav>
-<header class="animated-resource-header" data-zmw-anchor><a class="portal-brand" href="index.html"><img src="images/logo-zou-mai-sensei.png" alt="Sensei Zoumaï"></a><h1 class="resource-accessible-title">RESSOURCES</h1><img class="resource-animated-banner" src="assets/ressources-zoumai.gif" alt="Zoum et Maï, enseigne Ressources animée"></header><section class="portal-search" aria-label="Recherche de ressources"><label for="portal-query">Trouve ton activité</label><input id="portal-query" type="search" placeholder="Rechercher une leçon, une dictée, un jeu…" autocomplete="off"><div id="portal-results" aria-live="polite" hidden></div></section><section class="resource-ribbon" aria-label="Navigation des matières">
+<header class="animated-resource-header" data-zmw-anchor><a class="portal-brand" id="ressources-marque" href="index.html" aria-label="Retour à l’accueil ZouMaï"><img src="assets/zoumai-signature-neon.svg" width="579" height="205" alt="ZouMaï"></a><h1 class="resource-accessible-title">RESSOURCES</h1><img class="resource-animated-banner" src="assets/ressources-zoumai.gif" alt="Zoum et Maï, enseigne Ressources animée"></header><section class="portal-search" aria-label="Recherche de ressources"><label for="portal-query">Trouve ton activité</label><input id="portal-query" type="search" placeholder="Rechercher une leçon, une dictée, un jeu…" autocomplete="off"><div id="portal-results" aria-live="polite" hidden></div></section><section class="resource-ribbon" aria-label="Navigation des matières">
 <div class="ribbon-scroll">
 <button class="ribbon-tab fr" data-subject="fr">✍️ Français</button>
 <button class="ribbon-tab ma" data-subject="ma">➗ Maths</button>
@@ -699,7 +699,7 @@ if(Object.prototype.hasOwnProperty.call(ribbonFolders,initialDiscipline)){const 
  sync();
 })();
 </script>
-<footer class="site-footer"><span>Choisir · Explorer · S’entraîner</span><a class="site-signature" href="apropos.html"><img src="images/logo-zou-mai-sensei.png" alt="Logo Sensei Zou_Mai"></a></footer>
+<footer class="site-footer"><span>Choisir · Explorer · S’entraîner</span></footer>
 
 <script src="site-tracking.js" defer></script>
 <style>
@@ -736,7 +736,6 @@ const count=document.querySelector('.subject.ge .count');if(count)count.textCont
 })();
 </script><script>(()=>{const g=document.querySelector('#ge .grid');if(g){const cards=[...g.querySelectorAll(':scope > .item')];cards.sort((a,b)=>a.querySelector('h4').textContent.localeCompare(b.querySelector('h4').textContent,'fr'));cards.forEach(x=>g.append(x));}})();</script><style>body.discipline-view #world{--a:#45f0b5!important;--card-neon:#45f0b5!important}body.discipline-view #world .item{--item-neon:#45f0b5!important}body.discipline-view:has(#world.active) #discipline-heading h2{color:#45f0b5!important}</style><style id="portal-nexus-final">
 body.resources-page{isolation:isolate}
-body.resources-page:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("images/logo-zou-mai-sensei.png") right 5vw bottom 4vh / min(65vw,650px) auto no-repeat;opacity:.075}
 body.resources-page .zm-corner-logo{display:none!important}
 .resources-page .site-nav{position:relative;justify-content:flex-start;height:auto;min-height:48px;flex-wrap:wrap}
 .resources-page .resource-ribbon{width:min(1180px,94vw);margin:12px auto 24px;position:relative;border:0;background:transparent;box-shadow:none;padding:8px 0}
@@ -747,8 +746,6 @@ body.resources-page .zm-corner-logo{display:none!important}
 .resources-page .weekly-guide{margin-bottom:8px}
 .resources-page .weekly h2{font-size:clamp(1.35rem,3vw,2rem)}
 .resources-page .site-footer{position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw}
-.resources-page .site-footer .site-signature{position:static!important;margin-left:auto}
-.resources-page .site-footer img{width:64px;height:auto}
 .portal-search{width:min(680px,92vw);margin:0 auto 18px;position:relative;z-index:31;color:#eef4fa}
 .portal-search label{display:block;font-weight:700;font-size:.85rem;margin-bottom:7px}
 .portal-search input{width:100%;padding:14px 18px;border:1px solid #65caff;border-radius:14px;background:#101722;color:white;font:inherit;outline-offset:4px}
@@ -830,6 +827,37 @@ html body.resources-page .weekly #featured-scroll .weekly-card b{font-size:.57re
 .labo-resource .labo-card-art,.weekly-card .labo-card-art{display:block;width:100%;height:auto;max-height:108px;object-fit:contain}
 .labo-resource a+a{margin-left:8px}
 @media(max-width:600px){
+}
+</style>
+
+<style id="ressources-signature-neon">
+html body.resources-page header.animated-resource-header:has(>h1){
+  width:min(94vw,1180px)!important;
+  margin:8px auto!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);
+  column-gap:clamp(7px,3vw,34px);
+  align-items:center;
+  justify-content:center;
+}
+#ressources-marque {
+  width:min(100%,281px);
+  min-width:0;
+  display:block;
+  justify-self:center;
+  align-self:center;
+  background:none;
+  padding:0;
+}
+#ressources-marque img{width:100%;height:auto;display:block;border:0;border-radius:0;box-shadow:none;background:none;}
+#ressources-marque:focus-visible{outline:2px solid #ffdf71;outline-offset:3px;border-radius:5px;}
+.resources-page header.animated-resource-header > img.resource-animated-banner,
+.resources-page header.animated-resource-header > .zmw-holiday-sign{width:100%;max-width:660px;justify-self:center;min-width:0;}
+@media(max-width:650px){
+ html body.resources-page header.animated-resource-header:has(>h1){
+  grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:4px;
+  margin:4px auto!important;
+ }
 }
 </style>
 </body>
