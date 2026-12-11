@@ -1,0 +1,53 @@
+/* Habillage indépendant : aucune règle ne cible le contenu des leçons ni les illustrations. */
+.zmw-rail {
+  box-sizing:border-box; isolation:isolate; display:flex; align-items:center;
+  justify-content:space-between; gap:10px; min-height:46px; width:100%;
+  margin:12px auto; padding:2px 6px 2px 11px; position:relative; overflow:hidden;
+  color:#e7f8ff; background:linear-gradient(103deg,#101d32,#172442 56%,#221a3d);
+  border:1px solid #6cbeed57; border-radius:12px;
+  box-shadow:inset 0 1px #b0ecff14,0 6px 20px #0c0e1e32;
+  font:750 .77rem/1.16 system-ui,sans-serif; text-align:left; letter-spacing:.025em;
+}
+.zmw-rail::before {
+  content:""; pointer-events:none; position:absolute; z-index:-1; inset:0 115px 0 135px;
+  background:url("hiver-zoumai.svg") center right / clamp(152px,29vw,350px) auto no-repeat;
+  opacity:.9;
+}
+.zmw-label {display:flex; align-items:center; gap:8px; min-width:0;}
+.zmw-label svg,.zmw-toggle svg {flex:none; width:17px; height:17px; color:#86eaff;}
+.zmw-label svg {filter:drop-shadow(0 0 4px #52cbefb0);}
+.zmw-toggle {
+  appearance:none; position:static; flex:none; display:inline-flex; gap:6px; align-items:center;
+  justify-content:center; min-height:36px; margin:0; border-radius:8px;
+  padding:0 9px; background:#0b1528; border:1px solid #93d2ee70; color:#e2f5ff;
+  font:720 .72rem/1 system-ui,sans-serif; cursor:pointer; box-shadow:none;
+  text-transform:none; letter-spacing:0;
+}
+.zmw-toggle:hover {background:#162e4b;}
+.zmw-toggle:focus-visible {outline:2px solid #ffe484; outline-offset:2px;}
+.zmw-toggle[aria-pressed=false] svg {color:#b4bdce;}
+.zmw-scene {position:fixed; z-index:40; inset:0; overflow:hidden; pointer-events:none; contain:strict;}
+.zmw-scene[hidden] {display:none!important;}
+.zmw-flake {
+  position:absolute; top:-16px; left:var(--x); width:var(--size); height:var(--size);
+  border-radius:50%; color:var(--ice); background:currentColor; opacity:0;
+  box-shadow:0 0 5px #8ce2ff91,0 0 1px 1px #1f53894f;
+  animation:zmw-fall var(--speed) var(--delay) linear infinite;
+}
+.zmw-flake.zmw-star {border-radius:0; clip-path:polygon(50% 0,58% 39%,100% 50%,58% 61%,50% 100%,42% 61%,0 50%,42% 39%);}
+@keyframes zmw-fall {
+  0% {transform:translate3d(0,0,0); opacity:0;}
+  12% {opacity:calc(var(--opa) * .83);}
+  52% {transform:translate3d(var(--sway),52vh,0); opacity:var(--opa);}
+  88% {opacity:var(--opa);}
+  100% {transform:translate3d(0,calc(100vh + 36px),0); opacity:0;}
+}
+@media(min-width:650px){.resources-page .zmw-rail{width:min(calc(100% - 32px),1180px);}}
+@media(max-width:649px){.resources-page .zmw-rail{width:calc(100% - 24px);}}
+@media(max-width:465px){
+  .zmw-rail{margin-block:8px;}
+  .zmw-rail::before{inset-inline:134px 95px; background-size:135px auto; background-position:48% center;}
+  .zmw-flake:nth-child(n+12){display:none;}
+}
+@media(prefers-reduced-motion:reduce){.zmw-scene:not([data-opt-in]){display:none!important;}}
+@media print{.zmw-rail,.zmw-scene{display:none!important;}}

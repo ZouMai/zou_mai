@@ -414,7 +414,10 @@ body.resources-page{
 .resources-page header.animated-resource-header h1.resource-accessible-title{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;animation:none!important}
 .resources-page .resource-animated-banner{display:block;width:min(100%,760px);height:auto;object-fit:contain}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101526"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/zoum-neutral.png"><script src="pwa-install.js" defer></script></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101526"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/zoum-neutral.png"><script src="pwa-install.js" defer></script>
+<link rel="stylesheet" href="assets/hiver-zoumai.css?v=20261211-1">
+<script src="assets/hiver-zoumai.js?v=20261211-1" defer></script>
+</head>
 <body id="top" class="resources-page">
 <nav class="site-nav" aria-label="Navigation principale">
 <a href="index.html">ACCUEIL</a>
@@ -423,7 +426,7 @@ body.resources-page{
 
 <a href="apropos.html">À PROPOS</a>
 </nav>
-<header class="animated-resource-header"><a class="portal-brand" href="index.html"><img src="images/logo-zou-mai-sensei.png" alt="Sensei Zoumaï"></a><h1 class="resource-accessible-title">RESSOURCES</h1><img class="resource-animated-banner" src="assets/ressources-zoumai.gif" alt="Zoum et Maï, enseigne Ressources animée"></header><section class="portal-search" aria-label="Recherche de ressources"><label for="portal-query">Trouve ton activité</label><input id="portal-query" type="search" placeholder="Rechercher une leçon, une dictée, un jeu…" autocomplete="off"><div id="portal-results" aria-live="polite" hidden></div></section><section class="resource-ribbon" aria-label="Navigation des matières">
+<header class="animated-resource-header" data-zmw-anchor><a class="portal-brand" href="index.html"><img src="images/logo-zou-mai-sensei.png" alt="Sensei Zoumaï"></a><h1 class="resource-accessible-title">RESSOURCES</h1><img class="resource-animated-banner" src="assets/ressources-zoumai.gif" alt="Zoum et Maï, enseigne Ressources animée"></header><section class="portal-search" aria-label="Recherche de ressources"><label for="portal-query">Trouve ton activité</label><input id="portal-query" type="search" placeholder="Rechercher une leçon, une dictée, un jeu…" autocomplete="off"><div id="portal-results" aria-live="polite" hidden></div></section><section class="resource-ribbon" aria-label="Navigation des matières">
 <div class="ribbon-scroll">
 <button class="ribbon-tab fr" data-subject="fr">✍️ Français</button>
 <button class="ribbon-tab ma" data-subject="ma">➗ Maths</button>
