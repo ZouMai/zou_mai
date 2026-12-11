@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZouMaï · Le dojo du CM2</title><meta name="theme-color" content="#13151b"><meta name="description" content="ZouMaï, le dojo du CM2 : les ressources de la classe, des jeux et l’espace élève.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/zoumai-graffiti-180.png"><script src="pwa-splash.js" defer></script><script src="pwa-install.js" defer></script>
+<title>ZouMaï</title><meta name="theme-color" content="#13151b"><meta name="description" content="ZouMaï : les leçons, les jeux et ton espace élève.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/zoumai-graffiti-180.png"><script src="pwa-splash.js?v=20261211-noel" defer></script><script src="pwa-install.js" defer></script>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--encre:#13151b;--carbone:#1b1e26;--papier:#fff1d7;--jaune:#ffdc3a;--bleu:#37c1ff;--rosé:#ff737a;--sauge:#7ddd72;--ligne:#45464c}
@@ -51,25 +51,56 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:8px;fle
 }
 @media(max-width:360px){.wrap{padding-inline:10px}.art{min-height:139px}.entry{grid-template-columns:37px minmax(0,1fr)}.entry small{font-size:.64rem}}
 @media(prefers-reduced-motion:reduce){.entry,.hero-link img{transition:none}}
+/* Accueil-affiche : le loup et la signature prennent toute la place. */
+.wrap{padding-top:clamp(10px,2.4vw,27px)}
+.hero{display:block;position:relative;isolation:isolate;min-height:clamp(330px,43vw,521px);background:#151823;border-color:#536278}
+.art{position:absolute;inset:0;min-height:0;
+ background-image:linear-gradient(90deg,transparent 30%,#171c29a6 55%,#161b29 85%),url("images/accueil-zou-mai.png");
+ background-size:cover,116% auto;background-position:center,left 25%;background-repeat:no-repeat}
+.copy{z-index:1;align-items:center;margin-left:41%;min-height:inherit;padding:clamp(22px,6vw,75px) clamp(10px,3vw,40px);gap:clamp(10px,2vw,27px);background:none}
+.copy::after{display:none}
+#titre{width:min(100%,570px);margin:0;line-height:1;transform:rotate(-1.3deg)}
+.wordmark{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 11px #0305108c);}
+.hero-link{width:min(56%,230px)}
+.destinations{margin-top:11px}
+.entry{grid-template-columns:52px 1fr;min-height:66px;gap:12px}
+footer:not(:has(.install-slot button)){display:none}
+footer{justify-content:flex-end}
+@media(max-width:720px){
+ .hero{min-height:0;display:grid;align-content:end;grid-template-columns:1fr;aspect-ratio:.94;}
+ .art{position:absolute;inset:0;min-height:0;background-size:cover,179% auto;background-position:center,left 4%;
+   background-image:linear-gradient(0deg,#121824 0%,#121824df 22%,#1218240c 54%,transparent 100%),url("images/accueil-zou-mai.png");}
+ .copy{margin-left:0;padding:0 6% 3%;min-height:0;gap:0;align-items:center}
+ #titre{width:min(96%,380px);}
+ .hero-link{width:clamp(112px,33vw,184px);margin-top:-2px}
+ .entry{min-height:55px;grid-template-columns:40px 1fr;gap:7px;}
+ .entry b{font-size:clamp(.85rem,3.8vw,1.08rem);}
+}
 </style>
 <link rel="stylesheet" href="assets/hiver-zoumai.css?v=20261211-1">
 <script src="assets/hiver-zoumai.js?v=20261211-1" defer></script>
+
+<link rel="stylesheet" href="assets/noel-visuels.css?v=20261211-1">
+<script src="assets/noel-visuels.js?v=20261211-1" defer></script>
 </head>
 <body class="home-page">
 <div class="wrap">
-<header class="mast"><a class="identity" href="index.html" aria-label="Accueil ZouMaï"><img src="images/logo-zou-mai-sensei.png" width="1495" height="1052" alt="Logo original Sensei ZouMaï"></a><span class="mast-tag">Le site de la classe</span></header>
 <main>
-<section class="hero" aria-labelledby="titre" data-zmw-anchor><div class="art" role="img" aria-label="Zoum, le loup bleu couronné, sur le graffiti original"><small>Le mur de Zoum</small></div>
-<div class="copy"><p class="kicker">ZouMaï · Ressources et jeux</p><h1 id="titre">Le dojo<br>du <span>CM2</span></h1><p class="lead">Les leçons de la classe, les jeux et ton espace élève.</p><a class="hero-link" href="ressources.html?v=20261125-gif-banner"><img src="images/bouton-central-zoumai.webp" width="1000" height="457" alt="C’est parti ! Ouvrir les ressources"></a></div>
+<section class="hero" aria-labelledby="titre" data-zmw-anchor>
+  <div class="art" role="img" aria-label="Zoum, le loup bleu couronné, sur son graffiti"></div>
+  <div class="copy">
+    <h1 id="titre"><img class="wordmark" src="assets/zoumai-signature-neon.svg" width="579" height="205" alt="ZouMaï"></h1>
+    <a class="hero-link" href="ressources.html?v=20261125-gif-banner"><img src="images/bouton-central-zoumai.webp" width="1000" height="457" alt="C’est parti ! Ouvrir les ressources"></a>
+  </div>
 </section>
 <nav class="destinations" aria-label="Les rubriques de ZouMaï">
-<a class="entry" href="ressources.html?v=20261125-gif-banner"><span class="sticker"><img src="images/bouton-ressources.webp" width="525" height="748" alt=""></span><span><b>Ressources</b><small>Les leçons de la classe</small></span></a>
-<a class="entry" href="jeux.html"><span class="sticker"><img src="images/bouton-jeux.webp" width="526" height="748" alt=""></span><span><b>Jeux</b><small>Jouer et s’entraîner</small></span></a>
-<a class="entry" href="espace-eleve.html"><span class="sticker"><img src="images/bouton-mon-espace.webp" width="526" height="748" alt=""></span><span><b>Mon espace</b><small>Se connecter</small></span></a>
-<a class="entry" href="cp-experimentation.html"><span class="sticker"><img src="images/bouton-rased.webp" width="526" height="748" alt=""></span><span><b>RASED</b><small>Les parcours d’aide</small></span></a>
+<a class="entry" href="ressources.html?v=20261125-gif-banner"><span class="sticker"><img src="images/bouton-ressources.webp" width="525" height="748" alt=""></span><span><b>Ressources</b></span></a>
+<a class="entry" href="jeux.html"><span class="sticker"><img src="images/bouton-jeux.webp" width="526" height="748" alt=""></span><span><b>Jeux</b></span></a>
+<a class="entry" href="espace-eleve.html"><span class="sticker"><img src="images/bouton-mon-espace.webp" width="526" height="748" alt=""></span><span><b>Mon espace</b></span></a>
+<a class="entry" href="cp-experimentation.html"><span class="sticker"><img src="images/bouton-rased.webp" width="526" height="748" alt=""></span><span><b>RASED</b></span></a>
 </nav>
 </main>
-<footer><span>ZouMaï · Ressources de classe</span><span class="install-slot" id="install-slot"></span></footer>
+<footer><span class="install-slot" id="install-slot"></span></footer>
 </div>
 <script src="site-tracking.js" defer></script><script>window.addEventListener('load',()=>{const b=document.querySelector('button[aria-label="Installer l’application Zou_Maï"]');if(b)document.getElementById('install-slot').append(b);},{once:true});</script>
 </body></html>

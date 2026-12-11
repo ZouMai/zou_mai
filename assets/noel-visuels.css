@@ -1,0 +1,31 @@
+/* Décor temporaire de l’accueil et de l’enseigne, indépendant des menus. */
+.zmw-noel .home-page .hero {
+  border-color:#81d9ff8c;
+  box-shadow:0 12px 30px #090a0d91,0 0 23px #39b6ff23,inset 0 1px #cfedff25;
+}
+.zmw-noel .home-page .art {background-image:linear-gradient(90deg,transparent 30%,#141a37a6 55%,#231e39f2 83%),linear-gradient(0deg,#151b2163,transparent 24%),url("noel-mur-zoum.webp"),url("../images/accueil-zou-mai.png");}
+.zmw-noel .home-page .copy{
+  background:none;
+}
+.zmw-noel .home-page .copy::after{
+  width:clamp(50px,8vw,102px);height:clamp(50px,8vw,102px);top:8px;right:13px;
+  display:block;opacity:1;mask-image:none;
+  background:url("noel-etincelles.svg") center/contain no-repeat;
+}
+.zmw-noel .home-page .hero-link img {filter:drop-shadow(0 3px 4px #0e1017bb) drop-shadow(0 0 8px #f175a74e);}
+.zmw-noel .home-page .hero-link:hover img,.zmw-noel .home-page .hero-link:focus-visible img {
+  filter:drop-shadow(0 2px 6px #0e1017bb) drop-shadow(0 0 11px #74e6ffae);
+}
+.resources-page .zmw-holiday-sign{position:relative;min-width:0;width:min(70%,760px);margin:auto;isolation:isolate;}
+.resources-page .zmw-holiday-sign img.resource-animated-banner{width:100%;margin:0;display:block;}
+.zmw-holiday-sign::before {
+  content:"";position:absolute;z-index:-1;inset:10% 12%;
+  background:radial-gradient(ellipse at 31% 49%,#29d5ff46,transparent 67%),radial-gradient(ellipse at 75% 55%,#f751c540,transparent 64%);
+  pointer-events:none;animation:zmw-neon-glow 3.6s ease-in-out infinite alternate;
+}
+.zmw-holiday-sign i{position:absolute;display:block;pointer-events:none;width:clamp(7px,2.4vw,25px);aspect-ratio:1;left:var(--sx);top:var(--sy);background:#fff195;clip-path:polygon(50% 0,58% 39%,100% 50%,58% 61%,50% 100%,42% 61%,0 50%,42% 39%);animation:zmw-neon-glow 2.7s ease-in-out infinite alternate;animation-delay:var(--sd);}
+@keyframes zmw-neon-glow{0%{opacity:.33;}100%{opacity:1;}}
+@media(max-width:720px){.zmw-noel .home-page .art{min-height:0;background-image:linear-gradient(0deg,#181a2b 0%,#181a2be5 18%,#15182b15 57%,transparent 100%),url("noel-mur-zoum.webp"),url("../images/accueil-zou-mai.png");background-position:center,left 4%,left 4%;background-size:cover,179% auto,179% auto;} .zmw-noel .home-page .copy::after{display:none;}}
+@media(max-width:650px){.resources-page .zmw-holiday-sign{width:100%;}}
+@media(prefers-reduced-motion:reduce){.zmw-holiday-sign::before,.zmw-holiday-sign i{animation:none;}}
+@media(min-width:721px){.zmw-noel .home-page .art{background-position:center,center,left 23%,left 23%;background-size:cover,cover,116% auto,116% auto;}}
