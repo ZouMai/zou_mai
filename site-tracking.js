@@ -87,6 +87,11 @@
   }
 
   window.zoumaiTrackResult = (activity, score, maxScore, extra={}) => record('result', activity, score, maxScore, extra);
+  window.zoumaiTrackTable = (a,b,response,mode,elapsedMs) => {
+    const session = currentSession();
+    if (!session) return Promise.resolve(false);
+    return request('tableRecord',session,{a,b,response,mode,elapsedMs}).then(result => Boolean(result?.saved));
+  };
   window.zoumaiTrackPerfect = (activity, maxScore=1, durationMs=null) => record('result', activity, maxScore, maxScore, {errors:0,durationMs});
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||

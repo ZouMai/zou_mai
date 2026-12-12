@@ -1,0 +1,19 @@
+#dashboard .sq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0}
+#dashboard .sq-card{--sq-color:#62e8f5;min-width:0;background:#162335;border:1px solid #405974;border-top:3px solid var(--sq-color);border-radius:11px;padding:12px;overflow-wrap:anywhere}
+#dashboard .sq-card h4{margin:0 0 8px;color:#eef8ff}
+#dashboard .sq-card p{margin:8px 0 4px;font-size:.86rem}
+#dashboard .sq-card progress{display:block;width:100%;height:10px;accent-color:var(--sq-color)}
+#dashboard .sq-card progress::-webkit-progress-bar{background:#28374a;border-radius:12px}
+#dashboard .sq-card progress::-webkit-progress-value{background:var(--sq-color);border-radius:12px}
+#dashboard .sq-student{margin:8px 0 16px}
+#dashboard .sq-student > summary{color:#8cecff}
+#dashboard .sq-student .sq-card small{display:block;margin:4px 0;font-weight:400;color:#bed3e5}
+#dashboard .sq-student ul{padding-left:17px;margin:8px 0 0}
+#dashboard .sq-student li{margin:8px 0}
+#dashboard .sq-student ul strong{font-size:.87rem}
+#dashboard :is(.sq-card,.sq-student) summary:focus-visible{outline:2px solid #ffdc61;outline-offset:3px}
+#dashboard .sq-snapshots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:7px;margin:12px 0}
+#dashboard .sq-snapshots .sq-card{--sq-color:#4d8197}
+#dashboard .sq-overview{margin:16px 0;border:1px solid #405974;border-radius:12px;padding:12px;background:#17283b}
+#dashboard .sq-overview>summary{cursor:pointer;font-weight:800;color:#8cecff}
+#dashboard .sq-overview>summary:focus-visible{outline:2px solid #ffdc61;outline-offset:3px}

@@ -1,0 +1,29 @@
+/* ZouMaï Quest | Habillage du compte, sans modification des dessins officiels. */
+.quest-wardrobe{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);align-items:start;gap:14px;color:#e3f3ff}
+.quest-wardrobe-preview{position:relative;display:grid;place-items:center;min-height:180px;padding:12px;gap:8px;isolation:isolate;overflow:hidden;border:1px solid #47728e;border-radius:16px;background:#0d1a2e}
+.quest-wardrobe-preview img{width:min(100%,144px);height:auto;border-radius:18px}
+.quest-wardrobe-preview-label{font-size:.84rem;color:#c0d7e9;padding:.16rem .6rem;border-radius:999px;background:#08111de8}
+.quest-wardrobe-controls{display:grid;gap:12px;min-width:0}
+.quest-wardrobe-group{padding:10px;margin:0;min-width:0;border:1px solid #365774;border-radius:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px}
+.quest-wardrobe-group legend{padding:0 6px;color:#9be9ff;font-weight:850}
+.quest-wardrobe-choice{width:100%;min-height:85px;display:grid;justify-items:start;align-content:start;gap:4px;padding:9px;text-align:left;border:1px solid #547792;background:#142239;color:#edfaff;font:inherit;font-weight:750;border-radius:9px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.quest-wardrobe-choice small{font-size:.73rem;line-height:1.26;color:#c2d6e8}
+.quest-wardrobe-choice[aria-pressed=true]{border:2px solid #55efff;box-shadow:0 0 10px #36c8ff40}
+.quest-wardrobe-choice[aria-pressed=true] .quest-wardrobe-state{color:#86f8c9;font-weight:900}
+.quest-wardrobe-choice:disabled{background:#10182a;border-color:#52617c;opacity:1;cursor:default}
+.quest-wardrobe-choice:disabled[aria-pressed=true]{border-color:#55efff}
+.quest-wardrobe-choice:focus-visible{outline:2px solid #ffdc72;outline-offset:3px}
+.quest-wardrobe-status{grid-column:1/-1;color:#c2e6f4;margin:0}
+.quest-wardrobe-sample{display:grid;position:relative;width:24px;height:20px;place-items:center;isolation:isolate;border:1px solid #8a9eb2;border-radius:4px}
+.quest-wardrobe-preview[data-quest-background=atelier],.quest-wardrobe-sample[data-quest-background=atelier]{background:repeating-linear-gradient(130deg,#142240 0 12px,#0b1528 12px 25px)}
+.quest-wardrobe-preview[data-quest-background=nuit],.quest-wardrobe-sample[data-quest-background=nuit]{background:radial-gradient(ellipse at 85% 4%,#43258a 0,#14356a 45%,#081325 80%)}
+#progress #pupilHero[data-quest-background=atelier]{background:repeating-linear-gradient(130deg,#121f3ef2 0 16px,#0b1528ed 16px 31px),url('images/accueil-zou-mai.png') center/cover}
+#progress #pupilHero[data-quest-background=nuit]{background:radial-gradient(ellipse at 85% 4%,#3e2688df 0,#14356ae2 42%,#081325f2 79%),url('images/accueil-zou-mai.png') center/cover}
+.quest-wardrobe-sample[data-quest-frame=cyan],#progress #profileAvatar[data-quest-frame=cyan],#progress #dashAvatar[data-quest-frame=cyan],.quest-wardrobe-preview img[data-quest-frame=cyan]{outline:2px solid #42e5ff;outline-offset:2px;box-shadow:0 0 13px #36c8ff80}
+.quest-wardrobe-sample[data-quest-frame=violet],#progress #profileAvatar[data-quest-frame=violet],#progress #dashAvatar[data-quest-frame=violet],.quest-wardrobe-preview img[data-quest-frame=violet]{outline:2px solid #c47cff;outline-offset:2px;box-shadow:0 0 13px #c47cff80}
+.quest-wardrobe-sample[data-quest-frame=gold],#progress #profileAvatar[data-quest-frame=gold],#progress #dashAvatar[data-quest-frame=gold],.quest-wardrobe-preview img[data-quest-frame=gold]{outline:2px solid #ffd66b;outline-offset:2px;box-shadow:0 0 13px #ffc83d90}
+.quest-wardrobe-preview[data-quest-accent=etincelles]::after,.quest-wardrobe-sample[data-quest-accent=etincelles]::after,#pupilHero[data-quest-accent=etincelles] .hero-avatar::after,.dash-profile:has(#dashAvatar[data-quest-accent=etincelles])::after{content:'✦';color:#a7f5ff;text-shadow:0 0 8px #42e5ff}
+.quest-wardrobe-preview[data-quest-accent=couronne]::after,.quest-wardrobe-sample[data-quest-accent=couronne]::after,#pupilHero[data-quest-accent=couronne] .hero-avatar::after,.dash-profile:has(#dashAvatar[data-quest-accent=couronne])::after{content:'♛';color:#ffd66b;text-shadow:0 0 8px #e4a449}
+.quest-wardrobe-preview::after,#pupilHero .hero-avatar::after,.dash-profile::after{position:absolute;inset:5px 10px auto auto;line-height:1;font-size:1.65rem;pointer-events:none}
+#pupilHero .hero-avatar,.dash-profile{position:relative}
+@media(max-width:650px){.quest-wardrobe{grid-template-columns:minmax(0,1fr)}.quest-wardrobe-preview{min-height:124px;grid-template-columns:auto auto;justify-content:center}.quest-wardrobe-preview img{width:92px}}

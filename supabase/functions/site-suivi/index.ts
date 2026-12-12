@@ -1,5 +1,9 @@
+import './quest-core.js';
 import { createClient } from 'npm:@supabase/supabase-js@2.96.0';
 
+const Quest = (globalThis as any).ZoumaiQuestCore;
+const appearanceDefaults = { frame: 'default', background: 'default', accent: 'default' };
+const questVersion = 2;
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false, autoRefreshToken: false }
 });
@@ -107,12 +111,46 @@ function activityResults(events: any[]) {
     .sort((a, b) => a.successRate - b.successRate || b.attempts - a.attempts);
 }
 
+async function questData(accountId: string, persist: boolean, withAppearance: boolean) {
+  const [results, saved, clothing] = await Promise.all([
+    db.rpc('site_quest_stats', {pupil: accountId}),
+    db.from('site_quest_earned').select('reward_id').eq('account_id', accountId),
+    withAppearance
+      ? db.from('site_quest_wardrobe').select('frame,background,accent').eq('account_id', accountId).maybeSingle()
+      : Promise.resolve({data:null,error:null})
+  ]);
+  if (results.error || saved.error || clothing.error)
+    throw results.error || saved.error || clothing.error;
+  const stats = results.data;
+  if (!stats || !Array.isArray(stats.byActivity) || !Array.isArray(stats.byTable)) throw Error('Quest stats indisponibles');
+  const earned = (saved.data || []).map((r: any) => r.reward_id);
+  const known = new Set(earned);
+  const quest = {version:questVersion, earned, equipped:clothing.data || appearanceDefaults, days:stats.days};
+  if (persist) {
+    const next = Quest.evaluate({byActivity:stats.byActivity, byTable:stats.byTable, quest}).earned
+      .filter((id: string) => !known.has(id));
+    if (next.length) {
+      const {error} = await db.from('site_quest_earned').upsert(
+        next.map((reward_id: string) => ({account_id: accountId, reward_id})),
+        {onConflict:'account_id,reward_id', ignoreDuplicates:true});
+      if (error) throw error;
+      quest.earned = [...earned, ...next];
+    }
+  }
+  return {...stats, quest};
+}
+async function optionalQuest(accountId: string, persist: boolean) {
+  try { return await questData(accountId, persist, persist); }
+  catch (error) { console.error('quest unavailable', error); return null; }
+}
+
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (req.method !== 'POST') return reply({ error: 'Méthode indisponible.' }, 405);
   let body: any;
   try { body = await req.json(); } catch { return reply({ error: 'Requête invalide.' }, 400); }
   try {
+    if (body.action === 'questVersion') return reply({questVersion});
     if (body.action === 'classCode') {
       if (!await teacher(body.teacherCode)) return reply({ error: 'Accès refusé.' }, 403);
       const { data: current, error: readError } = await db.from('site_class_access')
@@ -257,11 +295,13 @@ Deno.serve(async req => {
           .eq('account_id', pupil.id).order('occurred_at', { ascending: false }).limit(800);
         if (eventError) throw eventError;
         const list = events || [];
+        const progression = await optionalQuest(pupil.id, false);
         return {
           id: pupil.id, nickname: pupil.nickname, active: pupil.active, pinSet: Boolean(pupil.pin_hash), pinApproved: pupil.pin_approved, canRevealPin: Boolean(pupil.pin_cipher), isTest: pupil.nickname === TEST_PROFILE,
           visits: list.filter(e => e.event_type === 'visit').length,
           results: list.filter(e => e.event_type === 'result').length,
-          byActivity: activityResults(list),
+          byActivity: progression?.byActivity ?? activityResults(list),
+          quest: progression?.quest, byTable: progression?.byTable,
           lastActive: list[0]?.occurred_at || null,
           activities: [...new Set(list.map(e => e.activity || e.page_path))].slice(0, 12),
           recent: list.slice(0, 15)
@@ -272,6 +312,25 @@ Deno.serve(async req => {
     const account = await studentSession(body.session) || (body.action === 'arcadeBattleRecord' ? await studentSession(body.session, 'site_arcade_sessions') : null);
     if (!account) return reply({ error: 'Session expirée. Reconnecte-toi.' }, 401);
     if (body.action === 'me') return reply({ nickname: account.nickname, id: account.id });
+    if (body.action === 'questEquip') {
+      const {slot, item} = body;
+      if (typeof slot !== 'string' || !Object.hasOwn(appearanceDefaults, slot) || typeof item !== 'string' ||
+          (item !== 'default' && !Quest.cosmetics.some(([kind, id]: string[]) => kind === slot && item === id)))
+        return reply({error:'Élément du vestiaire invalide.'}, 400);
+      if (item !== 'default') {
+        const {data: unlocked, error} = await db.from('site_quest_earned').select('reward_id')
+          .eq('account_id', account.id).eq('reward_id', item).maybeSingle();
+        if (error) throw error;
+        if (!unlocked) return reply({error:'Cet élément est encore verrouillé.'}, 403);
+      }
+      const {error: newError} = await db.from('site_quest_wardrobe').upsert({account_id:account.id},
+        {onConflict:'account_id',ignoreDuplicates:true});
+      if (newError) throw newError;
+      const {data, error} = await db.from('site_quest_wardrobe').update({[slot]:item})
+        .eq('account_id', account.id).select('frame,background,accent').single();
+      if (error) throw error;
+      return reply({equipped:data});
+    }
     if (body.action === 'updateAvatar') {
       if (body.avatar !== 'zoum' && body.avatar !== 'mai')
         return reply({ error: 'Choisis Zoum ou Maï.' }, 400);
@@ -372,6 +431,7 @@ Deno.serve(async req => {
         .select('activity').eq('account_id', account.id);
       if (rewardError) throw rewardError;
       const earnedIds = new Set((earned || []).map(item => item.activity));
+      const progression = await optionalQuest(account.id, true);
       return reply({
         rewards: rewards.map(({ activity, path, subject, label, min, max }) => ({
           path, subject, label, min, max, earned: earnedIds.has(activity)
@@ -381,7 +441,8 @@ Deno.serve(async req => {
         last7days: rows.filter(row => Date.parse(row.played_at) >= weekAgo).length,
         byTable: [...tables.values()].sort((a,b) => a.table - b.table)
           .map(table => ({ ...table, successRate: Math.round(table.correct / table.attempts * 100) })),
-        byActivity: activityResults(data || []),
+        byActivity: progression?.byActivity ?? activityResults(data || []),
+        questByTable: progression?.byTable, quest: progression?.quest,
         weak: [...weak].filter(([,item]) => item.correct < Math.min(2,item.attempts))
           .slice(0,8).map(([fact,item]) => ({ fact, ...item })),
         recent: (data || []).slice(0,15)
@@ -403,7 +464,8 @@ Deno.serve(async req => {
     if (body.action === 'record') {
       const path = safePath(body.path);
       if (!path || !['visit','result'].includes(body.type)) return reply({ error: 'Activité invalide.' }, 400);
-      const activity = typeof body.activity === 'string' && /^[\p{L}\p{N} _-]{1,80}$/u.test(body.activity) ? body.activity : null;
+      const rawActivity = typeof body.activity === 'string' ? body.activity.trim().normalize('NFC') : '';
+      const activity = /^[\p{L}\p{N} _.,:/’'()!?&×-]{1,80}$/u.test(rawActivity) ? rawActivity : null;
       const score = Number.isInteger(body.score) && body.score >= 0 && body.score <= 100 ? body.score : null;
       const errors = Number.isInteger(body.errors) && body.errors >= 0 && body.errors <= 100 ? body.errors : null;
       const duration = Number.isInteger(body.durationMs) ? Math.max(0, Math.min(7200000, body.durationMs)) : null;
