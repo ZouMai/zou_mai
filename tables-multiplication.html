@@ -47,7 +47,7 @@ main{position:relative;z-index:1;width:min(980px,93vw);margin:auto;padding:20px 
 <main>
 <p class="eyebrow">MATHÉMATIQUES · CALCUL MENTAL</p><h1>Le défi<br>des tables</h1>
 <p class="lead">Entraîne-toi, repère les calculs qui te résistent et rejoue-les jusqu’à les maîtriser.</p>
-<section class="profile" aria-label="Ton profil de joueur"><form id="playerForm"><label for="playerName">Ton prénom ou ton pseudo<input id="playerName" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Ex. : Loup bleu" required></label><button type="submit">C’est moi !</button></form><div id="playerCurrent" hidden><strong id="playerLabel"></strong><button id="playerEdit" type="button">Changer de joueur</button></div><p class="sync" id="playerMessage" role="status">Sans nom de famille. Tes calculs à revoir sont mémorisés sur cet appareil.</p></section>
+<section class="profile" aria-label="Ton profil de joueur"><form id="playerForm"><label for="playerName">Ton prénom ou ton pseudo<input id="playerName" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Ex. : Loup bleu" required></label><button type="submit">C’est moi !</button></form><div id="playerCurrent" hidden><strong id="playerLabel"></strong><button id="playerEdit" type="button">Changer de joueur</button></div><p class="sync" id="lifetimeScore" hidden></p><p class="sync" id="playerMessage" role="status">Sans nom de famille. Tes calculs à revoir sont mémorisés sur cet appareil.</p></section>
 <div class="game-tabs" aria-label="Modes du jeu">
 <button class="game-tab" data-tab="choose" aria-pressed="true">🎯 JE CHOISIS MES TABLES</button>
 <button class="game-tab" data-tab="all" aria-pressed="false">🌈 TOUTES LES TABLES</button>
@@ -63,9 +63,9 @@ main{position:relative;z-index:1;width:min(980px,93vw);margin:auto;padding:20px 
 </div></div><button class="start" id="start" disabled>CHOISIS AU MOINS UNE TABLE</button>
 </section>
 <section id="review" hidden><div class="panel"><h2>🧠 Mes calculs à revoir</h2><p>Voici les calculs ratés, non répondus ou encore trop lents pour ton pseudo sur cet appareil.</p><div class="review-list" id="reviewList"></div></div><div class="review-actions"><button class="start review-start" id="reviewStart">REJOUER MES DIFFICULTÉS</button><button class="reset-review" id="resetReview">REMETTRE À ZÉRO LES CALCULS À REVOIR</button></div></section>
-<section id="game" hidden><div class="panel" id="gamePanel"><div class="game-head"><span class="counter" id="counter"></span><span class="score" id="score">0 / 20</span></div><div class="mission-track" role="progressbar" aria-label="Progression de la partie" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="missionFill"></span></div><div class="game-context"><span id="gameMode"></span><span id="timeLeft"></span></div><div class="timer off" id="timer"><span></span></div><div class="question" id="question"></div><form class="answer-row" id="answerForm"><input class="answer" id="answer" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="Ta réponse"><button class="validate" id="validate" type="submit">Vérifier</button></form><div class="feedback" id="feedback" role="status" aria-live="polite"></div><button class="continue" id="nextQuestion" type="button" hidden>Continuer →</button><button class="exit-game" id="exitGame" type="button">Revenir au choix des tables</button></div></section>
+<section id="game" hidden><div class="panel" id="gamePanel"><div class="game-head"><span class="counter" id="counter"></span><span class="score" id="score">0 / 20</span><span class="score" id="gameLifetime">0 point cumulé</span></div><div class="mission-track" role="progressbar" aria-label="Progression de la partie" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="missionFill"></span></div><div class="game-context"><span id="gameMode"></span><span id="timeLeft"></span></div><div class="timer off" id="timer"><span></span></div><div class="question" id="question"></div><form class="answer-row" id="answerForm"><input class="answer" id="answer" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="Ta réponse"><button class="validate" id="validate" type="submit">Vérifier</button></form><div class="feedback" id="feedback" role="status" aria-live="polite"></div><button class="continue" id="nextQuestion" type="button" hidden>Continuer →</button><button class="exit-game" id="exitGame" type="button">Revenir au choix des tables</button></div></section>
 <section id="result" hidden><div class="panel" id="resultPanel" role="region" aria-label="Bilan de la partie"></div></section>
-<details class="leaderboard"><summary>🏆 Classement des tables</summary><div id="tablesRanking"></div></details>
+<details class="leaderboard"><summary>🏆 Classement par réussite (%)</summary><div id="tablesRanking"></div></details>
 </main>
 <div id="totoroCelebration" class="totoro-celebration" hidden>
   <div class="totoro-dialog" role="dialog" aria-modal="true" aria-label="Je te félicite ! Tu as réussi 20 sur 20.">
@@ -85,6 +85,14 @@ try{player=localStorage.getItem(PLAYER_KEY)||''}catch{}
 function storageKey(){return player?KEY+':'+encodeURIComponent(player.toLocaleLowerCase('fr')):KEY}
 function loadProgress(){try{const p=JSON.parse(localStorage.getItem(storageKey())||'{}');return p&&typeof p==='object'&&!Array.isArray(p)?p:{}}catch{return{}}}
 let progress=loadProgress();
+let lifetime=0;
+const lifetimeKey=()=>storageKey()+':points';
+const pointsText=()=>lifetime.toLocaleString('fr-FR')+(lifetime===1?' point cumulé':' points cumulés');
+function readLifetime(){try{const v=localStorage.getItem(lifetimeKey());if(v!==null&&Number.isSafeInteger(Number(v))&&Number(v)>=0)return Number(v);}catch{}return Object.values(progress).reduce((sum,p)=>sum+(Number.isSafeInteger(p?.correct)&&p.correct>0?p.correct:0),0);}
+function storeLifetime(){try{localStorage.setItem(lifetimeKey(),String(lifetime));}catch{}}
+function refreshLifetime(){const label=$('#lifetimeScore');label.hidden=!player;label.textContent=pointsText()+' sur cet appareil · 1 point par bonne réponse';$('#gameLifetime').textContent=pointsText();}
+function restoreLifetime(){lifetime=readLifetime();storeLifetime();refreshLifetime();}
+
 function key(q){return q.a+'x'+q.b}
 function fromKey(k){const [a,b]=k.split('x').map(Number);return{a,b,result:a*b}}
 function weakKeys(){return Object.keys(progress).filter(k=>/^([1-9]|10|11)x([1-9]|10)$/.test(k)&&progress[k]?.pending).sort((a,b)=>(progress[b].wrong+progress[b].timeout+progress[b].slow)-(progress[a].wrong+progress[a].timeout+progress[a].slow))}
@@ -93,9 +101,9 @@ for(const k of Object.keys(progress)){const p=progress[k];if(p&&p.pending===unde
 function updateReviewCount(){$('#reviewCount').textContent=weakKeys().length?'('+weakKeys().length+')':''}
 function saveProgress(){try{localStorage.setItem(storageKey(),JSON.stringify(progress))}catch{}updateReviewCount()}
 function showPlayer(){$('#playerName').value=player;$('#playerForm').hidden=!!player;$('#playerCurrent').hidden=!player;$('#playerLabel').textContent='Joueur : '+player;$('#playerMessage').classList.remove('player-error');$('#playerMessage').textContent=player?'Tes calculs à revoir sont mémorisés pour ce pseudo sur cet appareil.':'Sans nom de famille. Tes calculs à revoir sont mémorisés sur cet appareil.'}
-function savePlayer(){const name=$('#playerName').value.trim().replace(/\s+/g,' ').slice(0,18);if(!name){$('#playerMessage').textContent='Écris ton prénom ou ton pseudo pour commencer.';$('#playerMessage').classList.add('player-error');$('#playerName').focus();return false}player=name;try{localStorage.setItem(PLAYER_KEY,player)}catch{}progress=loadProgress();for(const p of Object.values(progress))if(p&&p.pending===undefined)p.pending=!!(p.wrong||p.timeout||p.slow);showPlayer();updateReviewCount();return true}
+function savePlayer(){const name=$('#playerName').value.trim().replace(/\s+/g,' ').slice(0,18);if(!name){$('#playerMessage').textContent='Écris ton prénom ou ton pseudo pour commencer.';$('#playerMessage').classList.add('player-error');$('#playerName').focus();return false}player=name;try{localStorage.setItem(PLAYER_KEY,player)}catch{}progress=loadProgress();restoreLifetime();for(const p of Object.values(progress))if(p&&p.pending===undefined)p.pending=!!(p.wrong||p.timeout||p.slow);showPlayer();updateReviewCount();return true}
 $('#playerForm').addEventListener('submit',e=>{e.preventDefault();savePlayer()});
-$('#playerEdit').onclick=()=>{selectTab('choose');$('#playerForm').hidden=false;$('#playerCurrent').hidden=true;$('#playerName').focus();$('#playerName').select()};showPlayer();
+$('#playerEdit').onclick=()=>{selectTab('choose');$('#playerForm').hidden=false;$('#playerCurrent').hidden=true;$('#playerName').focus();$('#playerName').select()};showPlayer();restoreLifetime();
 for(let n=1;n<=11;n++){const b=document.createElement('button');b.type='button';b.className='table-btn';b.textContent='× '+n;b.dataset.table=n;b.setAttribute('aria-pressed','false');b.onclick=()=>{selected=selected.includes(n)?selected.filter(x=>x!==n):[...selected,n];syncTables();updateStart()};$('#tables').append(b)}
 function syncTables(){$$('.table-btn').forEach(b=>b.setAttribute('aria-pressed',String(selected.includes(Number(b.dataset.table)))))}
 function updateStart(){start.disabled=playType!=='all'&&!selected.length;start.textContent=playType==='all'?'Commencer · tables 1 à 11':selected.length?'Commencer · '+[...selected].sort((a,b)=>a-b).map(n=>'×'+n).join(' · '):'Choisis au moins une table'}
@@ -138,7 +146,7 @@ function finish(ok,timeout){
  if(slow)s.slow++;
  if(!ok||slow){s.pending=true;s.cleanStreak=0}else{s.cleanStreak=(s.cleanStreak||0)+1;if(s.cleanStreak>=3)s.pending=false}
  progress[key(q)]=s;saveProgress();answers.push({q,ok,timeout,slow,ms});
- if(ok)score++;$('#score').textContent=score+' / '+questions.length;
+ if(ok){score++;if(!isPreview){lifetime=readLifetime()+1;storeLifetime();refreshLifetime()}}$('#score').textContent=score+' / '+questions.length;
  feedback.textContent=(ok?(slow?'✓ Juste ! Tu peux encore gagner en rapidité. ':'✓ Bravo ! '):(timeout?'⏱ Temps écoulé. ':'Observe la correction : '))+q.a+' × '+q.b+' = '+q.result;feedback.className='feedback '+(ok?'good':'bad');
  if(!ok&&mode==='learn'){locked=false;correctionRequired=true;answer.disabled=false;answer.value='';answer.placeholder=String(q.result);$('#validate').disabled=false;$('#validate').textContent='J’ai corrigé';feedback.textContent='Observe puis recopie : '+q.a+' × '+q.b+' = '+q.result;return}
  if(ok)scheduleNext();else $('#nextQuestion').hidden=false
@@ -150,7 +158,7 @@ $('#exitGame').onclick=()=>selectTab('choose');
 function tableReport(){const map={};answers.forEach(a=>{const t=map[a.q.a]||(map[a.q.a]={total:0,ok:0});t.total++;if(a.ok)t.ok++});return Object.entries(map).sort((a,b)=>a[0]-b[0]).map(([n,s])=>'<div class="report-card '+(s.ok/s.total>=.8?'good':s.ok/s.total>=.6?'mid':'bad')+'"><strong>Table de '+n+'</strong>'+s.ok+' / '+s.total+' réussis</div>').join('')}
 function showResult(){
  clearInterval(tick);game.hidden=true;result.hidden=false;const difficult=[...new Map(answers.filter(a=>!a.ok||a.slow).map(a=>[key(a.q),a])).values()];
- $('#resultPanel').innerHTML='<div class="result"><p class="eyebrow">PARTIE TERMINÉE</p><div class="big">'+score+' / '+questions.length+'</div><h2>'+message()+'</h2><p>Réponses justes avant correction.</p><div class="report">'+tableReport()+'</div>'+(difficult.length?'<h3>Mes calculs à consolider</h3><div class="fact-list">'+difficult.map(a=>'<span class="fact '+(!a.ok?'red':'yellow')+'">'+a.q.a+' × '+a.q.b+' = '+a.q.result+'</span>').join('')+'</div>':'<p>Tu as réussi tous les calculs de cette partie.</p>')+'<div class="actions"><button class="again" id="again">Rejouer avec ces réglages</button><button id="settings">Changer mes tables</button>'+(weakKeys().length?'<button class="weak" id="weak">Revoir mes difficultés</button>':'')+'</div></div>';
+ $('#resultPanel').innerHTML='<div class="result"><p class="eyebrow">PARTIE TERMINÉE</p><div class="big">'+score+' / '+questions.length+'</div><h2>'+message()+'</h2><p>Réponses justes avant correction.</p><p class="score" id="finalLifetime">'+pointsText()+' sur cet appareil</p><div class="report">'+tableReport()+'</div>'+(difficult.length?'<h3>Mes calculs à consolider</h3><div class="fact-list">'+difficult.map(a=>'<span class="fact '+(!a.ok?'red':'yellow')+'">'+a.q.a+' × '+a.q.b+' = '+a.q.result+'</span>').join('')+'</div>':'<p>Tu as réussi tous les calculs de cette partie.</p>')+'<div class="actions"><button class="again" id="again">Rejouer avec ces réglages</button><button id="settings">Changer mes tables</button>'+(weakKeys().length?'<button class="weak" id="weak">Revoir mes difficultés</button>':'')+'</div></div>';
  $('#again').onclick=begin;$('#settings').onclick=()=>selectTab('choose');if($('#weak'))$('#weak').onclick=()=>selectTab('review');
  result.scrollIntoView({block:'start'});if(!isPreview)window.zoumaiTrackResult?.('Tables multiplication',score,questions.length);
  if(!isPreview&&window.ZoumaiScores&&player)ZoumaiScores.save('tables',score,questions.length).then(()=>ZoumaiScores.render('tables','Champion des tables','#tablesRanking'));
@@ -165,5 +173,5 @@ document.addEventListener('keydown',e=>{if(totoroOverlay.hidden)return;if(e.key=
 updateReviewCount();updateStart();
 
 </script>
-<script src="zoumai-scores.js?v=1"></script><script>window.ZoumaiScores?.render('tables','Champion des tables','#tablesRanking');</script><script src="site-tracking.js" defer></script>
+<script src="zoumai-scores.js?v=20261212-taux"></script><script>window.ZoumaiScores?.render('tables','Champion des tables','#tablesRanking');</script><script src="site-tracking.js" defer></script>
 <a href="tables-battle-duo.html" style="position:fixed;bottom:16px;right:16px;z-index:9999;background:#ffe05a;color:#10141d;border:3px solid #10141d;border-radius:14px;padding:13px 17px;font:900 16px system-ui;text-decoration:none;box-shadow:3px 4px 0 #000">⚔️ MODE DUO</a></body></html>
