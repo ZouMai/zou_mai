@@ -68,12 +68,12 @@ body.resources-page:before{
 .resource-ribbon:before{content:"CHOISIS TA MATIÈRE";display:block;margin:0 0 10px 4px;color:#fff;font:900 .72rem/1 Arial,sans-serif;letter-spacing:.18em;text-shadow:0 0 12px #fff7}
 .ribbon-scroll{display:flex;gap:11px;overflow-x:auto;padding:3px 4px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .ribbon-tab{--neon:#56d8ff;position:relative;isolation:isolate;flex:0 0 auto;min-width:132px;border:2px solid color-mix(in srgb,var(--neon) 82%,white);border-radius:16px;background:linear-gradient(145deg,#171d29,#090d14);color:#fff;padding:15px 18px;text-decoration:none;font:900 .84rem/1 Arial,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:inset 0 0 0 1px #ffffff10,0 0 10px color-mix(in srgb,var(--neon) 25%,transparent);text-shadow:0 0 9px color-mix(in srgb,var(--neon) 72%,transparent);transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
-.ribbon-tab.fr{--neon:#ff4f73}.ribbon-tab.ma{--neon:#36c8ff}.ribbon-tab.an{--neon:#ff7b45}.ribbon-tab.hi{--neon:#ffc83d}.ribbon-tab.ge{--neon:#62e38d}.ribbon-tab.hd{--neon:#c47cff}.ribbon-tab.em{--neon:#ff5ec4}.ribbon-tab.mu{--neon:#61e7df}.ribbon-tab.ci{--neon:#ff4f4f}.ribbon-tab.world{--neon:#45f0b5}
+.ribbon-tab.fr{--neon:var(--subject-fr)}.ribbon-tab.ma{--neon:var(--subject-ma)}.ribbon-tab.an{--neon:var(--subject-an)}.ribbon-tab.hi{--neon:var(--subject-hi)}.ribbon-tab.ge{--neon:var(--subject-ge)}.ribbon-tab.hd{--neon:var(--subject-hd)}.ribbon-tab.em{--neon:var(--subject-em)}.ribbon-tab.mu{--neon:var(--subject-mu)}.ribbon-tab.ci{--neon:var(--subject-ci)}.ribbon-tab.world{--neon:var(--subject-world)}
 .ribbon-tab:before{content:"";position:absolute;inset:5px;border-radius:11px;border:1px solid color-mix(in srgb,var(--neon) 30%,transparent);pointer-events:none}
 .ribbon-tab:hover,.ribbon-tab:focus-visible,.ribbon-tab.active{z-index:2;transform:translateY(-4px) scale(1.035);background:linear-gradient(145deg,color-mix(in srgb,var(--neon) 20%,#171d29),#090d14);color:#fff;box-shadow:0 0 8px var(--neon),0 0 22px color-mix(in srgb,var(--neon) 70%,transparent),0 0 44px color-mix(in srgb,var(--neon) 35%,transparent),inset 0 0 18px color-mix(in srgb,var(--neon) 12%,transparent);text-shadow:0 0 6px #fff,0 0 14px var(--neon)}
 .ribbon-tab:active{transform:translateY(-1px) scale(1.01)}
 .ribbon-panel{--sub-neon:#56d8ff;display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;padding:13px;background:#0d121bcc;border:1px solid color-mix(in srgb,var(--sub-neon) 28%,#ffffff22);border-radius:14px;box-shadow:inset 0 0 22px color-mix(in srgb,var(--sub-neon) 6%,transparent);transition:.22s}
-.ribbon-panel[data-subject="fr"]{--sub-neon:#ff4f73}.ribbon-panel[data-subject="ma"]{--sub-neon:#36c8ff}.ribbon-panel[data-subject="an"]{--sub-neon:#ff7b45}.ribbon-panel[data-subject="hi"]{--sub-neon:#ffc83d}.ribbon-panel[data-subject="ge"]{--sub-neon:#62e38d}.ribbon-panel[data-subject="hd"]{--sub-neon:#c47cff}.ribbon-panel[data-subject="em"]{--sub-neon:#ff5ec4}.ribbon-panel[data-subject="mu"]{--sub-neon:#61e7df}.ribbon-panel[data-subject="ci"]{--sub-neon:#ff4f4f}.ribbon-panel[data-subject="world"]{--sub-neon:#45f0b5}
+.ribbon-panel[data-subject="fr"]{--sub-neon:var(--subject-fr)}.ribbon-panel[data-subject="ma"]{--sub-neon:var(--subject-ma)}.ribbon-panel[data-subject="an"]{--sub-neon:var(--subject-an)}.ribbon-panel[data-subject="hi"]{--sub-neon:var(--subject-hi)}.ribbon-panel[data-subject="ge"]{--sub-neon:var(--subject-ge)}.ribbon-panel[data-subject="hd"]{--sub-neon:var(--subject-hd)}.ribbon-panel[data-subject="em"]{--sub-neon:var(--subject-em)}.ribbon-panel[data-subject="mu"]{--sub-neon:var(--subject-mu)}.ribbon-panel[data-subject="ci"]{--sub-neon:var(--subject-ci)}.ribbon-panel[data-subject="world"]{--sub-neon:var(--subject-world)}
 /* Une seule source de couleur : le panneau transmet exactement sa couleur aux sous-menus. */
 .ribbon-panel a{--a:var(--sub-neon);--glow:var(--sub-neon);--item-neon:var(--sub-neon)}
 .ribbon-panel a{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--sub-neon) 28%,#171d29),color-mix(in srgb,var(--sub-neon) 10%,#090d14));color:#fff;border:2px solid var(--sub-neon);border-radius:11px;padding:10px 13px;text-decoration:none;font-size:.75rem;font-weight:900;box-shadow:inset 0 0 14px color-mix(in srgb,var(--sub-neon) 12%,transparent),0 0 6px color-mix(in srgb,var(--sub-neon) 38%,transparent);text-shadow:0 0 7px color-mix(in srgb,var(--sub-neon) 58%,transparent);transition:transform .18s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease,filter .2s ease}
@@ -97,16 +97,16 @@ body.resources-page:before{
 <style id="neon-content-cards">
 /* Les cartes À la une reprennent exactement le code couleur des matières */
 .weekly-card{--wc:#56d8ff;position:relative;overflow:hidden;background:linear-gradient(145deg,#171d29,#090d14);color:#fff;border:2px solid var(--wc);border-radius:17px;box-shadow:inset 0 0 0 1px #ffffff0d,0 0 11px color-mix(in srgb,var(--wc) 28%,transparent);text-shadow:none}
-.weekly-card.weekly-fr{--wc:#ff4f73}
-.weekly-card.weekly-ma{--wc:#36c8ff}
-.weekly-card.weekly-an{--wc:#ff7b45}
-.weekly-card.weekly-hi{--wc:#ffc83d}
-.weekly-card.weekly-ge{--wc:#62e38d}
-.weekly-card.weekly-hd{--wc:#c47cff}
-.weekly-card.weekly-em{--wc:#ff5ec4}
-.weekly-card.weekly-mu{--wc:#61e7df}
-.weekly-card.weekly-ci{--wc:#ff4f4f}
-.weekly-card.weekly-world{--wc:#45f0b5}
+.weekly-card.weekly-fr{--wc:var(--subject-fr)}
+.weekly-card.weekly-ma{--wc:var(--subject-ma)}
+.weekly-card.weekly-an{--wc:var(--subject-an)}
+.weekly-card.weekly-hi{--wc:var(--subject-hi)}
+.weekly-card.weekly-ge{--wc:var(--subject-ge)}
+.weekly-card.weekly-hd{--wc:var(--subject-hd)}
+.weekly-card.weekly-em{--wc:var(--subject-em)}
+.weekly-card.weekly-mu{--wc:var(--subject-mu)}
+.weekly-card.weekly-ci{--wc:var(--subject-ci)}
+.weekly-card.weekly-world{--wc:var(--subject-world)}
 .weekly-card:after{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--wc) 25%,transparent);border-radius:12px;pointer-events:none}
 .weekly-card span{color:var(--wc);text-shadow:0 0 10px color-mix(in srgb,var(--wc) 65%,transparent)}
 .weekly-card strong{color:#fff}
@@ -420,6 +420,8 @@ body.resources-page{
 
 <link rel="stylesheet" href="assets/noel-visuels.css?v=20261211-1">
 <script src="assets/noel-visuels.js?v=20261211-1" defer></script>
+<style id="shared-subject-palette">:root{--subject-fr:#ff4f73;--subject-ma:#36c8ff;--subject-an:#ff7b45;--subject-hi:#ffc83d;--subject-ge:#62e38d;--subject-hd:#c47cff;--subject-em:#ff5ec4;--subject-mu:#61e7df;--subject-ci:#ff4f4f;--subject-world:#45f0b5}
+</style>
 </head>
 <body id="top" class="resources-page">
 <nav class="site-nav" aria-label="Navigation principale">
@@ -451,11 +453,11 @@ body.resources-page{
 <div><span class="weekly-kicker">VU CETTE SEMAINE EN CLASSE</span><h2 id="weekly-title">À LA UNE</h2><p>Les activités du moment à retrouver en un clic.</p></div>
 </div>
 <div class="week-carousel featured-carousel"><button type="button" class="week-arrow week-prev" aria-label="Activité précédente" aria-controls="featured-scroll">‹</button><div class="weekly-grid" id="featured-scroll">
-<a class="weekly-card weekly-fr" href="g6-complements-objet.html" style="--wc:#ff85ba"><span>📝 GRAMMAIRE · G6</span><strong>Les compléments d’objet</strong><small>Apprends à distinguer le COD, le COI et le complément circonstanciel.</small><b>OUVRIR LA LEÇON →</b></a>
-<a class="weekly-card weekly-ma" href="m8-perimetres.html" style="--wc:#86bcff"><span>📐 MATHÉMATIQUES · M8</span><strong>Les périmètres</strong><small>Mesure le contour des figures et relève les défis.</small><b>S’ENTRAÎNER →</b></a>
-<a class="weekly-card weekly-fr" href="g5-complements-circonstanciels.html?v=20261201" style="--wc:#8fefac"><span>📝 GRAMMAIRE · G5</span><strong>Les compléments circonstanciels</strong><small>Repère les compléments de lieu, de temps et de cause.</small><b>S’ENTRAÎNER →</b></a>
-<a class="weekly-card weekly-ma" href="multipli-flash.html" style="--wc:#e46aff"><span>⚡ CALCUL MENTAL</span><strong>MultipliFlash</strong><small>Révise tes tables de multiplication.</small><b>JOUER →</b></a>
-<a class="weekly-card weekly-world" href="ressources/mysteresdumonde/index.html" style="--wc:#84dfff"><span>🌍 MYSTÈRES DU MONDE</span><strong>Explore les destinations</strong><small>Retrouve toutes les destinations découvertes en classe.</small><b>EXPLORER →</b></a>
+<a class="weekly-card weekly-fr" href="g6-complements-objet.html"><span>📝 GRAMMAIRE · G6</span><strong>Les compléments d’objet</strong><small>Apprends à distinguer le COD, le COI et le complément circonstanciel.</small><b>OUVRIR LA LEÇON →</b></a>
+<a class="weekly-card weekly-ma" href="m8-perimetres.html"><span>📐 MATHÉMATIQUES · M8</span><strong>Les périmètres</strong><small>Mesure le contour des figures et relève les défis.</small><b>S’ENTRAÎNER →</b></a>
+<a class="weekly-card weekly-fr" href="g5-complements-circonstanciels.html?v=20261201"><span>📝 GRAMMAIRE · G5</span><strong>Les compléments circonstanciels</strong><small>Repère les compléments de lieu, de temps et de cause.</small><b>S’ENTRAÎNER →</b></a>
+<a class="weekly-card weekly-ma" href="multipli-flash.html"><span>⚡ CALCUL MENTAL</span><strong>MultipliFlash</strong><small>Révise tes tables de multiplication.</small><b>JOUER →</b></a>
+<a class="weekly-card weekly-world" href="ressources/mysteresdumonde/index.html"><span>🌍 MYSTÈRES DU MONDE</span><strong>Explore les destinations</strong><small>Retrouve toutes les destinations découvertes en classe.</small><b>EXPLORER →</b></a>
 </div><button type="button" class="week-arrow week-next" aria-label="Activité suivante" aria-controls="featured-scroll">›</button></div>
 </section>
 
