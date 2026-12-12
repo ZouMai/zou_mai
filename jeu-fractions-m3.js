@@ -201,6 +201,7 @@
     $('next').classList.remove('hidden');
   }
   function finish() {
+    window.zoumaiTrackResult?.('M3 Fractions premières',points,deck.length,{errors:deck.length-points});
     $('game').classList.add('hidden');
     $('end').classList.remove('hidden');
     $('endTitle').textContent = points+' bonnes réponses sur '+deck.length;
@@ -234,7 +235,7 @@
   $('start').addEventListener('click',start);
   $('retry').addEventListener('click',start);
   $('next').addEventListener('click',() => {
-    if (!answered) return;
+    if (!answered || index >= deck.length) return;
     index++;
     if (index >= deck.length) finish(); else show();
     window.scrollTo({top:0,behavior:'smooth'});

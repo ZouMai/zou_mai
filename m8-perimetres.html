@@ -109,7 +109,7 @@ const questions=[
  [4,'Le périmètre du rectangle est de 25 cm. Sa longueur est de 8 cm. Quelle est sa largeur ?','rect',['8 cm','?','',''],4.5,'cm','La moitié de 25, c’est 12,5. Retire la longueur connue.','25 ÷ 2 = 12,5, puis 12,5 − 8 = 4,5 cm.','25 cm']
 ]; 
 const mentalInput=$('#value'),mentalCheck=$('#practice-check'),mentalNext=$('#another');
-let qi=0,mentalTimer,mentalLocked=false;
+let qi=0,mentalTimer,mentalLocked=false,mentalResults=[],mentalSent=false;
 function qview(focus=false){
  const [step,q,k,ls,,,,,p]=questions[qi];clearTimeout(mentalTimer);mentalLocked=false;
  $('#practice-end').hidden=true;$('#practice-play').hidden=false;
@@ -144,6 +144,11 @@ function qview(focus=false){
 function nextMental(){
  clearTimeout(mentalTimer);
  if(qi+1<questions.length){qi++;qview(true);return;}
+ if(!mentalSent){
+  mentalSent=true;
+  const attempted=mentalResults.filter(x=>x?.attempted).length, correct=mentalResults.filter(x=>x?.first).length;
+  if(attempted)window.zoumaiTrackResult?.('M8 Périmètres Entraînement',correct,questions.length,{errors:questions.length-correct});
+ }
  $('#practice-play').hidden=true;$('#practice-end').hidden=false;
  if(active===3)$('#practice-finish').focus({preventScroll:true});
 }
@@ -151,15 +156,19 @@ $('#answer').onsubmit=e=>{
  e.preventDefault();if(mentalLocked)return;
  const [,,,,target,,tip,calc]=questions[qi],raw=mentalInput.value.trim().replace(',','.');
  if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw)){review('#review','Entre seulement un nombre. Pour un demi, écris 0,5.',true);return;}
- if(Math.abs(Number(raw)-target)>1e-8){review('#review','Pas encore. '+tip,true);mentalInput.select();return;}
+ const entry=mentalResults[qi]??={attempted:false,first:false,assisted:false};
+ const correct=Math.abs(Number(raw)-target)<=1e-8;
+ if(!entry.attempted){entry.first=correct&&!entry.assisted;entry.attempted=true;}
+ if(!correct){review('#review','Pas encore. '+tip,true);mentalInput.select();return;}
  mentalLocked=true;mentalNext.hidden=true;mentalInput.disabled=mentalCheck.disabled=true;
  review('#review','✓ '+calc);$('#practice-progress').value=qi+1;
  mentalTimer=setTimeout(nextMental,1100);
 };
-$('#hint').onclick=()=>{if(!mentalLocked)review('#review',questions[qi][6]);};
-$('#correction').onclick=()=>{if(!mentalLocked){review('#review',questions[qi][7]);mentalNext.hidden=false;}};
+function markMentalAssisted(){const entry=mentalResults[qi]??={attempted:false,first:false,assisted:false};entry.assisted=true;}
+$('#hint').onclick=()=>{if(!mentalLocked){markMentalAssisted();review('#review',questions[qi][6]);}};
+$('#correction').onclick=()=>{if(!mentalLocked){markMentalAssisted();review('#review',questions[qi][7]);mentalNext.hidden=false;}};
 mentalNext.onclick=nextMental;
-$('#practice-restart').onclick=()=>{qi=0;qview(true);};
+$('#practice-restart').onclick=()=>{qi=0;mentalResults=[];mentalSent=false;qview(true);};
 $('#practice-challenge').onclick=()=>go(4);
 qview();
 const difficultRounds=[
@@ -187,7 +196,7 @@ const accessibleRounds=[
  ["Le tour de la place","La place est carrée. Quel est son périmètre ?","square",["9 m","9 m","9 m","9 m"],36,"m","4 × 9 = 36 m."]
 ];
 let rounds=accessibleRounds,roundLevel='Accessible';
-let round=0,points=0,decisions=[],locked=true,timer;
+let round=0,points=0,decisions=[],locked=true,timer,resultSent=false;
 const rvalue=$('#round-value'),runit=$('#round-unit'),rcheck=$('#round-check'),rnext=$('#round-next');
 function score(){ $('#round-score').textContent=points+' / '+rounds.length; }
 function drill(i){
@@ -204,6 +213,9 @@ function drill(i){
 }
 function finish(){
  clearTimeout(timer);
+ if(!resultSent&&decisions.filter(x=>typeof x==='boolean').length===rounds.length){
+  resultSent=true;window.zoumaiTrackResult?.('M8 Périmètres '+roundLevel,points,rounds.length,{errors:rounds.length-points});
+ }
  $('#round-play').hidden=true;$('#round-end').hidden=false;
  $('#round-label').textContent='Défi terminé · '+roundLevel;
  $('#round-caption').textContent='Les corrections restent disponibles.';
@@ -218,10 +230,10 @@ function finish(){
  const empty=$('#round-collection details > p');if(empty)empty.textContent='Dans ce mini-défi, le badge se débloque avec un 10/10.';
  if(active===4)$('#round-result').focus({preventScroll:true});
 }
-const forward=()=>{clearTimeout(timer);if(round+1<rounds.length)drill(round+1);else finish();};
+const forward=()=>{if(!locked||resultSent||typeof decisions[round]!=='boolean')return;clearTimeout(timer);if(round+1<rounds.length)drill(round+1);else finish();};
 function start(level){
  roundLevel=level;rounds=level==='Difficile'?difficultRounds:accessibleRounds;
- points=0;decisions=[];score();
+ points=0;decisions=[];resultSent=false;score();
  $('#round-start').hidden=true;$('#round-end').hidden=true;$('#round-play').hidden=false;drill(0);
 }
 $('#start-accessible').onclick=()=>start('Accessible');

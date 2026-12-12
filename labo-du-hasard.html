@@ -135,6 +135,13 @@ function task(parent,prompt){
  node(el,'h3',prompt);
  return el;
 }
+const stageAttempts=new WeakMap();
+function assessed(source,correct,key=source){
+ const stage=source.closest('[data-quest-probabilities]');
+ if(!stage)return;
+ const outcomes=stageAttempts.get(stage);
+ if(!outcomes.has(key))outcomes.set(key,Boolean(correct));
+}
 function countForm(parent,winners,total,explain,then){
  const form=node(parent,'form');
  const fields=node(form,'div','','calc');
@@ -160,6 +167,7 @@ function countForm(parent,winners,total,explain,then){
    return;
   }
   const [num,den]=values.map(Number);
+  assessed(form,den!==0&&num*total===winners*den);
   if(!den){say('Le nombre du bas doit être supérieur à zéro.');return}
   if(num*total!==winners*den){
    say('Compte les résultats gagnants sur tous les résultats. Tu peux aussi écrire une fraction équivalente.');
@@ -180,11 +188,12 @@ function highlight(parent,controls,winning,question,after,{allowNone=false}={}){
   controls[i].setAttribute('aria-pressed',selected.has(i));
  };
  const noFace=allowNone?button(el,'Aucune face · Impossible',()=>{
-  if(winning.length){say('Regarde les six faces : au moins une convient.');return}
+  if(winning.length){assessed(el,false);say('Regarde les six faces : au moins une convient.');return}
   selected.clear();controls.forEach(control=>control.setAttribute('aria-pressed','false'));
   verify.click();
  }):null;
  const verify=button(el,'Vérifier ma sélection',()=>{
+  assessed(el,selected.size===winning.length&&[...selected].every(i=>winning.includes(i)));
   if([...selected].some(i=>!winning.includes(i))){
    say('Un résultat allumé ne respecte pas la règle. Relis-la et vérifie chaque résultat choisi.');
    return;
@@ -266,6 +275,7 @@ function line(el,done){
  const stops=choices(el,vocab,answer=>{
   if(solved)return;
   const [, ,correct,why,count]=cards[index];
+  assessed(el,answer===correct,index);
   if(answer!==correct){
    say(correct===0?'Est-ce que cela peut vraiment arriver ?':correct===4?'Vérifie si cela arrive dans tous les cas.':count?'Compare les cas qui conviennent avec la moitié.':'Imagine la scène : est-ce habituel ou exceptionnel ?');
    return;
@@ -293,6 +303,7 @@ function line(el,done){
   form.onsubmit=e=>{
    e.preventDefault();
    const value=field.value.trim();
+   if(/^\d+$/.test(value))assessed(form,Number(value)===wins);
    if(!/^\d+$/.test(value)||Number(value)!==wins){reply('Compte seulement les résultats qui correspondent à la question.');return}
    lock([field,verify]);reply(wins+' chance'+(wins===1?'':'s')+' sur '+total+'.',true);advance();
   };
@@ -409,6 +420,7 @@ function wheels(el,done){
   function compare(){
    const compareTask=task(rounds,'Quelle roue donne le plus de chances de gagner ?');
    const answers=choices(compareTask,['Zoum','Maï','Les deux se valent'],i=>{
+    assessed(compareTask,i===(hard?0:1));
     if(i!==(hard?0:1)){
      say(hard?'La roue de Zoum est verte à moitié. Vérifie si les 5 parts vertes de Maï font la moitié de ses 12 parts.':'Les roues ont le même nombre de parts. Compare les parts vertes.');
      return;
@@ -439,6 +451,7 @@ function wheels(el,done){
    value.textContent=green+' / 8';check('');
   }
   const verify=button(controls,'Vérifier le réglage',()=>{
+   assessed(part,green===3);
    if(green!==3){check('La roue de Zoum a 3 parts vertes sur 8. Compare les parts vertes.');return}
    lock([less,more,verify]);
    check('Les deux roues donnent 3 chances sur 8.',true);
@@ -489,6 +502,7 @@ function coins(el,done){
    say('Il reste une case vide. Lis les deux titres qui s’y croisent.');cells[missing].focus();return;
   }
   const mistake=values.findIndex((value,i)=>value!==i);
+  assessed(build,mistake===-1);
   if(mistake!==-1){
    say('Relis la ligne et la colonne de la case sélectionnée. L’ordre des deux lancers compte.');
    cells[mistake].focus();return;
@@ -617,6 +631,7 @@ function chest(el,done){
  const verify=button(build,'Vérifier l’arbre',()=>{
   const first=values.map(branch=>branch[0]);
   const empty=first.indexOf(null);
+  if(empty===-1&&values.every(branch=>!branch.includes(null)))assessed(build,new Set(first).size===3&&first.every(color=>colors.slice(0,3).includes(color))&&values.every(([, ...seconds])=>scenario.second.every(color=>seconds.includes(color))));
   if(empty!==-1){say('Il reste une branche à compléter au premier tirage.');roots[empty].focus();return}
   const wrong=first.findIndex(color=>!colors.slice(0,3).includes(color));
   if(wrong!==-1){
@@ -678,10 +693,12 @@ function open(i){
  panels.forEach((panel,index)=>panel.hidden=index!==i);
  const panel=panels[i];
  if(!built.has(i)){
-  built.add(i);
+  built.add(i);panel.dataset.questProbabilities='1';stageAttempts.set(panel,new Map());
   steps[i][2](panel,()=>{
    if(passed.has(i))return;
    passed.add(i);refresh();
+   const outcomes=[...stageAttempts.get(panel).values()],correct=outcomes.filter(Boolean).length;
+   if(outcomes.length)window.zoumaiTrackResult?.('Labo du hasard '+['Vocabulaire','Dé','Roues','Tableau','Arbre'][i],correct,outcomes.length,{errors:outcomes.length-correct});
    if(i+1<steps.length){
     const next=button(panel,'Étape suivante · '+steps[i+1][0],()=>open(i+1),'primary');
     next.focus();

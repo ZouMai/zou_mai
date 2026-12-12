@@ -182,6 +182,7 @@ const practiceLength = 3;
 const pullStep = 30;
 const finishLine = 5;
 const maïDelay = { moyen: 9200, expert: 11800, defi: 14500 };
+let firstCount=0,attemptedQuestion=false;
 let mode, level, operation, timer, active, position, scores, questions;
 let poseFrame = 0;
 
@@ -410,7 +411,7 @@ function pull(side) {
   if (mode === 'practice') {
     $('race').textContent = scores[0] + ' calcul' + (scores[0] > 1 ? 's' : '') + ' réussi' + (scores[0] > 1 ? 's' : '') + ' sur ' + practiceLength;
     if (scores[0] === practiceLength) {
-      stop();
+      stop();window.zoumaiTrackResult?.('Maths à la corde Entraînement',firstCount,practiceLength,{errors:practiceLength-firstCount});
       $('feedback0').textContent = 'Bravo, tu sais tirer la corde !';
       $('practiceNext').hidden = false;
       $('practiceNext').focus();
@@ -439,7 +440,7 @@ function start(selectedMode) {
   $('currentSettings').textContent = $('level').selectedOptions[0].textContent + ' · ' +
     $('operation').selectedOptions[0].textContent;
   position = 0;
-  scores = [0, 0];
+  scores = [0, 0];firstCount=0;attemptedQuestion=false;
   questions = [];
   active = true;
   document.body.classList.add('playing');
@@ -506,6 +507,10 @@ forms.forEach(form => form.addEventListener('submit', event => {
   const field = $('answer' + side);
   const feedback = $('feedback' + side);
   const value = field.value.trim();
+  if(mode==='practice'&&/^\d+(?:[,.]\d+)?$/.test(value)&&!attemptedQuestion){
+   if(Number(value.replace(',','.'))===questions[side].answer)firstCount++;
+   attemptedQuestion=true;
+  }
   if (!/^\d+(?:[,.]\d+)?$/.test(value) || Number(value.replace(',', '.')) !== questions[side].answer) {
     feedback.textContent = value === '' ? 'Écris ta réponse.' : (questions[side].hint || 'Essaie encore !');
     field.select();
@@ -515,6 +520,7 @@ forms.forEach(form => form.addEventListener('submit', event => {
   feedback.textContent = 'Bien joué !';
   pull(side);
   if (active) {
+    if(mode==='practice')attemptedQuestion=false;
     nextQuestion(side);
   }
 }));

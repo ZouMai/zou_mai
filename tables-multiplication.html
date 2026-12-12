@@ -140,7 +140,9 @@ $('#answerForm').onsubmit=e=>{
 };
 function finish(ok,timeout){
  if(locked)return;locked=true;clearInterval(tick);answer.disabled=true;$('#validate').disabled=true;
- const q=questions[index],ms=performance.now()-startedAt,slow=ok&&mode!=='learn'&&ms>modes[mode].seconds*750;
+ const q=questions[index],ms=performance.now()-startedAt,response=timeout?null:Number(answer.value);
+ if(!isPreview&&q.a>=2&&(response===null||response<=110))window.zoumaiTrackTable?.(q.a,q.b,response,mode,ms);
+ const slow=ok&&mode!=='learn'&&ms>modes[mode].seconds*750;
  const s=progress[key(q)]||{attempts:0,correct:0,wrong:0,timeout:0,slow:0,totalMs:0,cleanStreak:0,pending:false};s.attempts++;s.totalMs+=ms;
  if(ok)s.correct++;else if(timeout)s.timeout++;else s.wrong++;
  if(slow)s.slow++;
@@ -151,7 +153,7 @@ function finish(ok,timeout){
  if(!ok&&mode==='learn'){locked=false;correctionRequired=true;answer.disabled=false;answer.value='';answer.placeholder=String(q.result);$('#validate').disabled=false;$('#validate').textContent='J’ai corrigé';feedback.textContent='Observe puis recopie : '+q.a+' × '+q.b+' = '+q.result;return}
  if(ok)scheduleNext();else $('#nextQuestion').hidden=false
 }
-function nextQuestion(){if(!locked)return;clearTimeout(advanceTimer);index++;index<questions.length?showQuestion():showResult()}
+function nextQuestion(){if(!locked||game.hidden||index>=questions.length)return;clearTimeout(advanceTimer);index++;index<questions.length?showQuestion():showResult()}
 function scheduleNext(){$('#nextQuestion').hidden=true;advanceTimer=setTimeout(nextQuestion,600)}
 $('#nextQuestion').onclick=nextQuestion;
 $('#exitGame').onclick=()=>selectTab('choose');
@@ -160,7 +162,7 @@ function showResult(){
  clearInterval(tick);game.hidden=true;result.hidden=false;const difficult=[...new Map(answers.filter(a=>!a.ok||a.slow).map(a=>[key(a.q),a])).values()];
  $('#resultPanel').innerHTML='<div class="result"><p class="eyebrow">PARTIE TERMINÉE</p><div class="big">'+score+' / '+questions.length+'</div><h2>'+message()+'</h2><p>Réponses justes avant correction.</p><p class="score" id="finalLifetime">'+pointsText()+' sur cet appareil</p><div class="report">'+tableReport()+'</div>'+(difficult.length?'<h3>Mes calculs à consolider</h3><div class="fact-list">'+difficult.map(a=>'<span class="fact '+(!a.ok?'red':'yellow')+'">'+a.q.a+' × '+a.q.b+' = '+a.q.result+'</span>').join('')+'</div>':'<p>Tu as réussi tous les calculs de cette partie.</p>')+'<div class="actions"><button class="again" id="again">Rejouer avec ces réglages</button><button id="settings">Changer mes tables</button>'+(weakKeys().length?'<button class="weak" id="weak">Revoir mes difficultés</button>':'')+'</div></div>';
  $('#again').onclick=begin;$('#settings').onclick=()=>selectTab('choose');if($('#weak'))$('#weak').onclick=()=>selectTab('review');
- result.scrollIntoView({block:'start'});if(!isPreview)window.zoumaiTrackResult?.('Tables multiplication',score,questions.length);
+ result.scrollIntoView({block:'start'});if(!isPreview&&answers.length===questions.length)window.zoumaiTrackResult?.('Tables multiplication',score,questions.length,{errors:questions.length-score});
  if(!isPreview&&window.ZoumaiScores&&player)ZoumaiScores.save('tables',score,questions.length).then(()=>ZoumaiScores.render('tables','Champion des tables','#tablesRanking'));
  if(score===20)showTotoro()
 }

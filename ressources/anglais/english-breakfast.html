@@ -54,10 +54,10 @@ function start(next){mode=next;if(window.speechSynthesis)speechSynthesis.cancel(
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
  step=score=0;selected=new Set();queue=mode==='dialogue'?shuffle(dialogs):shuffle(foods.keys()).slice(0,10);tot=queue.length;render();}
 function render(){panel.replaceChildren();locked=missed=false;if(mode==='memo'){memo();return;}if(mode==='plate'){buildPlate();return;}
- if(step===tot){panel.append(node('h2','Well done!'),node('p',score+' / '+tot+' réussites du premier coup.'),button('Rejouer',()=>start(mode)));return;}
+ if(step===tot){window.zoumaiTrackResult?.('Anglais Breakfast '+({look:'Images',listen:'Écoute',dialogue:'Dialogue'}[mode]),score,tot,{errors:tot-score});panel.append(node('h2','Well done!'),node('p',score+' / '+tot+' réussites du premier coup.'),button('Rejouer',()=>start(mode)));return;}
  const head=node('div','','gamehead');head.append(node('strong',mode==='look'?'Quel est le mot anglais ?':mode==='listen'?'Écoute, puis touche l’image.':'Quelle réponse convient ?'),node('span',(step+1)+' / '+tot));panel.append(head);
  const options=node('div','','options'),feedback=node('p');feedback.id='feedback';feedback.setAttribute('aria-live','polite');
- const next=button('Suivant',()=>{step++;render();});next.hidden=true;
+ const next=button('Suivant',()=>{if(!locked||next.disabled)return;next.disabled=true;step++;render();});next.hidden=true;
  function choose(b,ok,answer){if(locked)return;if(!ok){missed=true;b.dataset.wrong=true;b.disabled=true;feedback.textContent='Try again!';return;}
  locked=true;b.dataset.correct=true;if(!missed)score++;feedback.textContent='Well done! '+answer;for(const choice of options.children)if(choice!==b)choice.disabled=true;next.hidden=false;next.focus();}
  if(mode==='dialogue'){const [kind,replies,custom]=queue[step],prompt=custom||phrases[kind][0];panel.append(node('h2',prompt),button('Écouter la question',()=>say(prompt)));

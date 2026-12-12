@@ -154,7 +154,7 @@ function discover(){
   });
   buttons[0].click();
 }
-function identifyGroups(index=0,moveFocus=false){
+function identifyGroups(index=0,moveFocus=false,result={correct:0,sent:false}){
   const item=groupSentences[index];
   const words=item.parts.flatMap((part,i)=>part.split(' ').map(text=>({text,group:item.groups[i]})));
   frame(tabs[1],'<p class="muted">Phrase '+(index+1)+' sur '+groupSentences.length+'</p>'+
@@ -168,7 +168,7 @@ function identifyGroups(index=0,moveFocus=false){
   const feedback=document.querySelector('#feedback');
   const check=document.querySelector('#checkGroups');
   const next=document.querySelector('#nextGroup');
-  let ink='c';
+  let ink='c',attempted=false,validated=false;
   const tools=Object.entries({...groupLabels,erase:'Gomme'}).map(([key,label])=>{
     const button=document.createElement('button');
     button.className=key;
@@ -202,14 +202,18 @@ function identifyGroups(index=0,moveFocus=false){
     return mark;
   });
   check.onclick=()=>{
+    if(validated)return;
     const wrong=marked.filter(mark=>mark.color!==mark.group);
     marked.forEach(mark=>mark.button.removeAttribute('aria-invalid'));
+    if(!attempted&&!wrong.length)result.correct++;
+    attempted=true;
     if(wrong.length){
       wrong.forEach(mark=>mark.button.setAttribute('aria-invalid','true'));
       feedback.textContent='Revois les mots entourés en pointillés. Tu peux changer leur couleur directement ou utiliser la gomme.';
       wrong[0].button.focus();
       return;
     }
+    validated=true;
     line.innerHTML=renderPhrase(item.parts,null,item.groups);
     tools.forEach(tool=>tool.button.disabled=true);
     feedback.classList.add('phrase-success');
@@ -221,8 +225,16 @@ function identifyGroups(index=0,moveFocus=false){
   };
   const last=index===groupSentences.length-1;
   next.textContent=last?'Terminer':'Phrase suivante';
-  next.onclick=()=>last?finishActivity(1):identifyGroups(index+1,true);
+  next.onclick=()=>{
+    if(!validated||next.disabled)return;next.disabled=true;
+    if(last){if(!result.sent){result.sent=true;saveG5(1,result.correct,groupSentences.length);}finishActivity(1);}
+    else identifyGroups(index+1,true,result);
+  };
   if(moveFocus) document.querySelector('#question').focus();
+}
+function saveG5(step,score,total){
+  const label={1:'Groupes de la phrase',2:'Déplacer les CC',3:'Objet ou circonstance',4:'Lieu temps cause',5:'Nature du CC'}[step];
+  window.zoumaiTrackResult?.('G5 '+label,score,total,{errors:total-score});
 }
 function finishActivity(step){
   frame(tabs[step],'<p>Activité terminée.</p><div class="actions"><button id="restart">Rejouer</button><button id="continue">Étape suivante</button></div>');
@@ -231,8 +243,9 @@ function finishActivity(step){
   document.querySelector('#titre').focus();
 }
 function exercise(step){
-  let index=0, part=0;
+  let index=0, part=0,correct=0;
   const items=[object,classify,nature][step-3];
+  const total=step===4?items.reduce((sum,item)=>sum+item.targets.length,0):items.length;
   function show(moveFocus=false){
     const item=items[index];
     let question,phrase,options,answer,why,target;
@@ -265,15 +278,20 @@ function exercise(step){
     const partCount=step===4?item.targets.length:1;
     const final=index===items.length-1 && part===partCount-1;
     next.textContent=final?'Terminer':part<partCount-1?'Suite de la phrase':'Phrase suivante';
+    let attempted=false,validated=false;
     options.forEach((option,i)=>{
       const button=document.createElement('button');
       button.textContent=option;
       button.onclick=()=>{
         const feedback=document.querySelector('#feedback');
+        if(validated)return;
+        if(!attempted&&i===answer)correct++;
+        attempted=true;
         if(i!==answer){
           feedback.textContent=step===3?'Essaie de déplacer le groupe. Vérifie aussi s’il complète directement le verbe ou s’il peut être repris par un pronom.' : step===5?'Observe la forme du groupe. Vois-tu un nom avec son déterminant, une préposition suivie d’un groupe nominal ou un adverbe ?' : 'Pose les trois questions. Où ? Quand ? Pourquoi ?';
           return;
         }
+        validated=true;
         feedback.textContent='Exact. '+why;
         Array.from(choices.children).forEach(choice=>choice.disabled=true);
         document.querySelector('#phrase').innerHTML=renderPhrase(item.parts,target,item.groups);
@@ -283,7 +301,9 @@ function exercise(step){
       choices.append(button);
     });
     next.onclick=()=>{
+      if(!validated||next.disabled)return;next.disabled=true;
       if(final){
+        saveG5(step,correct,total);
         finishActivity(step);
       }else{
         part++;
@@ -312,7 +332,7 @@ const shrinkingSentences=[
 ];
 
 function shrinkPhrase(){
-  let index=0;
+  let index=0,correct=0;
   function show(moveFocus=false){
     const {groups,cc,target,hint}=shrinkingSentences[index];
     const original=groups.map((_,i)=>i);
@@ -418,14 +438,20 @@ function shrinkPhrase(){
       feedback.textContent='Dernière action annulée.';
       render();
     };
+    let retried=false;
     check.onclick=()=>{
+      if(phase!=='remove')return;
       if(!order.includes(subject)){
+        retried=true;
         feedback.textContent='Qui fait l’action ? Remets le groupe sujet.';
       }else if(!order.includes(subject+1)){
+        retried=true;
         feedback.textContent='Quel groupe dit ce que fait le sujet ? Remets le groupe avec le verbe.';
       }else if(!order.includes(subject+2)){
+        retried=true;
         feedback.textContent=hint+' Remets le groupe qui répond à cette question.';
       }else if(cc.some(id=>order.includes(id))){
+        retried=true;
         feedback.textContent='La phrase est complète. Peux-tu encore retirer une précision de lieu, de temps ou de cause ?';
       }else{
         phase='move';
@@ -437,16 +463,20 @@ function shrinkPhrase(){
       }
     };
     function move(toStart){
+      if(phase!=='move')return;
       if(selected!==target){
+        retried=true;
         feedback.textContent='Choisis « '+groups[target]+' » dans le bac pour cet essai.';
         return;
       }
       if(toStart===(target<subject)){
+        retried=true;
         feedback.textContent='Le groupe était déjà de ce côté. Essaie de l’autre côté du groupe sujet et du groupe verbal.';
         return;
       }
       order=toStart?[target,...order]:[...order,target];
       phase='done';
+      if(!retried)correct++;
       selected=null;
       task.textContent='Relis la phrase avec le complément déplacé.';
       feedback.classList.add('phrase-success');
@@ -458,10 +488,12 @@ function shrinkPhrase(){
     start.onclick=()=>move(true);
     end.onclick=()=>move(false);
     next.onclick=()=>{
+      if(phase!=='done'||next.disabled)return;next.disabled=true;
       index++;
       if(index<shrinkingSentences.length){
         show(true);
       }else{
+        saveG5(2,correct,shrinkingSentences.length);
         frame('Six phrases transformées !','<p class="feedback phrase-success" role="status">✦ Bravo ! Tu as retiré et déplacé des compléments de lieu, de temps et de cause.</p><div class="actions"><button id="shrink-replay">Rejouer</button><button id="shrink-continue">Étape suivante</button></div>');
         panel.querySelector('#shrink-replay').onclick=()=>openStep(2,true);
         panel.querySelector('#shrink-continue').onclick=()=>openStep(3,true);

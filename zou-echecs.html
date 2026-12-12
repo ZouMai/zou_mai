@@ -107,9 +107,9 @@ function chooseMode(){
   }
   load();
 }
-let step=0,game,selected=null,flipped=false,complete=false,last=[],pendingUndo=null;
+let step=0,game,selected=null,flipped=false,complete=false,last=[],pendingUndo=null,usedHint=false;
 const $=id=>document.getElementById(id),names={k:'roi',q:'dame',r:'tour',b:'fou',n:'cavalier',p:'pion'};
-function load(){reviewing=false; if(pendingUndo){clearTimeout(pendingUndo);pendingUndo=null}game=new Chess(lessons[step].fen);if(mateMode)flipped=game.turn()==='b';selected=null;complete=false;last=[];render();$('status').textContent='À toi de jouer !';$('next').disabled=true}
+function load(){reviewing=false;usedHint=false; if(pendingUndo){clearTimeout(pendingUndo);pendingUndo=null}game=new Chess(lessons[step].fen);if(mateMode)flipped=game.turn()==='b';selected=null;complete=false;last=[];render();$('status').textContent='À toi de jouer !';$('next').disabled=true}
 function render(){const l=lessons[step];
 const prompt='Problème '+(step+1)+' sur '+lessons.length+' · '+(l.fen.split(' ')[1]==='w'?'Les Blancs':'Les Noirs')+' jouent';
 if(mateMode)$('mode-tag').textContent=prompt;
@@ -128,7 +128,7 @@ const moves=selected?game.moves({square:selected,verbose:true}):[];const kingInC
 for(const sq of squares){const piece=game.get(sq),f=sq.charCodeAt(0)-97,r=Number(sq[1]);const btn=document.createElement('button');btn.dataset.square=sq;
 if(mateMode&&!complete&&!reviewing&&piece?.color===game.turn())btn.dataset.movable='';
 btn.type='button';btn.className='square '+((f+r)%2?'dark':'light');if(sq===selected)btn.classList.add('selected');if(piece&&piece.type==='k'&&piece.color===kingInCheck)btn.classList.add('in-check');if(last.includes(sq))btn.classList.add('last');if(moves.some(m=>m.to===sq))btn.classList.add(piece?'capture':'target');btn.setAttribute('aria-label',sq+(piece?' '+(piece.color==='w'?'blanc ':'noir ')+names[piece.type]:' vide'));if(piece){const img=document.createElement('img');img.alt='';img.src='images/echecs-cosy/'+piece.color+piece.type.toUpperCase()+'.svg';btn.append(img)}if((flipped?r===8:r===1)||(flipped?r===1:r===8)){if((flipped?r===8:r===1)){const c=document.createElement('span');c.className='coord file';c.textContent=sq[0];btn.append(c)}}if((flipped?f===7:f===0)){const c=document.createElement('span');c.className='coord';c.textContent=r;btn.append(c)}btn.addEventListener('click',()=>click(sq));root.append(btn)}}
-function click(sq){if(complete||pendingUndo||reviewing)return;const p=game.get(sq);if(selected){const possible=game.moves({square:selected,verbose:true}).find(m=>m.to===sq);if(possible){const from=selected;{const audibleMove=game.move({from,to:sq,promotion:'q'});window.ZouChessSound?.move(audibleMove);}selected=null;last=[from,sq];if(mateMode?game.isCheckmate():(from===lessons[step].from&&sq===lessons[step].to)){complete=true;unlocked=Math.max(unlocked,Math.min(lessons.length-1,step+1));try{localStorage.setItem(savedKey,String(unlocked))}catch{}$('status').textContent=(game.isCheckmate()?'Échec et mat ! ♛ ':game.isCheck()?'Échec au roi ! 🔴 ':'')+['Magnifique ! ⭐','Bien joué, champion ! ♟️','Super coup ! 🎉','Tu progresses ! 🚀'][step%4];if(mateMode)$('status').textContent='Échec et mat ! '+explanations[step];
+function click(sq){if(complete||pendingUndo||reviewing)return;const p=game.get(sq);if(selected){const possible=game.moves({square:selected,verbose:true}).find(m=>m.to===sq);if(possible){const from=selected;{const audibleMove=game.move({from,to:sq,promotion:'q'});window.ZouChessSound?.move(audibleMove);}selected=null;last=[from,sq];if(mateMode?game.isCheckmate():(from===lessons[step].from&&sq===lessons[step].to)){complete=true;if(!usedHint)window.zoumaiTrackResult?.('Échecs Zoum '+(mateMode?'Mat en un':'Découverte')+' '+(step+1),1,1);unlocked=Math.max(unlocked,Math.min(lessons.length-1,step+1));try{localStorage.setItem(savedKey,String(unlocked))}catch{}$('status').textContent=(game.isCheckmate()?'Échec et mat ! ♛ ':game.isCheck()?'Échec au roi ! 🔴 ':'')+['Magnifique ! ⭐','Bien joué, champion ! ♟️','Super coup ! 🎉','Tu progresses ! 🚀'][step%4];if(mateMode)$('status').textContent='Échec et mat ! '+explanations[step];
 $('next').disabled=false}else if(mateMode){
   reviewing=true;
   $('status').textContent=game.isCheck()?'Échec ! Le roi peut encore être défendu. Trouves-tu comment ?':game.isStalemate()?'Pat ! Le roi ne peut plus jouer, mais il n’est pas en échec.':'Le roi adverse n’est pas en échec. Essaie un autre coup.';
@@ -189,7 +189,7 @@ window.addEventListener('pointercancel',finishDrag);
 board.addEventListener('click',event=>{
   if(ignoreClick&&event.detail){event.stopImmediatePropagation();ignoreClick=false;}
 },true);
-$('hint').onclick=()=>$('status').textContent=lessons[step].hint;
+$('hint').onclick=()=>{usedHint=true;$('status').textContent=lessons[step].hint;};
 $('flip').onclick=()=>{flipped=!flipped;render()};
 $('reset').onclick=load;
 $('next').onclick=()=>{if(!complete)return;if(step<lessons.length-1){step++;load()}else{$('status').textContent='Parcours terminé ! Bravo ! 🏆';$('next').disabled=true}};

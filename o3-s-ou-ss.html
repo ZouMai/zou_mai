@@ -42,7 +42,7 @@ function renderWord(raw){const p=raw.split("__");return p[0]+'<span class="blank
 function start(){deck=[...items].sort(()=>Math.random()-.5);i=0;points=0;locked=false;document.getElementById("end").classList.add("hidden");document.getElementById("game").classList.remove("hidden");show()}
 function show(){locked=false;const x=deck[i];word.innerHTML=renderWord(x[0]);counter.textContent=(i+1)+" / "+deck.length;bar.style.width=(i/deck.length*100)+"%";feedback.textContent="";feedback.className="feedback"}
 function answer(v){if(locked)return;locked=true;const x=deck[i];if(v===x[1]){points++;feedback.textContent="✓ Bravo ! "+x[2];feedback.className="feedback ok"}else{feedback.textContent="✗ Regarde bien : "+x[2];feedback.className="feedback no"}setTimeout(()=>{i++;if(i<deck.length)show();else finish()},850)}
-function finish(){bar.style.width="100%";game.classList.add("hidden");end.classList.remove("hidden");score.textContent=points+" / "+deck.length;if(points===deck.length)setTimeout(zoumaiPerfect,250);message.textContent=points===deck.length?"Parfait ! Tu maîtrises S et SS !":points>=16?"Très bien ! Encore un petit entraînement pour être imbattable.":"Rejoue : tu vas vite progresser !"}
+function finish(){window.zoumaiTrackResult?.("O3 S ou SS",points,deck.length,{errors:deck.length-points});bar.style.width="100%";game.classList.add("hidden");end.classList.remove("hidden");score.textContent=points+" / "+deck.length;if(points===deck.length)setTimeout(zoumaiPerfect,250);message.textContent=points===deck.length?"Parfait ! Tu maîtrises S et SS !":points>=16?"Très bien ! Encore un petit entraînement pour être imbattable.":"Rejoue : tu vas vite progresser !"}
 start();
 </script><script>
 function zoumaiPerfect(){

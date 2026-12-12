@@ -13,11 +13,13 @@ create table public.site_events(
  score smallint, max_score smallint, errors smallint, perfect boolean, occurred_at timestamptz);
 create table public.tables_attempts(
  id bigint primary key, account_id uuid, a smallint, correct boolean, played_at timestamptz);
-grant select on public.site_events, public.tables_attempts to service_role;
+create table public.site_arcade_rounds(
+ account_id uuid, match_id uuid, game text, challenge text, result jsonb, played_at timestamptz);
+grant select on public.site_events, public.tables_attempts, public.site_arcade_rounds to service_role;
 `);
 const dir=new URL('../supabase/migrations/', import.meta.url);
-const file=readdirSync(dir).find(n=>n.endsWith('_quest_acquis_v2.sql'));
-await db.exec(readFileSync(new URL(file,dir),'utf8'));
+for(const file of readdirSync(dir).filter(n=>/_quest_(?:acquis_v2|duels_historiques)\.sql$/.test(n)).sort())
+  await db.exec(readFileSync(new URL(file,dir),'utf8'));
 await db.exec('set role service_role');
 assert.deepEqual((await db.query('select public.site_quest_stats(null) as data')).rows[0].data,{byActivity:[],byTable:[],days:0});
 assert.deepEqual((await db.query('select count(*)::int as n from public.site_quest_earned')).rows,[{n:0}]);

@@ -150,7 +150,7 @@ function duel(){
  });
  if(active===4)head.focus({preventScroll:true});
  }
- function advance(){challenge.at++;challenge.locked=false;if(challenge.at===d.challenge.length)challenge.phase='done';draw();}
+ function advance(){const s=challenge;if(s.phase!=='run'||!s.locked)return;s.at++;s.locked=false;if(s.at===d.challenge.length){s.phase='done';window.zoumaiTrackResult?.('Mathématiques M'+num+' Mini-defi',s.score,d.challenge.length,{errors:d.challenge.length-s.score});}draw();}
  function restart(){challenge={phase:'run',at:0,score:0,answers:[],locked:false};draw();}
  draw();return grid(v,p);
 }

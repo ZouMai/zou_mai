@@ -191,6 +191,7 @@ function exercise() {
     <p id="feedback" class="feedback" role="status"></p>
     <button id="next" class="primary" type="button" hidden>${index+1===items.length?'Voir mon bilan':'Défi suivant'}</button>`);
   panel.querySelector('#next').onclick = () => {
+    if (!solved||index>=items.length) return;
     index++;
     if (index===items.length) finish();
     else exercise();
@@ -334,6 +335,8 @@ function riddle(host,[word,definition,example]) {
 function finish() {
   heading('Atelier terminé !');
   const total = lessons[chapter].length;
+  const names = [null,"Mots qui ne changent pas","Positions","Phrases à compléter","Anagrammes","Devinettes"];
+  if(names[chapter]&&total)window.zoumaiTrackResult?.("O10 "+names[chapter],first,total,{errors:total-first});
   const last = chapter===lessons.length-1;
   panel.insertAdjacentHTML('beforeend','<p class="rule">✦ '+total+' défis réussis</p><p>'+first+' sur '+total+' du premier coup.</p><div class="actions"><button id="replay">Rejouer</button><button class="primary" id="continue">'+(last?'Revoir la leçon':'Atelier suivant')+'</button></div>');
   panel.querySelector('#replay').onclick = () => open(chapter,true);

@@ -140,7 +140,9 @@ function update(){
  el("score").textContent=points+" / 100";
 }
 function finish(){
+ if(!el("finish").classList.contains("hidden"))return;
  let successes=[...completed.values()].filter(Boolean).length;
+ if(mode==="challenge")window.zoumaiTrackResult?.("Géo 2 "+(theme==="cities"?"Villes":"Massifs"),successes,items().length,{errors:items().length-successes});
  let points=mode==="challenge"?Math.round(successes*100/items().length):Math.max(0,100-mistakes*3-hints*2);
  let d=el("finish");d.classList.remove("hidden");
  const b=document.createElement("strong");b.textContent=points+" / 100";const p=document.createElement("p");

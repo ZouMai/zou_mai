@@ -576,11 +576,12 @@ function openSyllableGame() {
   const cards = [...shuffle(syllableCards.filter(card => card[2].length === 2)).slice(0, 3),
     ...syllableCards.filter(card => card[2].length === 3)];
   let round = 0;
+  let firstCorrect = 0, revealed = false;
   function render() {
     stop();
     const [word, icon, parts] = cards[round];
     let count = 0;
-    let activeDemo = 0;
+    let activeDemo = 0, verified = false;
     app.innerHTML = `<section class="work paw-game">
       <div class="game-heading"><img src="../images/loup-bleu-original.png" alt=""><div>
       <p id="context"></p><h1>Le jeu des syllabes</h1></div></div>
@@ -650,6 +651,7 @@ function openSyllableGame() {
       }
     }
     actionButton("💡 Voir les syllabes", async () => {
+      if (!verified) revealed = true;
       await showBeats();
       if (!box.isConnected) return;
       add.disabled = true;
@@ -658,6 +660,8 @@ function openSyllableGame() {
       inform(parts.length + " syllabes dans « " + word + " ».", true);
     }, "", tools);
     const check = actionButton("✓ Vérifier", () => {
+      if (!verified && count === parts.length) firstCorrect++;
+      verified = true;
       if (count !== parts.length) {
         inform("Réécoute le mot et pose une patte pour chaque syllabe.", false);
         say(word);
@@ -669,8 +673,12 @@ function openSyllableGame() {
     }, "", tools);
     check.disabled = true;
     const next = actionButton(round + 1 < cards.length ? "▶ Mot suivant" : "★ Terminer", () => {
+      if (!next.isConnected || next.disabled || round >= cards.length) return;
       if (++round < cards.length) render();
-      else finishLesson();
+      else {
+        if (!revealed) window.zoumaiTrackResult?.("Lecture CP Compter les syllabes", firstCorrect, cards.length, {errors:cards.length-firstCorrect});
+        finishLesson();
+      }
     }, "primary", app.querySelector(".actions"));
     next.disabled = true;
     paint();

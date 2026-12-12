@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.96.0';
 
 const Quest = (globalThis as any).ZoumaiQuestCore;
 const appearanceDefaults = { frame: 'default', background: 'default', accent: 'default' };
-const questVersion = 2;
+const questVersion = 3;
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false, autoRefreshToken: false }
 });

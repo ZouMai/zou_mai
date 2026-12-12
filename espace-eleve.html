@@ -208,7 +208,7 @@ main>.top,#loginHeading,#progress{grid-column:1/-1;margin:0}
 </section>
 <button id="logout" type="button">Se déconnecter</button>
 </section></main>
-<script src="espace-eleve-lecons.js"></script><script src="supabase/functions/site-suivi/quest-core.js?v=2"></script><script src="zoumai-quest-wardrobe.js?v=2"></script><script src="zoumai-quest.js?v=2"></script>
+<script src="espace-eleve-lecons.js"></script><script src="supabase/functions/site-suivi/quest-core.js?v=3"></script><script src="zoumai-quest-wardrobe.js?v=2"></script><script src="zoumai-quest.js?v=2"></script>
 <script>
 const API='https://loibjnlffyjrwttvntup.supabase.co/functions/v1/site-suivi', $=s=>document.querySelector(s);let classAccount='',classCode='',roster=[];
 async function request(action,more={}){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...more})});const j=await r.json();if(!r.ok)throw Error(j.error||'Service indisponible');return j}

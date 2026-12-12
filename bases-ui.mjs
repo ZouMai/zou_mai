@@ -116,12 +116,15 @@ function choose(sq){
   selected=mission.game.get(sq)?.color==='w'&&sq!==selected?sq:null;render();
 }
 function play(from,to,promotion){
+  if(mission.done)return;
   const previous=mission.count;
   $('status').textContent=mission.play(from,to,promotion);selected=null;
   if(mission.count>previous){last=[from,to];window.ZouChessSound?.move(mission.playedMove)}
   if(mission.done){
     const k=stage.key+'/'+index;
-    scores.set(k,Math.max(scores.get(k)||0,Math.max(1,3-Math.max(0,mission.count-mission.level.par))));
+    const stars=Math.max(1,3-Math.max(0,mission.count-mission.level.par));
+    scores.set(k,Math.max(scores.get(k)||0,stars));
+    window.zoumaiTrackResult?.('Échecs Dojo '+stage.key+' '+(index+1),stars,3);
     try{localStorage.setItem('zou-bases-stars',JSON.stringify([...scores]))}catch{}
     $('next').hidden=false;
     $('next').textContent=index===stage.levels.length-1?'Étape suivante →':'Problème suivant →';

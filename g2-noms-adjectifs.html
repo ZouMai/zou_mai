@@ -59,7 +59,11 @@ function nClassify(type){
  npending.button.textContent=npending.display+' ✓';$('n-categories').hidden=true;$('n-feedback').hidden=false;
  $('n-feedback').textContent='Oui : '+npending.display+' est un nom '+expected+'.';npending=null;
  if(nfound.size===e.words.length){
-  if(!nmistake)ns++;$('n-score').textContent=ns+' / '+(ni+1)+' phrases entièrement réussies.';
+  if(!nmistake)ns++;if(ni===nouns.length-1){
+   window.zoumaiTrackResult?.('G2 Noms communs et propres',ns,nouns.length,{errors:nouns.length-ns});
+   if(ns===nouns.length)setTimeout(zoumaiPerfect,250);
+  }
+  $('n-score').textContent=ns+' / '+(ni+1)+' phrases entièrement réussies.';
   $('n-help').textContent='Tous les noms sont trouvés !';setTimeout(()=>{ni=(ni+1)%nouns.length;if(ni===0)ns=0;nRender()},1100)
  }else $('n-help').textContent='Bien ! Trouve maintenant un autre nom.'
 }
@@ -73,6 +77,10 @@ function aAnswer(i,b){
  if(ok){ascore++;b.style.background='#c9f2d2';b.style.borderColor='#238636'}else{b.style.background='#ffd6d2';b.style.borderColor='#b42318';[...$('a-choices').children][e.right].style.background='#c9f2d2'}
  $('a-feedback').hidden=false;$('a-feedback').textContent=(ok?'Bravo ! ':'La bonne réponse : '+e.choices[e.right]+'. ')+e.why;
  $('a-score').textContent=ascore+' / '+(ai+1)+' réponses justes.';
+ if(ai===adjectives.length-1){
+  window.zoumaiTrackResult?.('G2 Adjectifs',ascore,adjectives.length,{errors:adjectives.length-ascore});
+  if(ascore===adjectives.length)setTimeout(zoumaiPerfect,250);
+ }
  setTimeout(()=>{ai=(ai+1)%adjectives.length;if(ai===0)ascore=0;aRender()},ok?900:1600)
 }
 for(const mode of ['noms','adj'])$('tab-'+mode).onclick=()=>{for(const m of ['noms','adj']){$(m).hidden=m!==mode;$('tab-'+m).setAttribute('aria-selected',m===mode?'true':'false')}history.replaceState(null,'','#'+mode)};
@@ -86,6 +94,4 @@ function zoumaiPerfect(){
  box.querySelector("button").onclick=()=>box.remove();document.body.appendChild(box);
 }
 </script><script>
-let __perfectShown=false;
-new MutationObserver(()=>{if(__perfectShown)return;const t=document.body.innerText;if(/(?:20\s*\/\s*20|15\s*\/\s*15|10\s*\/\s*10|100\s*%)/.test(t)){__perfectShown=true;setTimeout(zoumaiPerfect,250)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
 </script></body></html>

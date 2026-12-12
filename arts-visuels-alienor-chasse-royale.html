@@ -95,12 +95,13 @@ function element(tag, value, className) {
   return node;
 }
 
-function quiz(root, questions) {
+function quiz(root, questions, activity) {
   let index = 0;
   let points = 0;
   function show(moveFocus = false) {
     root.replaceChildren();
     if (index === questions.length) {
+      window.zoumaiTrackResult?.(activity, points, questions.length, {errors:questions.length - points});
       const result = element("p", points + " bonnes réponses sur " + questions.length + ".", "prompt");
       result.tabIndex = -1;
       const restart = element("button", "Rejouer", "next");
@@ -117,10 +118,11 @@ function quiz(root, questions) {
     feedback.setAttribute("role", "status");
     const next = element("button", index + 1 === questions.length ? "Voir le résultat" : "Question suivante", "next");
     next.hidden = true;
-    next.onclick = () => { index += 1; show(true); };
+    next.onclick = () => { if (next.hidden || !next.isConnected) return; index += 1; show(true); };
     const buttons = labels.map((label, choice) => {
       const button = element("button", label);
       button.onclick = () => {
+        if (button.disabled) return;
         if (choice === correct) points += 1;
         buttons.forEach(option => { option.disabled = true; });
         buttons[correct].classList.add("correct");
@@ -138,8 +140,8 @@ function quiz(root, questions) {
   show();
 }
 
-quiz(document.querySelector("#observation"), observations);
-quiz(document.querySelector("#interpretation"), interpretations);
+quiz(document.querySelector("#observation"), observations, "Art Oeuvres Chasse royale Observation");
+quiz(document.querySelector("#interpretation"), interpretations, "Art Oeuvres Chasse royale Interprétation");
 
 const timeline = document.querySelector("#timeline");
 const dates = [
@@ -150,6 +152,7 @@ const dates = [
 ];
 const order = [2, 0, 3, 1];
 let position = 0;
+const firstWrong = new Set();
 function showTimeline(moveFocus = false) {
   const heading = element("h4", position === dates.length ? "Frise terminée !" : "Quel événement vient maintenant ?", "prompt");
   heading.tabIndex = -1;
@@ -160,17 +163,20 @@ function showTimeline(moveFocus = false) {
   feedback.setAttribute("role", "status");
   if (position === dates.length) {
     const restart = element("button", "Recommencer", "next");
-    restart.onclick = () => { position = 0; showTimeline(true); };
+    restart.onclick = () => { position = 0; firstWrong.clear(); showTimeline(true); };
     choices.append(restart);
   }
   order.filter(index => index >= position).forEach(index => {
     const button = element("button", dates[index][1]);
     button.onclick = () => {
+      if (!button.isConnected) return;
       if (index !== position) {
+        firstWrong.add(position);
         feedback.textContent = "Cet événement vient plus tard. Essaie encore.";
         return;
       }
       position += 1;
+      if (position === dates.length) window.zoumaiTrackResult?.("Art Oeuvres Chasse royale Frise", dates.length - firstWrong.size, dates.length, {errors:firstWrong.size});
       showTimeline(true);
     };
     choices.append(button);
