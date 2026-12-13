@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1a"><title>Laser Zoum · ZouMaï</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1a;--ink:#edf5ff;--muted:#a9bad3;--line:#253857;--cyan:#62ecff;--purple:#c3a6ff;--lime:#c0f99a;--amber:#ffd485}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% 0%,#26365b 0,transparent 45rem),var(--bg);color:var(--ink);font:500 1rem/1.35 system-ui,sans-serif}a{color:inherit}button,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}[hidden]{display:none!important}.frame{max-width:1090px;margin:auto;padding:12px clamp(10px,2.4vw,27px) 25px}.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}.mast a{color:var(--muted);font-size:.84rem;text-decoration:none}.mark{font-size:.7rem;letter-spacing:.21em;color:var(--cyan);font-weight:850}.hero{display:flex;align-items:center;gap:12px;margin:0 0 12px}.hero img{width:clamp(50px,8vw,88px);height:auto;filter:drop-shadow(0 0 15px #48baff7a)}h1{font-size:clamp(2rem,4.4vw,3.8rem);line-height:.98;margin:0;letter-spacing:-.055em;font-weight:950}h1 span{color:var(--cyan);text-shadow:0 0 20px #2faaff78}.tag{margin:6px 0 0;color:var(--muted);font-size:.88rem}.work{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:clamp(12px,2.8vw,32px);align-items:start}.left,.right{min-width:0}.level-line{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;min-height:33px}.chapter{color:var(--cyan);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:850}.step{color:var(--muted);font-size:.83rem;white-space:nowrap}.board{--n:5;aspect-ratio:1;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:2px;background:#0b1528;border:2px solid #536e9a;border-radius:13px;overflow:hidden;padding:0;box-shadow:0 0 24px #754bff3a;isolation:isolate}.cell{display:grid;place-items:center;position:relative;min-width:0;min-height:0;border:0;border-radius:3px;background:radial-gradient(circle at 35% 20%,#1a2a46,#111b2d);margin:0;padding:0;color:var(--ink);font-size:clamp(.65rem,2.7vw,1.35rem)}button.cell{background:radial-gradient(circle at 40% 40%,#293f69,#172841);touch-action:manipulation;box-shadow:inset 0 0 0 1px #425a82}button.cell:hover{box-shadow:inset 0 0 0 2px var(--cyan)}button.cell:focus-visible{z-index:5;outline-offset:-3px}.mirror svg,.split svg{width:79%;height:79%;overflow:visible;filter:drop-shadow(0 0 4px #62ecff65)}.split svg{filter:drop-shadow(0 0 4px #da9cff9d)}.fixed:after{content:'·';position:absolute;bottom:2px;right:5px;color:#b1c6e8;font-size:1.2em}.wall{background:repeating-linear-gradient(135deg,#101726 0 7px,#26344d 7px 8px,#141f31 8px 13px);box-shadow:inset 0 0 0 2px #344763}.source,.target{--c:#66daff;background:radial-gradient(circle,color-mix(in srgb,var(--c) 32%,#101930),#101828 76%);color:var(--c)}.source small{position:absolute;bottom:2px;right:5px;font-size:.57em;font-weight:900;line-height:1}.emitter{display:grid;place-items:center;width:71%;height:71%;border:2px solid var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;font-weight:900;line-height:1}.target .ring{display:grid;place-items:center;width:70%;height:70%;border:2px dashed var(--c);border-radius:50%;font-weight:900}.target.hit .ring{border-style:solid;background:var(--c);color:#08121f;box-shadow:0 0 17px var(--c)}.target.partial .ring{border-style:dotted;color:var(--ink)}.crystal{color:var(--amber);background:#352440}.crystal.hit{background:#ff726c;color:#15101a}.focus{outline:2px solid var(--amber);outline-offset:-3px;z-index:2;animation:pulse 1.15s ease-in-out infinite alternate}.ray{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.ray .spark{stroke-dasharray:11 27;animation:travel .54s linear infinite}@keyframes travel{to{stroke-dashoffset:-38}}@keyframes pulse{to{box-shadow:inset 0 0 13px #ffe6928a}}.controls,.minor{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}.controls{align-items:stretch}.controls button,.minor button,.tip button,select,.map button{border:1px solid #3a4d6f;background:#192640;border-radius:10px;padding:7px 11px;min-height:43px;font-weight:720}.controls .primary,.tip .primary{background:var(--cyan);color:#081520;border-color:transparent;font-weight:900}.controls .primary{flex:1;min-width:107px}.minor button{font-size:.83rem}.status{margin:9px 0 0;color:var(--muted);min-height:2.6em;font-size:.88rem}.status.good{color:var(--lime);font-weight:800}.status.warn{color:var(--amber)}.card{padding:14px;border:1px solid var(--line);border-radius:15px;background:#101b30;margin:0 0 11px}.card h2{margin:0;font-size:1.05rem}.card p{margin:7px 0 0;font-size:.9rem;color:var(--muted)}.track{margin:9px 0 0;height:5px;background:#283651;border-radius:99px;overflow:hidden}.track span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple))}.tip{position:relative;margin:0 0 8px;padding:8px 10px;background:#102842;border:1px solid #73d5ff;border-radius:10px;font-size:.88rem;color:#edfaff}.tip-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.tip b{color:var(--cyan);font-size:.67rem;letter-spacing:.13em;text-transform:uppercase}.tip p{margin:3px 0}.tip button{min-height:35px;font-size:.76rem;padding:4px 8px}.map{margin-top:8px}.map summary,.archive summary{cursor:pointer;color:var(--cyan);font-weight:750}.map .levels{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.map button{padding:5px;min-height:41px}.map button[aria-current]{background:#28516a;border-color:var(--cyan)}.map .done{color:var(--lime)}.archive{font-size:.78rem;color:var(--muted);margin:11px 0 0}.keys{display:flex;flex-wrap:wrap;gap:6px}.key{border:1px solid var(--line);border-radius:99px;padding:3px 7px;color:var(--muted);font-size:.75rem}
+@media(max-width:720px){.work{display:block}.right{margin-top:9px}.hero{margin-bottom:5px}.tag{font-size:.78rem}.frame{max-width:580px}.status{min-height:0}.card{padding:10px}.step{font-size:.73rem}}@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+</style></head>
+<body><main class="frame"><div class="mast"><a href="jeux.html">‹ Tous les jeux</a><span class="mark">ZOUMAÏ · LOGIQUE</span></div>
+<header class="hero"><img src="assets/avatar-zoum.webp" alt="" width="90" height="90"><div><h1>Laser <span>Zoum</span></h1><p class="tag">Prévois le trajet. Oriente les miroirs. Teste ton circuit.</p></div></header>
+<div class="work"><section class="left" aria-label="Circuit"><div class="level-line"><span class="chapter" id="chapter"></span><span class="step" id="step"></span></div>
+<div class="tip" id="tip" hidden><div class="tip-row"><div><b id="tip-title"></b><p id="tip-text"></p></div><div><button id="tip-close" type="button" aria-label="Fermer l’aide">×</button> <button class="primary" id="tip-next" type="button">Suivant</button></div></div></div>
+<div class="board" id="board" aria-label="Grille du circuit"></div>
+<div class="controls"><button id="fire" class="primary" type="button">Tester le circuit ↗</button><button id="next" type="button" class="primary" hidden>Grille suivante →</button><button id="undo" type="button" aria-label="Annuler le dernier changement">↶ Annuler</button><button id="reset" type="button">Rejouer</button></div>
+<p class="status" id="status" role="status"></p></section>
+<aside class="right"><div class="card"><h2 id="goal"></h2><p id="rule"></p><div class="keys" id="legend"></div><div class="minor"><button id="help" type="button">Règle</button><button id="hint" type="button">Un indice</button></div></div>
+<div class="card"><h2 id="progress"></h2><div class="track" aria-hidden="true"><span id="meter"></span></div><details class="map" id="map"><summary>Carte du parcours</summary><div class="levels" id="levels"></div></details><details class="archive" id="archive" hidden><summary>Anciennes réussites</summary><p id="archive-text"></p><p><a href="laser-lab-archives.html">Retrouver l’ancien Laser Lab</a></p></details></div>
+</aside></div></main><script src="site-tracking.js" defer data-zm-student-only></script>
+<script>
+const PACK=__PACK__;
+const D=[[1,0],[0,1],[-1,0],[0,-1]], TURN=[[3,2,1,0],[1,0,3,2]], ARROW=['→','↓','←','↑'], names=['','rouge','vert','jaune'], colours=['','#ff647f','#71f6ac','#ffe46d'];
+const chapters=['Rebonds','Détours','Deux faisceaux','Séparer la lumière','Fusionner les couleurs','Le casse-tête de Zoum'];
+const rules=[
+ ['Allume la cible rouge.','Un miroir change la direction du rayon.'],
+ ['Trouve un détour jusqu’à la cible.','Un mur ou un autre générateur arrête le rayon.'],
+ ['Allume les deux cibles en même temps.','Chaque cible doit recevoir sa couleur, et seulement celle-là.'],
+ ['Allume deux cibles avec un seul faisceau.','Le Y laisse passer une branche tout droit et en renvoie une autre.'],
+ ['Allume la cible jaune.','La cible jaune exige les deux faisceaux : rouge + vert.'],
+ ['Allume toutes les cibles sans toucher le cristal.','Vérifie chaque branche du rayon, même celles qui ne vont pas vers une cible.']
+];
+function run(l,mask){
+ const {n,s,m,w,t}=l, walls=new Set(w), emit=new Set(s.map(v=>v[0])), pieces=new Map(m.map(([at,y,f,o],i)=>[at,[y,f?o:((mask>>i)&1)]])), got={}, tapped=new Set(), seen=new Set(), rays=[];
+ const q=s.map(([at,d,c])=>[at,d,c]); let cursor=0;
+ while(cursor<q.length){
+  const [a,d,c]=q[cursor++], x=a%n+D[d][0],y=Math.floor(a/n)+D[d][1],k=x+y*n;
+  if(x<0||y<0||x>=n||y>=n){rays.push([a,a,d,c,.45]);continue;}
+  if(walls.has(k)||emit.has(k)){rays.push([a,k,d,c,.53]);continue;}
+  const token=k*16+d*4+c;
+  if(seen.has(token))continue;
+  seen.add(token);rays.push([a,k,d,c,1]);if(l.danger.includes(k))tapped.add(k);
+  if(Object.hasOwn(t,k)){got[k]=(got[k]||0)|c;continue;}
+  if(pieces.has(k)){const [two,o]=pieces.get(k); if(two)q.push([k,d,c]);q.push([k,TURN[o][d],c]);}
+  else q.push([k,d,c]);
+ }
+ const hits=Object.keys(t).filter(k=>t[k]===got[k]);return {got,tapped,rays,hits,ok:!tapped.size&&hits.length===Object.keys(t).length};
+}
+const $=id=>document.getElementById(id);
+function stash(k){try{const v=JSON.parse(localStorage.getItem(k)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}}
+const SAVE='zoumai-laser-zoum-v1', old=stash('zoumai-laserlab-v2'), saved=stash(SAVE);
+let i=0,l,mask,moves=[],snapshot=null,won=false,tries=0,usedHint=false,guidance=null,hintTarget=-1;
+function put(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
+const count=()=>PACK.filter(x=>saved[x.id]>0).length;
+const frontier=()=>{const v=PACK.findIndex(x=>!saved[x.id]);return v<0?PACK.length-1:v;};
+const pos=(at)=>'ligne '+(Math.floor(at/l.n)+1)+', colonne '+(at%l.n+1);
+const status=(s,k='')=>{$('status').textContent=s;$('status').className='status '+k;};
+function tutorial(){
+ const s=l.s.map(v=>v[0]),t=Object.keys(l.t).map(Number),m=l.m.filter(x=>!x[2]).map(v=>v[0]),y=l.m.filter(x=>x[1]).map(v=>v[0]);
+ const short=[
+  [['La flèche indique d’où part le rayon. Repère aussi la cible.',[...s,...t]],['Touche un miroir pour l’incliner dans l’autre sens.',[m[0]],'turn'],['Imagine le trajet complet, puis teste. Tu pourras corriger après.',t]],
+  [['Les murs rayés bloquent le faisceau. Cherche un autre trajet.',l.w],['Un seul détour peut demander plusieurs rebonds. Pars de la cible si tu bloques.',t]],
+  [['Il y a deux sources. Repère la flèche et la couleur de chacune.',s],['Les deux cibles doivent s’allumer au même essai. Commence par un rayon, puis vérifie l’autre.',t]],
+  [['Le miroir en Y envoie deux branches : une tout droit, une qui rebondit.',y],['Touche le Y pour changer le sens du rebond.',y,'ys'],['Suis les deux branches avant de tester.',t]],
+  [['Rouge + vert donnent de la lumière jaune sur une même cible.',s],['La cible jaune doit recevoir les deux rayons au même essai.',t]],
+  [[l.danger.length?'Ce cristal doit rester dans le noir, même quand les cibles sont allumées.':'Ici, combine le Y et la fusion : suis les deux branches et les deux couleurs.',l.danger.length?l.danger:y],['Teste d’abord ton idée sur le trajet le plus contraint.',t]]
+ ];
+ guidance={steps:short[l.chapter],at:0}; drawTip();draw();
+}
+function drawTip(){
+ const step=guidance?.steps[guidance.at];$('tip').hidden=!step;if(!step)return;
+ $('tip-title').textContent='Repère '+(guidance.at+1)+' / '+guidance.steps.length;
+ $('tip-text').textContent=step[0];
+ $('tip-next').textContent=guidance.at===guidance.steps.length-1?'À toi':'Suivant';
+}
+function tipStep(){if(!guidance)return;if(++guidance.at===guidance.steps.length)guidance=null;drawTip();draw();}
+function load(n,{intro=true}={}){
+ i=n;l=PACK[i];mask=l.start;moves=[];snapshot=null;won=false;tries=0;usedHint=false;guidance=null;hintTarget=-1;
+ $('chapter').textContent=chapters[l.chapter];$('step').textContent=(i+1)+' / '+PACK.length;
+ $('goal').textContent=l.chapter===5&&!l.danger.length?'Allume les deux cibles.':rules[l.chapter][0];
+ $('rule').textContent=l.chapter===5&&!l.danger.length?'Combine le miroir en Y et les couleurs.':rules[l.chapter][1];
+ const coloursHint=l.chapter>=4?['R · rouge','V · vert','J · rouge + vert']:l.chapter>=2?['R · rouge','V · vert']:[];
+ $('legend').replaceChildren();for(const k of coloursHint){const span=document.createElement('span');span.className='key';span.textContent=k;$('legend').append(span);}
+ drawTip();draw();mapUI();status('Oriente les miroirs, puis teste le circuit.');
+ if(intro&&(i%6===0||i===33)&&!saved[l.id])tutorial();
+}
+function cellSvg(split,o){
+ const diag=o?'M18 18L82 82':'M18 82L82 18';
+ if(!split)return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+diag+'" stroke="#061125" stroke-width="23" stroke-linecap="round"/><path d="'+diag+'" stroke="#bce9ff" stroke-width="12" stroke-linecap="round"/></svg>';
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><g '+(o?'transform="translate(0 100) scale(1 -1)"':'')+'><path d="M17 53H83M50 53L77 22" fill="none" stroke="#f2bcff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="51" r="7" fill="#fff"/></g></svg>';
+}
+function draw(restore=null){
+ const b=$('board'), frag=document.createDocumentFragment(), focus=guidance?.steps[guidance.at][1]||[], m=new Map(l.m.map((v,j)=>[v[0],[...v,j]])), sources=new Map(l.s.map(v=>[v[0],v]));
+ for(let k=0;k<l.n*l.n;k++){
+  const p=m.get(k), src=sources.get(k), t=l.t[k], a=document.createElement(p&&!p[2]?'button':'div');
+  a.className='cell';a.dataset.at=k;
+  if(p){
+   const [,split,fixed,sol,j]=p,orientation=fixed?sol:(mask>>j)&1;
+   a.classList.add(split?'split':'mirror');if(fixed)a.classList.add('fixed');
+   a.innerHTML=cellSvg(split,orientation);
+   a.setAttribute('aria-label',(split?'Miroir en Y':'Miroir')+(fixed?' fixe':'')+' '+(orientation?'oblique descendante':'oblique montante')+', '+pos(k));
+   if(!fixed){a.type='button';a.onclick=()=>turn(j,k,split);}
+  }else if(src||t){
+   const c=src?src[2]:t;const view=document.createElement('span');a.classList.add(src?'source':'target');a.style.setProperty('--c',colours[c]);view.className=src?'emitter':'ring';
+   view.textContent=src?ARROW[src[1]]:snapshot?.hits.includes(String(k))?'✓':(['','R','V','J'][c]);
+   if(snapshot?.hits.includes(String(k)))a.classList.add('hit');else if(t&&snapshot?.got[k])a.classList.add('partial');
+   a.setAttribute('aria-label',(src?'Générateur ':'Cible ')+names[c]);a.append(view);if(src){const id=document.createElement('small');id.textContent=c===1?'R':'V';a.append(id);}
+  }else if(l.w.includes(k)){a.classList.add('wall');a.setAttribute('aria-label','Mur');}
+  else if(l.danger.includes(k)){a.classList.add('crystal');a.textContent='◆';a.setAttribute('aria-label','Cristal à ne pas éclairer');if(snapshot?.tapped.has(k))a.classList.add('hit');}
+  if(focus.includes(k)||hintTarget===k)a.classList.add('focus');
+  frag.append(a);
+ }
+ b.style.setProperty('--n',l.n);b.replaceChildren(frag);if(snapshot)drawRays(b,snapshot.rays);
+ if(restore!=null)b.querySelector('button[data-at="'+restore+'"]')?.focus({preventScroll:true});
+ $('undo').disabled=!moves.length||won;$('fire').hidden=won;$('next').hidden=!won||i===PACK.length-1;$('hint').disabled=won;
+}
+function drawRays(b,rays){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),s=l.n*100,gap=2,w=b.clientWidth,real=(w-(l.n-1)*gap)/l.n,to=(x)=>(x*(real+gap)+real/2)*s/w;
+ svg.setAttribute('viewBox','0 0 '+s+' '+s);svg.setAttribute('class','ray');svg.setAttribute('aria-hidden','true');
+ for(const [a,k,d,c,f] of rays){
+  const x=to(a%l.n),y=to(Math.floor(a/l.n)),dx=D[d][0]*100*f,dy=D[d][1]*100*f;
+  for(const [width,op,ink,cls] of [[22,.18,colours[c],''],[6,.95,colours[c],''],[2,.95,'#fff','spark']]){
+   const line=document.createElementNS(ns,'line');for(const [key,val] of Object.entries({x1:x,y1:y,x2:x+dx,y2:y+dy,stroke:ink,'stroke-width':width,opacity:op,'stroke-linecap':'round',class:cls}))line.setAttribute(key,val);svg.append(line);
+  }
+ }b.append(svg);
+}
+function turn(j,k,split){
+ if(won)return;
+ moves.push(mask);mask^=1<<j;snapshot=null;hintTarget=-1;
+ const action=guidance?.steps[guidance.at][2];if(action==='turn'||action==='ys'&&split)tipStep();
+ draw(k);status('Circuit modifié. Prêt à tester.');
+}
+function mapUI(){
+ const done=count();$('progress').textContent=done+' / '+PACK.length+' grilles résolues';$('meter').style.width=100*done/PACK.length+'%';const wrap=$('levels');wrap.replaceChildren();
+ PACK.forEach((v,j)=>{const a=document.createElement('button');a.type='button';a.textContent=saved[v.id]?'✓ '+(j+1):j+1;a.disabled=j>frontier()&&j!==i&&!saved[v.id];if(saved[v.id])a.className='done';if(j===i)a.setAttribute('aria-current','step');a.title=chapters[v.chapter];a.onclick=()=>{load(j);$('map').open=false;$('chapter').scrollIntoView({block:'nearest'});};wrap.append(a);});
+}
+$('fire').onclick=()=>{
+ if(won)return;tries++;snapshot=run(l,mask);guidance=null;hintTarget=-1;drawTip();
+ if(snapshot.ok){
+  won=true;const first=!saved[l.id],stars=usedHint?1:tries===1?3:2;
+  saved[l.id]=Math.max(saved[l.id]||0,stars);const kept=put(SAVE,saved);
+  status((i===PACK.length-1?'Parcours terminé !':'Circuit réussi !')+' '+('★'.repeat(stars))+(kept?'':' · Progression non enregistrée sur cet appareil.'),'good');mapUI();
+  if(first) Promise.resolve(window.zoumaiTrackResult?.('Laser Lab',1,1)).catch(()=>{});
+ }else{
+  const c=snapshot.hits.length,t=Object.keys(l.t).length;
+  status(snapshot.tapped.size?'Un rayon touche le cristal. Observe la branche à détourner.':c+'/'+t+' '+(t===1?'cible allumée':'cibles allumées')+'. Observe le trajet et change un miroir.','warn');
+ }
+ draw();if(won&&!$('next').hidden)$('next').focus({preventScroll:true});
+};
+$('undo').onclick=()=>{if(moves.length&&!won){mask=moves.pop();snapshot=null;hintTarget=-1;draw();status('Dernier changement annulé.');}};
+$('reset').onclick=()=>load(i,{intro:false});$('next').onclick=()=>{if(won&&i+1<PACK.length)load(i+1);};$('help').onclick=tutorial;$('tip-next').onclick=tipStep;$('tip-close').onclick=()=>{guidance=null;drawTip();draw();};
+$('hint').onclick=()=>{if(won)return;if(!usedHint){usedHint=true;status('Remonte depuis une cible : d’où le rayon peut-il y entrer ?','warn');return;}const j=l.m.findIndex((p,j)=>!p[2]&&((mask^l.sol)&(1<<j)));if(j>=0){hintTarget=l.m[j][0];draw();status('Observe le miroir entouré : '+pos(hintTarget)+'.','warn');}};
+const prev=Object.values(old).filter(v=>Number(v)>0).length;if(prev){$('archive').hidden=false;$('archive-text').textContent=prev+' grille(s) déjà réussie(s) dans Laser Lab. Elles restent enregistrées sur cet appareil. Le nouveau parcours a sa propre progression.';}
+const resize=new ResizeObserver(()=>{if(snapshot){$('board').querySelector('.ray')?.remove();drawRays($('board'),snapshot.rays);}});resize.observe($('board'));
+load(frontier());
+</script></body></html>
