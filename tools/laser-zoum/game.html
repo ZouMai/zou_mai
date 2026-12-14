@@ -2,29 +2,70 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1a"><title>Laser Zoum · ZouMaï</title>
 <style>
 :root{color-scheme:dark;--bg:#080d1a;--ink:#edf5ff;--muted:#a9bad3;--line:#253857;--cyan:#62ecff;--purple:#c3a6ff;--lime:#c0f99a;--amber:#ffd485}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% 0%,#26365b 0,transparent 45rem),var(--bg);color:var(--ink);font:500 1rem/1.35 system-ui,sans-serif}a{color:inherit}button,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}[hidden]{display:none!important}.frame{max-width:1090px;margin:auto;padding:12px clamp(10px,2.4vw,27px) 25px}.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}.mast a{color:var(--muted);font-size:.84rem;text-decoration:none}.mark{font-size:.7rem;letter-spacing:.21em;color:var(--cyan);font-weight:850}.hero{display:flex;align-items:center;gap:12px;margin:0 0 12px}.hero img{width:clamp(50px,8vw,88px);height:auto;filter:drop-shadow(0 0 15px #48baff7a)}h1{font-size:clamp(2rem,4.4vw,3.8rem);line-height:.98;margin:0;letter-spacing:-.055em;font-weight:950}h1 span{color:var(--cyan);text-shadow:0 0 20px #2faaff78}.tag{margin:6px 0 0;color:var(--muted);font-size:.88rem}.work{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:clamp(12px,2.8vw,32px);align-items:start}.left,.right{min-width:0}.level-line{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;min-height:33px}.chapter{color:var(--cyan);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:850}.step{color:var(--muted);font-size:.83rem;white-space:nowrap}.board{--n:5;aspect-ratio:1;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:2px;background:#0b1528;border:2px solid #536e9a;border-radius:13px;overflow:hidden;padding:0;box-shadow:0 0 24px #754bff3a;isolation:isolate}.cell{display:grid;place-items:center;position:relative;min-width:0;min-height:0;border:0;border-radius:3px;background:radial-gradient(circle at 35% 20%,#1a2a46,#111b2d);margin:0;padding:0;color:var(--ink);font-size:clamp(.65rem,2.7vw,1.35rem)}button.cell{background:radial-gradient(circle at 40% 40%,#293f69,#172841);touch-action:manipulation;box-shadow:inset 0 0 0 1px #425a82}button.cell:hover{box-shadow:inset 0 0 0 2px var(--cyan)}button.cell:focus-visible{z-index:5;outline-offset:-3px}.mirror svg,.split svg{width:79%;height:79%;overflow:visible;filter:drop-shadow(0 0 4px #62ecff65)}.split svg{filter:drop-shadow(0 0 4px #da9cff9d)}.fixed:after{content:'·';position:absolute;bottom:2px;right:5px;color:#b1c6e8;font-size:1.2em}.wall{background:repeating-linear-gradient(135deg,#101726 0 7px,#26344d 7px 8px,#141f31 8px 13px);box-shadow:inset 0 0 0 2px #344763}.source,.target{--c:#66daff;background:radial-gradient(circle,color-mix(in srgb,var(--c) 32%,#101930),#101828 76%);color:var(--c)}.source small{position:absolute;bottom:2px;right:5px;font-size:.57em;font-weight:900;line-height:1}.emitter{display:grid;place-items:center;width:71%;height:71%;border:2px solid var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;font-weight:900;line-height:1}.target .ring{display:grid;place-items:center;width:70%;height:70%;border:2px dashed var(--c);border-radius:50%;font-weight:900}.target.hit .ring{border-style:solid;background:var(--c);color:#08121f;box-shadow:0 0 17px var(--c)}.target.partial .ring{border-style:dotted;color:var(--ink)}.crystal{color:var(--amber);background:#352440}.crystal.hit{background:#ff726c;color:#15101a}.focus{outline:2px solid var(--amber);outline-offset:-3px;z-index:2;animation:pulse 1.15s ease-in-out infinite alternate}.ray{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.ray .spark{stroke-dasharray:11 27;animation:travel .54s linear infinite}@keyframes travel{to{stroke-dashoffset:-38}}@keyframes pulse{to{box-shadow:inset 0 0 13px #ffe6928a}}.controls,.minor{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}.controls{align-items:stretch}.controls button,.minor button,.tip button,select,.map button{border:1px solid #3a4d6f;background:#192640;border-radius:10px;padding:7px 11px;min-height:43px;font-weight:720}.controls .primary,.tip .primary{background:var(--cyan);color:#081520;border-color:transparent;font-weight:900}.controls .primary{flex:1;min-width:107px}.minor button{font-size:.83rem}.status{margin:9px 0 0;color:var(--muted);min-height:2.6em;font-size:.88rem}.status.good{color:var(--lime);font-weight:800}.status.warn{color:var(--amber)}.card{padding:14px;border:1px solid var(--line);border-radius:15px;background:#101b30;margin:0 0 11px}.card h2{margin:0;font-size:1.05rem}.card p{margin:7px 0 0;font-size:.9rem;color:var(--muted)}.track{margin:9px 0 0;height:5px;background:#283651;border-radius:99px;overflow:hidden}.track span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple))}.tip{position:relative;margin:0 0 8px;padding:8px 10px;background:#102842;border:1px solid #73d5ff;border-radius:10px;font-size:.88rem;color:#edfaff}.tip-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.tip b{color:var(--cyan);font-size:.67rem;letter-spacing:.13em;text-transform:uppercase}.tip p{margin:3px 0}.tip button{min-height:35px;font-size:.76rem;padding:4px 8px}.map{margin-top:8px}.map summary,.archive summary{cursor:pointer;color:var(--cyan);font-weight:750}.map .levels{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.map button{padding:5px;min-height:41px}.map button[aria-current]{background:#28516a;border-color:var(--cyan)}.map .done{color:var(--lime)}.archive{font-size:.78rem;color:var(--muted);margin:11px 0 0}.keys{display:flex;flex-wrap:wrap;gap:6px}.key{border:1px solid var(--line);border-radius:99px;padding:3px 7px;color:var(--muted);font-size:.75rem}
-@media(max-width:720px){.work{display:block}.right{margin-top:9px}.hero{margin-bottom:5px}.tag{font-size:.78rem}.frame{max-width:580px}.status{min-height:0}.card{padding:10px}.step{font-size:.73rem}}@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
-</style></head>
-<body><main class="frame"><div class="mast"><a href="jeux.html">‹ Tous les jeux</a><span class="mark">ZOUMAÏ · LOGIQUE</span></div>
-<header class="hero"><img src="assets/avatar-zoum.webp" alt="" width="90" height="90"><div><h1>Laser <span>Zoum</span></h1><p class="tag">Prévois le trajet. Oriente les miroirs. Teste ton circuit.</p></div></header>
+@media(max-width:720px),(max-width:950px) and (orientation:portrait){.work{display:block}.right{margin-top:9px}.hero{margin-bottom:5px}.tag{font-size:.78rem}.frame{max-width:580px}.status{min-height:0}.card{padding:10px}.step{font-size:.73rem}}@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+</style><style>
+body{background:radial-gradient(ellipse at 18% 0%,#142c48,transparent 58%),radial-gradient(ellipse at 99% 75%,#211943,transparent 55%),#060b18;min-height:100svh}
+.frame{max-width:1060px;padding-top:8px}
+.mast{margin:0 auto 12px;border-bottom:1px solid #ffffff20;padding-bottom:8px}
+.mast a,.mast button,.minor button,#choose,dialog button{background:#121f37;border:1px solid #354763;padding:9px 13px;color:#e3efff;border-radius:12px;font-weight:700;font-size:.88rem}
+.hero{margin:0;gap:8px}.hero img{width:48px}h1{font-size:1.9rem;font-style:italic;letter-spacing:-.06em}
+.work{grid-template-columns:minmax(0,min(630px,100svh - 194px)) minmax(290px,340px);justify-content:center;gap:26px}
+.level-line{margin-bottom:6px}.step{color:#d2eaff}.chapter{font-size:.87rem}
+.board{container-type:inline-size;border:1px solid #4e829d;border-radius:17px;background:#07101f;box-shadow:0 0 0 5px #0e1e32,0 0 38px #20c9ff1a}
+.cell{border-radius:8%;background:radial-gradient(circle,#31435a 1.4px,transparent 2px),linear-gradient(145deg,#17263b,#101c30);font-size:calc(40cqw / var(--n))}
+button.cell{background:linear-gradient(145deg,#295075,#152943);box-shadow:inset 0 0 0 1px #5f96c0,inset 0 -4px 0 #07192c}
+button.cell.split{background:linear-gradient(140deg,#683d8b,#2c1e49);box-shadow:inset 0 0 0 1px #cd8ffc,inset 0 -4px #261338}
+.fixed:after{content:'×';color:#ffcb83;font-size:.55em}.fixed svg{opacity:.68}
+.source small{font-size:.39em;bottom:5%;right:5%}
+.emitter,.ring{position:relative;z-index:5;background:#0e1929}
+.emitter{border-radius:25%;width:66%;height:66%;font-size:1.18em}
+.emitter svg{width:86%;height:86%}
+.target .ring{border:3px solid currentColor;width:60%;height:60%;box-shadow:0 0 0 4px #081122,0 0 0 5px var(--c),0 0 18px var(--c);font-size:.74em}
+.wall{background:repeating-linear-gradient(135deg,#40526a 0 7px,#243449 7px 14px);border:4px solid #53667c;box-shadow:inset 0 0 0 2px #172437}
+.link{position:absolute;top:3%;left:3%;font:bold .48em system-ui;color:#100d23;border-radius:5px;padding:1px 3px;background:#ffda76;z-index:6}
+.link.child{background:#e8eaff}.focus{outline:3px solid #ffe280;outline-offset:-4px}
+.controls{margin-top:14px}.controls .primary,.tip .primary{background:linear-gradient(110deg,#5cf5ed,#69caff);box-shadow:0 4px 17px #5be4ff28}
+.controls button{border-radius:13px;min-height:46px}.status{text-align:center;font-size:.95rem;margin:7px 0}
+.card{background:linear-gradient(150deg,#192b46cc,#10192cdd);border-color:#344766;border-radius:20px;padding:18px;margin-bottom:14px}
+.card h2{font-size:1.15rem}.card p{line-height:1.5;color:#c1d0e5}
+.overline,.tip b{color:#78f3eb;font-size:.71rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.minor button{flex:1}.keys:not(:empty){margin-top:10px}.key{color:white}
+.tip{border-color:#8f7dee;background:#29214c;border-radius:16px;padding:14px}.tip p{font-size:1rem;margin:5px 0}.tip-row{display:block}.tip-row>div+div{display:flex;justify-content:space-between}
+.track{height:8px;margin:12px 0}#choose{width:100%;color:var(--cyan)}
+dialog{background:#0d192e;color:white;border:1px solid #627298;border-radius:20px;width:min(420px,96vw);padding:16px;max-height:90svh}
+dialog::backdrop{background:#030818cd;backdrop-filter:blur(6px)}
+dialog h2{margin:0;font-size:1.2rem}.levels strong{grid-column:1/-1;color:#b9c9e6;font-size:.84rem;margin-top:8px}
+.map button{display:grid;place-content:center;padding:2px}.map button small{color:#ffdb75;font-size:.58rem}
+#stats{display:flex;justify-content:space-between;margin:14px 0 0;color:#9beaff;font-weight:700;font-size:.87rem}
+@media(max-width:720px),(max-width:950px) and (orientation:portrait){
+.frame{max-width:680px;padding:6px 12px}.mast{margin-bottom:3px}.hero img{width:35px}h1{font-size:1.25rem}.mast a,.mast button{font-size:.78rem;padding:8px}.work{display:flex;flex-direction:column;gap:0}.left,.right,.card{display:contents}
+.level-line,.controls,.board,.tip,.minor,.status,#stats,.track,#choose,.archive{width:100%}
+.level-line{order:1}.chapter{font-size:.71rem}#goal{order:2;font-size:1rem;margin:0 0 10px}.tip{order:3;padding:8px;margin:0 0 9px}.tip p{font-size:.86rem}.board{order:4;max-width:min(100%,max(300px,100svh - 300px));align-self:center}.controls{order:5}.controls button{font-size:.83rem;padding:6px 9px}.status{order:6;min-height:2.5em;font-size:.85rem}.minor{order:7;margin:0}#stats{order:8}#rule,.keys{order:9;font-size:.84rem}#progress{order:10;font-size:.92rem;margin-top:14px}.track{order:11}#choose,.archive{order:12}.overline{display:none}
+}
+</style>
+</head>
+<body><main class="frame"><div class="mast"><a href="jeux.html">‹ Jeux</a>
+<header class="hero"><img src="assets/avatar-zoum.webp" alt=""><h1>Laser <span>Zoum</span></h1></header>
+<button id="menu">▦ Grilles</button></div>
 <div class="work"><section class="left" aria-label="Circuit"><div class="level-line"><span class="chapter" id="chapter"></span><span class="step" id="step"></span></div>
-<div class="tip" id="tip" hidden><div class="tip-row"><div><b id="tip-title"></b><p id="tip-text"></p></div><div><button id="tip-close" type="button" aria-label="Fermer l’aide">×</button> <button class="primary" id="tip-next" type="button">Suivant</button></div></div></div>
 <div class="board" id="board" aria-label="Grille du circuit"></div>
-<div class="controls"><button id="fire" class="primary" type="button">Tester le circuit ↗</button><button id="next" type="button" class="primary" hidden>Grille suivante →</button><button id="undo" type="button" aria-label="Annuler le dernier changement">↶ Annuler</button><button id="reset" type="button">Rejouer</button></div>
+<div class="controls"><button id="fire" class="primary" type="button">Tester</button><button id="next" type="button" class="primary" hidden>Grille suivante →</button><button id="undo" type="button" aria-label="Annuler le dernier changement">↶ Annuler</button><button id="reset" type="button">Rejouer</button></div>
 <p class="status" id="status" role="status"></p></section>
-<aside class="right"><div class="card"><h2 id="goal"></h2><p id="rule"></p><div class="keys" id="legend"></div><div class="minor"><button id="help" type="button">Règle</button><button id="hint" type="button">Un indice</button></div></div>
-<div class="card"><h2 id="progress"></h2><div class="track" aria-hidden="true"><span id="meter"></span></div><details class="map" id="map"><summary>Carte du parcours</summary><div class="levels" id="levels"></div></details><details class="archive" id="archive" hidden><summary>Anciennes réussites</summary><p id="archive-text"></p><p><a href="laser-lab-archives.html">Retrouver l’ancien Laser Lab</a></p></details></div>
+<aside class="right"><div class="card"><div class="overline">Ta mission</div><h2 id="goal"></h2><p id="rule"></p><div class="keys" id="legend"></div><div id="stats"></div><div class="minor"><button id="help" type="button">Guide</button><button id="hint" type="button">Un indice</button></div></div><div class="tip" id="tip" hidden><div class="tip-row"><div><b id="tip-title"></b><p id="tip-text"></p></div><div><button id="tip-close" type="button" aria-label="Fermer l’aide">×</button> <button class="primary" id="tip-next" type="button">Suivant</button></div></div></div>
+<div class="card"><h2 id="progress"></h2><div class="track" aria-hidden="true"><span id="meter"></span></div><button id="choose">Choisir une grille →</button><dialog class="map" id="map"><div class="tip-row"><h2>Les circuits</h2><button id="closeMap" aria-label="Fermer">×</button></div><div class="levels" id="levels"></div></dialog><details class="archive" id="archive" hidden><summary>Anciennes réussites</summary><p id="archive-text"></p><p><a href="laser-lab-archives.html">Retrouver l’ancien Laser Lab</a></p></details></div>
 </aside></div></main><script src="site-tracking.js" defer data-zm-student-only></script>
 <script>
 const PACK=__PACK__;
 const D=[[1,0],[0,1],[-1,0],[0,-1]], TURN=[[3,2,1,0],[1,0,3,2]], ARROW=['→','↓','←','↑'], names=['','rouge','vert','jaune'], colours=['','#ff647f','#71f6ac','#ffe46d'];
-const chapters=['Rebonds','Détours','Deux faisceaux','Séparer la lumière','Fusionner les couleurs','Le casse-tête de Zoum'];
+const chapters=['Rebonds','Détours','Deux faisceaux','Séparer la lumière','Fusionner les couleurs','Le casse-tête de Zoum','Miroirs liés'];
 const rules=[
  ['Allume la cible rouge.','Un miroir change la direction du rayon.'],
  ['Trouve un détour jusqu’à la cible.','Un mur ou un autre générateur arrête le rayon.'],
  ['Allume les deux cibles en même temps.','Chaque cible doit recevoir sa couleur, et seulement celle-là.'],
  ['Allume deux cibles avec un seul faisceau.','Le Y laisse passer une branche tout droit et en renvoie une autre.'],
  ['Allume la cible jaune.','La cible jaune exige les deux faisceaux : rouge + vert.'],
- ['Allume toutes les cibles sans toucher le cristal.','Vérifie chaque branche du rayon, même celles qui ne vont pas vers une cible.']
+ ['Allume toutes les cibles sans toucher le cristal.','Vérifie chaque branche du rayon, même celles qui ne vont pas vers une cible.'],
+ ['Allume les deux cibles avec les miroirs liés.','Touche A→ pour faire pivoter les deux A. Touche A pour le faire pivoter seul. La règle vaut pour chaque paire.']
 ];
 function run(l,mask){
  const {n,s,m,w,t}=l, walls=new Set(w), emit=new Set(s.map(v=>v[0])), pieces=new Map(m.map(([at,y,f,o],i)=>[at,[y,f?o:((mask>>i)&1)]])), got={}, tapped=new Set(), seen=new Set(), rays=[];
@@ -59,7 +100,8 @@ function tutorial(){
   [['Il y a deux sources. Repère la flèche et la couleur de chacune.',s],['Les deux cibles doivent s’allumer au même essai. Commence par un rayon, puis vérifie l’autre.',t]],
   [['Le miroir en Y envoie deux branches : une tout droit, une qui rebondit.',y],['Touche le Y pour changer le sens du rebond.',y,'ys'],['Suis les deux branches avant de tester.',t]],
   [['Rouge + vert donnent de la lumière jaune sur une même cible.',s],['La cible jaune doit recevoir les deux rayons au même essai.',t]],
-  [[l.danger.length?'Ce cristal doit rester dans le noir, même quand les cibles sont allumées.':'Ici, combine le Y et la fusion : suis les deux branches et les deux couleurs.',l.danger.length?l.danger:y],['Teste d’abord ton idée sur le trajet le plus contraint.',t]]
+  [[l.danger.length?'Ce cristal doit rester dans le noir, même quand les cibles sont allumées.':'Ici, combine le Y et la fusion : suis les deux branches et les deux couleurs.',l.danger.length?l.danger:y],['Teste d’abord ton idée sur le trajet le plus contraint.',t]],
+  [['Touche le miroir marqué A→. Les deux miroirs A pivotent ensemble.',(l.links||[]).slice(0,1).flat().map(j=>l.m[j][0]),'pair'],['Touche A sans flèche pour le faire tourner seul. Règle les flèches en premier.',(l.links||[]).slice(0,1).flat().map(j=>l.m[j][0])],['Réunis rouge et vert sur J. Une branche rouge doit aussi atteindre R.',t]]
  ];
  guidance={steps:short[l.chapter],at:0}; drawTip();draw();
 }
@@ -75,7 +117,8 @@ function load(n,{intro=true}={}){
  $('chapter').textContent=chapters[l.chapter];$('step').textContent=(i+1)+' / '+PACK.length;
  $('goal').textContent=l.chapter===5&&!l.danger.length?'Allume les deux cibles.':rules[l.chapter][0];
  $('rule').textContent=l.chapter===5&&!l.danger.length?'Combine le miroir en Y et les couleurs.':rules[l.chapter][1];
- const coloursHint=l.chapter>=4?['R · rouge','V · vert','J · rouge + vert']:l.chapter>=2?['R · rouge','V · vert']:[];
+ const coloursHint=l.chapter>=4?['R · rouge','V · vert','J · rouge + vert']:l.chapter===2?['R · rouge','V · vert']:[];
+ if(l.m.some(p=>p[2]))coloursHint.push('× miroir fixe');
  $('legend').replaceChildren();for(const k of coloursHint){const span=document.createElement('span');span.className='key';span.textContent=k;$('legend').append(span);}
  drawTip();draw();mapUI();status('Oriente les miroirs, puis teste le circuit.');
  if(intro&&(i%6===0||i===33)&&!saved[l.id])tutorial();
@@ -83,7 +126,7 @@ function load(n,{intro=true}={}){
 function cellSvg(split,o){
  const diag=o?'M18 18L82 82':'M18 82L82 18';
  if(!split)return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+diag+'" stroke="#061125" stroke-width="23" stroke-linecap="round"/><path d="'+diag+'" stroke="#bce9ff" stroke-width="12" stroke-linecap="round"/></svg>';
- return '<svg viewBox="0 0 100 100" aria-hidden="true"><g '+(o?'transform="translate(0 100) scale(1 -1)"':'')+'><path d="M17 53H83M50 53L77 22" fill="none" stroke="#f2bcff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="51" r="7" fill="#fff"/></g></svg>';
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><g '+(o?'transform="translate(0 100) scale(1 -1)"':'')+'><path d="M12 50H88M50 50L80 15" fill="none" stroke="#f2bcff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="51" r="7" fill="#fff"/></g></svg>';
 }
 function draw(restore=null){
  const b=$('board'), frag=document.createDocumentFragment(), focus=guidance?.steps[guidance.at][1]||[], m=new Map(l.m.map((v,j)=>[v[0],[...v,j]])), sources=new Map(l.s.map(v=>[v[0],v]));
@@ -95,12 +138,19 @@ function draw(restore=null){
    a.classList.add(split?'split':'mirror');if(fixed)a.classList.add('fixed');
    a.innerHTML=cellSvg(split,orientation);
    a.setAttribute('aria-label',(split?'Miroir en Y':'Miroir')+(fixed?' fixe':'')+' '+(orientation?'oblique descendante':'oblique montante')+', '+pos(k));
+   const pair=l.links?.findIndex(pair=>pair.includes(j));
+   if(pair>=0){
+    const lead=l.links[pair][0]===j,label='ABC'[pair];
+    a.innerHTML+='<span class="link '+(lead?'':'child')+'">'+label+(lead?'→':'')+'</span>';
+    a.setAttribute('aria-label',a.getAttribute('aria-label')+', '+label+(lead?' commande les deux':' tourne seul'));
+   }
    if(!fixed){a.type='button';a.onclick=()=>turn(j,k,split);}
   }else if(src||t){
    const c=src?src[2]:t;const view=document.createElement('span');a.classList.add(src?'source':'target');a.style.setProperty('--c',colours[c]);view.className=src?'emitter':'ring';
    view.textContent=src?ARROW[src[1]]:snapshot?.hits.includes(String(k))?'✓':(['','R','V','J'][c]);
+   if(src)view.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><path transform="rotate('+90*src[1]+' 20 20)" d="M5 20H34M21 7L34 20L21 33" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
    if(snapshot?.hits.includes(String(k)))a.classList.add('hit');else if(t&&snapshot?.got[k])a.classList.add('partial');
-   a.setAttribute('aria-label',(src?'Générateur ':'Cible ')+names[c]);a.append(view);if(src){const id=document.createElement('small');id.textContent=c===1?'R':'V';a.append(id);}
+   a.setAttribute('aria-label',(src?'Générateur ':'Cible ')+names[c]+(src?' '+ARROW[src[1]]:''));a.append(view);if(src){const id=document.createElement('small');id.textContent=c===1?'R':'V';a.append(id);}
   }else if(l.w.includes(k)){a.classList.add('wall');a.setAttribute('aria-label','Mur');}
   else if(l.danger.includes(k)){a.classList.add('crystal');a.textContent='◆';a.setAttribute('aria-label','Cristal à ne pas éclairer');if(snapshot?.tapped.has(k))a.classList.add('hit');}
   if(focus.includes(k)||hintTarget===k)a.classList.add('focus');
@@ -108,13 +158,14 @@ function draw(restore=null){
  }
  b.style.setProperty('--n',l.n);b.replaceChildren(frag);if(snapshot)drawRays(b,snapshot.rays);
  if(restore!=null)b.querySelector('button[data-at="'+restore+'"]')?.focus({preventScroll:true});
- $('undo').disabled=!moves.length||won;$('fire').hidden=won;$('next').hidden=!won||i===PACK.length-1;$('hint').disabled=won;
+ $('stats').innerHTML='<span>'+moves.length+' action'+(moves.length===1?'':'s')+'</span><span>'+tries+' test'+(tries===1?'':'s')+'</span>';
+ $('undo').disabled=!moves.length||won;$('fire').hidden=won;$('next').hidden=!won;$('next').textContent=i===PACK.length-1?'Parcours':'Suite →';$('hint').disabled=won;
 }
 function drawRays(b,rays){
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),s=l.n*100,gap=2,w=b.clientWidth,real=(w-(l.n-1)*gap)/l.n,to=(x)=>(x*(real+gap)+real/2)*s/w;
  svg.setAttribute('viewBox','0 0 '+s+' '+s);svg.setAttribute('class','ray');svg.setAttribute('aria-hidden','true');
  for(const [a,k,d,c,f] of rays){
-  const x=to(a%l.n),y=to(Math.floor(a/l.n)),dx=D[d][0]*100*f,dy=D[d][1]*100*f;
+  const x=to(a%l.n),y=to(Math.floor(a/l.n)),dx=D[d][0]*(to(1)-to(0))*f,dy=D[d][1]*(to(1)-to(0))*f;
   for(const [width,op,ink,cls] of [[22,.18,colours[c],''],[6,.95,colours[c],''],[2,.95,'#fff','spark']]){
    const line=document.createElementNS(ns,'line');for(const [key,val] of Object.entries({x1:x,y1:y,x2:x+dx,y2:y+dy,stroke:ink,'stroke-width':width,opacity:op,'stroke-linecap':'round',class:cls}))line.setAttribute(key,val);svg.append(line);
   }
@@ -122,30 +173,39 @@ function drawRays(b,rays){
 }
 function turn(j,k,split){
  if(won)return;
- moves.push(mask);mask^=1<<j;snapshot=null;hintTarget=-1;
- const action=guidance?.steps[guidance.at][2];if(action==='turn'||action==='ys'&&split)tipStep();
- draw(k);status('Circuit modifié. Prêt à tester.');
+ moves.push(mask);mask^=1<<j;
+ const pair=l.links?.find(v=>v[0]===j);
+ if(pair)mask^=1<<pair[1];
+ snapshot=null;hintTarget=-1;
+ const action=guidance?.steps[guidance.at][2];if(action==='turn'&&guidance.steps[guidance.at][1].includes(k)||action==='ys'&&split||action==='pair'&&pair===l.links[0])tipStep();
+ draw(k);status(pair?'Deux miroirs ont tourné ensemble.':'Circuit modifié. Prêt à tester.');
 }
 function mapUI(){
  const done=count();$('progress').textContent=done+' / '+PACK.length+' grilles résolues';$('meter').style.width=100*done/PACK.length+'%';const wrap=$('levels');wrap.replaceChildren();
- PACK.forEach((v,j)=>{const a=document.createElement('button');a.type='button';a.textContent=saved[v.id]?'✓ '+(j+1):j+1;a.disabled=j>frontier()&&j!==i&&!saved[v.id];if(saved[v.id])a.className='done';if(j===i)a.setAttribute('aria-current','step');a.title=chapters[v.chapter];a.onclick=()=>{load(j);$('map').open=false;$('chapter').scrollIntoView({block:'nearest'});};wrap.append(a);});
+ PACK.forEach((v,j)=>{const a=document.createElement('button');a.type='button';if(j%6===0){const title=document.createElement('strong');title.textContent=chapters[v.chapter];wrap.append(title);}
+ a.textContent=j+1;if(saved[v.id])a.innerHTML+='<small>★'+'★'.repeat(saved[v.id]-1)+'</small>';
+ if(saved[v.id])a.className='done';if(j===i)a.setAttribute('aria-current','step');a.title=chapters[v.chapter];a.onclick=()=>{load(j);$('map').close();$('chapter').scrollIntoView({block:'nearest'});};wrap.append(a);});
 }
+$('menu').onclick=$('choose').onclick=()=>{$('map').showModal();$('map').querySelector('[aria-current]').scrollIntoView({block:'nearest'});};
+$('closeMap').onclick=()=>$('map').close();
 $('fire').onclick=()=>{
  if(won)return;tries++;snapshot=run(l,mask);guidance=null;hintTarget=-1;drawTip();
  if(snapshot.ok){
   won=true;const first=!saved[l.id],stars=usedHint?1:tries===1?3:2;
   saved[l.id]=Math.max(saved[l.id]||0,stars);const kept=put(SAVE,saved);
-  status((i===PACK.length-1?'Parcours terminé !':'Circuit réussi !')+' '+('★'.repeat(stars))+(kept?'':' · Progression non enregistrée sur cet appareil.'),'good');mapUI();
+  status((count()===PACK.length?'Parcours terminé !':'Circuit réussi !')+' '+('★'.repeat(stars))+(kept?'':' · Progression non enregistrée sur cet appareil.'),'good');mapUI();
   if(first) Promise.resolve(window.zoumaiTrackResult?.('Laser Lab',1,1)).catch(()=>{});
  }else{
   const c=snapshot.hits.length,t=Object.keys(l.t).length;
-  status(snapshot.tapped.size?'Un rayon touche le cristal. Observe la branche à détourner.':c+'/'+t+' '+(t===1?'cible allumée':'cibles allumées')+'. Observe le trajet et change un miroir.','warn');
+  const mixed=Object.keys(l.t).find(k=>l.t[k]===3&&snapshot.got[k]&&snapshot.got[k]!==3);
+  const wall=snapshot.rays.some(r=>r[4]===.53&&l.w.includes(r[1]));
+  status(snapshot.tapped.size?'Un rayon touche le cristal. Observe la branche à détourner.':mixed?'Il manque le rayon '+names[3-snapshot.got[mixed]]+' sur la cible jaune.':wall?'Un rayon bute sur un mur. Repère son dernier rebond.':c+'/'+t+' '+(t===1?'cible allumée':'cibles allumées')+'. Observe le trajet et change un miroir.','warn');
  }
  draw();if(won&&!$('next').hidden)$('next').focus({preventScroll:true});
 };
 $('undo').onclick=()=>{if(moves.length&&!won){mask=moves.pop();snapshot=null;hintTarget=-1;draw();status('Dernier changement annulé.');}};
-$('reset').onclick=()=>load(i,{intro:false});$('next').onclick=()=>{if(won&&i+1<PACK.length)load(i+1);};$('help').onclick=tutorial;$('tip-next').onclick=tipStep;$('tip-close').onclick=()=>{guidance=null;drawTip();draw();};
-$('hint').onclick=()=>{if(won)return;if(!usedHint){usedHint=true;status('Remonte depuis une cible : d’où le rayon peut-il y entrer ?','warn');return;}const j=l.m.findIndex((p,j)=>!p[2]&&((mask^l.sol)&(1<<j)));if(j>=0){hintTarget=l.m[j][0];draw();status('Observe le miroir entouré : '+pos(hintTarget)+'.','warn');}};
+$('reset').onclick=()=>load(i,{intro:false});$('next').onclick=()=>{if(won){if(i+1<PACK.length){load(i+1);window.scrollTo(0,0);}else $('menu').click();}};$('help').onclick=()=>{tutorial();$('tip').scrollIntoView({block:'nearest'})};$('tip-next').onclick=tipStep;$('tip-close').onclick=()=>{guidance=null;drawTip();draw();};
+$('hint').onclick=()=>{if(won)return;if(!usedHint){usedHint=true;status('Remonte depuis une cible : d’où le rayon peut-il y entrer ?','warn');return;}guidance=null;drawTip();const j=l.links?.find(([k])=>(mask^l.sol)&(1<<k))?.[0]??l.m.findIndex((p,j)=>!p[2]&&((mask^l.sol)&(1<<j)));if(j>=0){hintTarget=l.m[j][0];draw();status('Observe le miroir entouré : '+pos(hintTarget)+'.','warn');}else status('Tu peux tester ce trajet !','good');};
 const prev=Object.values(old).filter(v=>Number(v)>0).length;if(prev){$('archive').hidden=false;$('archive-text').textContent=prev+' grille(s) déjà réussie(s) dans Laser Lab. Elles restent enregistrées sur cet appareil. Le nouveau parcours a sa propre progression.';}
 const resize=new ResizeObserver(()=>{if(snapshot){$('board').querySelector('.ray')?.remove();drawRays($('board'),snapshot.rays);}});resize.observe($('board'));
 load(frontier());
