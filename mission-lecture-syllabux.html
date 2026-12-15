@@ -2,5 +2,55 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mission Lecture – Sensei Zou_Maï</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#182540;color:#fff;font:18px system-ui}main{padding:2rem;max-width:36rem;text-align:center}h1{color:#ffe24c}a{color:#8eeaff}button{padding:.75rem 1rem;font:inherit;border:0;border-radius:.5rem;cursor:pointer}progress{width:100%}</style></head>
 <body><main><h1>Mission Lecture</h1><p>Édition Syllabux · Zou_Maï</p><p id="status" role="status">Chargement du parcours et des sons…</p><progress id="progress" max="26" value="0"></progress><p id="retry" hidden><button onclick="location.reload()">Réessayer</button></p><p><a href="cp-experimentation.html">Retour à l’espace RASED</a></p><small>Syllabux : Arnaud Champollion · Voix : Patricia</small></main>
 <script>
-(async()=>{let done=0;try{const parts=await Promise.all(Array.from({length:26},(_,i)=>fetch('mission-lecture-syllabux-assets/v1/part-'+String(i).padStart(2,'0')+'.txt').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(t=>{document.getElementById('progress').value=++done;return t})));const html=parts.join('');let h=2166136261;for(let i=0;i<html.length;i++){const c=html.charCodeAt(i);h=Math.imul(h^(c&255),16777619);h=Math.imul(h^(c>>>8),16777619)}if((h>>>0).toString(16)!=='64de6fc7')throw Error('Intégrité');document.open();document.write(html);document.close()}catch(e){document.getElementById('status').textContent='Le parcours n’a pas pu être chargé. Vérifie ta connexion puis réessaie.';document.getElementById('retry').hidden=false;console.error(e)}})();
+function reviseLecture(html) {
+  const sub=(old,next)=>{if(html.split(old).length!==2)throw Error('Correctif incompatible : '+old.slice(0,55));html=html.replace(old,next);};
+  sub("const cutEnabled=ph=>useCuts&&!!SYLLABUX_CUTS[ph]&&!SYLLABUX_CUTS[ph].stop;","const cutEnabled=ph=>false; // Les extraits non validés ne sont jamais proposés aux élèves.");
+  sub("function family() {",`// Zou_Maï, 16/12/2026 : localisation syllabique, modèles non validés désactivés.
+const chaseRows = [
+['m','marteau','moto','mo to',0,0],['t','tigre','moto','mo to',1,0],
+['v','voiture','vélo','vé lo',0,0],['l','lampe','vélo','vé lo',1,0],
+['s','sapin','sapin','sa pin',0,0],['p','pomme','sapin','sa pin',1,0],
+['b','bague','bateau','ba teau',0,0],['t','tigre','bateau','ba teau',1,0],
+['k','cadeau','cadeau','ca deau',0,0],['d','douche','cadeau','ca deau',1,0],
+['m','moto','mouton','mou ton',0,0],['on','ballon','mouton','mou ton',1,1],
+['k','cadeau','cochon','co chon',0,0],['ch','château','cochon','co chon',1,1],
+['b','bateau','bidon','bi don',0,0],['d','douche','bidon','bi don',1,1],
+['m','moto','moulin','mou lin',0,0],['l','lampe','moulin','mou lin',1,1],
+['ch','château','chapeau','cha peau',0,0],['p','pomme','chapeau','cha peau',1,0],
+['k','cadeau','café','ca fé',0,0],['f','fusée','café','ca fé',1,0],
+['b','bateau','balai','ba lai',0,0],['l','lampe','balai','ba lai',1,0],
+['d','douche','dragon','dra gon',0,1],['g','garçon','dragon','dra gon',1,1],
+['k','cadeau','kimono','ki mo no',0,2],['m','moto','kimono','ki mo no',1,2],['n','nez','kimono','ki mo no',2,2],
+['l','lampe','lavabo','la va bo',0,2],['v','vélo','lavabo','la va bo',1,2],['b','bateau','lavabo','la va bo',2,2],
+['o','bateau','vélo','vé lo',1,1],['é','fusée','café','ca fé',1,1],
+['ou','ours','mouton','mou ton',0,1],['on','ballon','cochon','co chon',1,1]
+];
+sets[2]=chaseRows.map(([ph,anchor,word,sylls,at,l])=>({key:'chasse-'+ph+'-'+word,ph,anchor,word,bits:sylls.split(' '),at,l,no:[]})).filter(x=>x.bits.every(hasSyllable)&&bank.images.includes(x.word)&&[x.word,x.anchor].every(k=>Object.prototype.hasOwnProperty.call(recordings,k)));
+games[2]='Chasse aux sons';
+function family() {`);
+  sub("if (s === 2) opts = [item.word, ...shuffled(item.no).slice(0, [2,3,4][tier])];","if (s === 2) {opts = item.bits.slice(); answer = item.bits[item.at];}");
+  sub("opts: shuffled(opts || []),","opts: s===2 ? opts : shuffled(opts || []),");
+  sub("return ['Où entends-tu ce son ?', 'Écoute le son ' + pre + anchor + '. ' + anchor + '. Dans quel autre mot entends-tu ce son ?']","return ['Dans quelle syllabe entends-tu le son recherché ?', 'Écoute le son repère, puis le mot et choisis sa syllabe.']");
+  sub("say(...soundSequence(item), 'Dans quel dessin entends-tu ce son ?', ...q.opts);","say(...soundSequence(item), item.word);");
+  sub("if(q?.s===2 && q.audioRevision!==2) q=null; if(!q) q=make(); if(q.s===2) q.audioRevision=2;","if(q?.s===2 && q.audioRevision!==3) q=null; if(!q) q=make(); if(q.s===2) q.audioRevision=3;");
+  sub("let word = s === 2 ? item.anchor : item.key;","let word = s === 2 ? item.word : item.key;");
+  sub("const cue = h('small', '', soundLabel(item.ph));\n      model.append(cue); model.append(button(approvedPhoneme(item.ph)||cutEnabled(item.ph)?'🔊 Son + mot':'🔊 Mot repère','ear',()=>say(...soundSequence(item))));",`const cue = h('small', '', 'Son recherché : '+item.ph+' · repère : '+item.anchor);
+      model.append(cue);
+      const controls=h('div','chase-controls');
+      controls.append(button(approvedPhoneme(item.ph)?'🔊 Le son':'🔊 Mot repère','ear',()=>say(...soundSequence(item))),button('🔊 Le mot','ear',()=>say(item.word)),button('🔊 Découper','ear',()=>say(...item.bits.map(syllableAudio))));
+      model.append(controls);`);
+  sub("let image = s === 2 || s === 0;","let image = s === 0;");
+  sub("} else choices.append(b);\n    if (s === 4",`} else if(s===2){
+      const group=h('div','pic');
+      b.style.minWidth='74px';b.style.fontSize='clamp(23px,5vw,36px)';
+      const ear=button('🔊','ear',()=>say(syllableAudio(value)));
+      ear.setAttribute('aria-label','Écouter la syllabe '+value);
+      group.append(b,ear);choices.append(group);
+    } else choices.append(b);
+    if (s === 4`);
+  sub("'Redis doucement le nom de chaque dessin.', 'Nomme le dessin, puis lis chaque mot.'","'Écoute le mot, puis chacune de ses syllabes.', 'Nomme le dessin, puis lis chaque mot.'");
+  sub("else if (b && q.s === 2) say('Écoute.', b.dataset.value, ...soundSequence(q.item));","else if (b && q.s === 2) say('Écoute.', syllableAudio(b.dataset.value), ...soundSequence(q.item),q.item.word);");
+  return html;
+}
+(async()=>{let done=0;try{const parts=await Promise.all(Array.from({length:26},(_,i)=>fetch('mission-lecture-syllabux-assets/v1/part-'+String(i).padStart(2,'0')+'.txt').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(t=>{document.getElementById('progress').value=++done;return t})));const html=parts.join('');let h=2166136261;for(let i=0;i<html.length;i++){const c=html.charCodeAt(i);h=Math.imul(h^(c&255),16777619);h=Math.imul(h^(c>>>8),16777619)}if((h>>>0).toString(16)!=='64de6fc7')throw Error('Intégrité');document.open();document.write(reviseLecture(html));document.close()}catch(e){document.getElementById('status').textContent='Le parcours n’a pas pu être chargé. Vérifie ta connexion puis réessaie.';document.getElementById('retry').hidden=false;console.error(e)}})();
 </script><script src="site-tracking.js" defer data-zm-student-only></script></body></html>
