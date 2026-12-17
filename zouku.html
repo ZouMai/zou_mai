@@ -216,8 +216,35 @@ header h1 span{white-space:nowrap}
 @media(max-width:760px){header h1{max-width:calc(100vw - 200px);font-size:clamp(17px,5vw,25px);line-height:1.04}}
 @media(max-width:380px){header h1 span{display:block}}
 .series-pick{margin:12px 0 0}.series-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.series-option{font:inherit;text-align:left;min-height:44px;background:#152845;color:#e3effd;border:1px solid #456b90;border-radius:10px;padding:6px 8px;cursor:pointer}.series-option strong,.series-option small{display:block}.series-option strong{font-size:.92em}.series-option small{color:#b4cde8;font-size:.74em}.series-option[aria-pressed=true]{border-color:#77eaff;background:#193d5e;box-shadow:0 0 0 1px #77eaff}.series-option:focus-visible{outline:2px solid #ffe377;outline-offset:3px}.series-desc{font-size:.83em;line-height:1.35;color:#bfd6ec;margin:6px 0 2px}.cell.given:after{content:"🔒";position:absolute;right:2px;top:2px;z-index:3;font-size:clamp(7px,1.9vw,13px);padding:2px;border-radius:50%;background:#10233b}.cell.given{outline:2px solid #fff4bb;outline-offset:-3px}.dialog .victory-gif{width:min(100%,520px);border:1px solid #70dcff5c}.series-label{color:#78eafc}.mobile-chooser-close{display:none}.side .series-pick p{margin-bottom:5px}@media(max-width:760px){.series-buttons{gap:6px}.series-option{min-height:42px;padding:5px 7px}.series-desc{font-size:12px}body.menu-open .mobile-chooser-close{display:inline-block}body.menu-open .side{inset:9px 9px 9px}.choose-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.choose-header .action{padding:5px 8px;min-height:38px}}
-</style></head><body><a class="zm-corner-logo" href="https://zoumai.github.io/zou_mai/index.html" aria-label="Accueil Zoumaï"><img src="https://zoumai.github.io/zou_mai/images/logo-zou-mai-sensei.png" alt="Logo officiel Sensei Zoumaï"></a><div class="wrap"><header><div class="brand"><div class="logo"><img src="images/loup-bleu-original.png" alt="Loup bleu de Zoumaï"></div><div><h1>Zoum, <span>où es-tu&nbsp;?</span></h1><p class="subtitle">Le défi logique du loup • Zoumaï</p></div></div><div class="pill">✦ Un loup. Une couleur. Une seule place.</div></header><button id="zouku-menu-btn" class="action" type="button" aria-expanded="false" aria-controls="zouku-chooser" style="align-self:flex-end;padding:7px 12px">☰ Choisir une grille</button><main class="layout"><section class="panel"><div class="top"><div><div class="eyebrow" id="difficulty">Initiation</div><div class="heading" id="levelName">Niveau 1</div><div id="hint-lives" class="hint-lives" role="status" aria-label="3 aides restantes"><span class="hint-lives-label">Aides</span><span id="hint-paws" aria-hidden="true"></span></div></div><div class="stats"><div class="stat"><b id="cats">0/5</b><small>Loups</small></div><div class="stat"><b id="clock">00:00</b><small>Temps</small></div></div></div><div class="play-tools" role="group" aria-label="Outil de jeu"><button type="button" id="mode-cross" aria-pressed="true">✕ <span>Marquer</span></button><button type="button" id="mode-wolf" aria-pressed="false">🐺 <span>Placer un loup</span></button><span class="tool-tip">Glisse pour éliminer</span></div><div class="board" id="board" aria-label="Grille de jeu"></div><div class="progress-track" role="progressbar" aria-label="Loups placés" aria-valuemin="0" aria-valuenow="0"><span id="progress-fill"></span></div><div class="controls"><button class="action" id="zouku-sound" type="button" aria-pressed="true" title="Activer ou couper les sons">🔊 Sons</button><button class="action" id="undo">↶ Annuler</button><button class="action" id="hint">🐺 Indice loup</button><button class="action" id="hint-cross">✕ Indice croix</button><button class="action" id="reset">↻ Recommencer</button><button class="action primary" id="next">Suivant <span class="nav-arrow" aria-hidden="true">→</span></button></div><div class="notice" id="notice" role="status">Touchez une case : ✕, puis le loup, puis vide.</div><label class="toggle"><input id="auto" type="checkbox"> Marquer automatiquement les cases interdites après un loup</label></section><aside class="panel side" id="zouku-chooser" aria-labelledby="zouku-chooser-title"><div class="choose-header"><div><div class="eyebrow">295 grilles de logique</div><h2 id="zouku-chooser-title">Choisis ta grille</h2></div><button id="zouku-close-chooser" class="action mobile-chooser-close" type="button" aria-label="Fermer">✕</button></div><div class="chooser-step" id="size-options-title">1. Choisis la taille</div><div class="levels" id="levels" role="group" aria-labelledby="size-options-title"></div><div class="series-pick"><div class="chooser-step" id="series-title">2. Choisis la difficulté</div><div id="series-options" class="series-buttons" role="group" aria-labelledby="series-title"></div><p id="series-desc" class="series-desc"></p></div><div class="grid-pick"><div class="chooser-step" id="grid-select-title">3. Choisis une grille</div><div class="grid-options" id="grid-options" role="group" aria-labelledby="grid-select-title"></div><p class="chooser-help">✓ Grille réussie · • Partie en cours</p></div><ul class="rules"><li><i>↔️</i><span><b>Une ligne, un loup.</b> Et un seul loup par colonne.</span></li><li><i>🎨</i><span><b>Une couleur, un loup.</b> Chaque zone colorée accueille exactement un loup.</span></li><li><i>🐾</i><span><b>Pas de voisins.</b> Les loups ne se touchent jamais, même en diagonale.</span></li><li><i>✕</i><span><b>Déduis et élimine.</b> Marque les cases impossibles avant de placer les loups.</span></li></ul><div class="footer">Les grilles réussies restent cochées sur cet appareil.</div></aside></main></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="victory-title"><div class="dialog"><img class="victory-gif" id="victory-gif" width="512" height="320" alt="Zoum célèbre la résolution de la grille" ><h2 id="victory-title">Bravo, super stratège !</h2><p id="wintext"></p><div class="victory-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px"><button class="action primary" type="button" id="continue">Défi suivant →</button><button class="action" type="button" id="victory-menu">☰ Menu principal</button></div></div></div><script>
-
+/* Plateau bombé, contours par zone et marques façon autocollant. */
+#board{border:4px solid #26486f;border-radius:20px;background:#142844;box-shadow:0 6px 0 #071527,0 0 0 2px #65deff90,0 0 21px #49b7ff42,0 13px 26px #0008}
+#board .cell{--tile-edge:color-mix(in srgb,var(--tile),#172a51 35%);background-color:var(--tile);background-image:radial-gradient(ellipse at 29% 14%,#fff8df75 0%,#fff6eb25 35%,transparent 67%),linear-gradient(157deg,#ffffff10 15%,transparent 58%,#34246658 100%);border-radius:clamp(4px,1.3vw,12px);border-right:1px solid #152643b8;border-bottom:1px solid #152643b8;box-shadow:inset 0 2px 0 #fff8f39c,inset 2px 0 0 #fff8f356,inset 0 -3px 0 var(--tile-edge),inset -2px 0 0 var(--tile-edge);filter:none;transition:filter .13s ease,box-shadow .13s ease}
+#board .cell::before{content:"";position:absolute;pointer-events:none;z-index:0;left:11%;top:10%;width:31%;height:13%;border-radius:55% 60% 48% 55%;background:linear-gradient(100deg,#fff8eb 0,transparent 90%);opacity:.37;rotate:-9deg}
+#board .cell.boundR{border-right:3px solid #101e39}
+#board .cell.boundB{border-bottom:3px solid #101e39}
+#board .cell.given{outline:2px solid #fff4bb;outline-offset:-4px}
+#board .cell.given::after{right:4px;top:3px}
+#board .cell.cross{background-image:radial-gradient(ellipse at 29% 14%,#fff8df52 0%,#fff6eb15 34%,transparent 64%),linear-gradient(160deg,#ffffff0c 10%,transparent 54%,#29235355 100%)}
+#board .cell:hover,#board .cell:focus-visible{filter:brightness(1.09) saturate(1.05);box-shadow:inset 0 0 0 2px #fff0c8,inset 0 0 12px #fff7cd70;z-index:3}
+#board .cell:active{box-shadow:inset 0 3px 4px #1025467c,inset 0 0 0 2px #fff1b5}
+#board .cell.hint{box-shadow:inset 0 0 0 3px #fff0aa,inset 0 0 12px #fff8c6;outline:1px solid #ffe45c}
+#board[data-size="9"] .cell,#board[data-size="10"] .cell,#board[data-size="11"] .cell{border-radius:clamp(3px,.75vw,7px)}
+#board .cell .drawn-cross{position:absolute;inset:2%;width:96%;height:96%;pointer-events:none;overflow:visible;z-index:2;filter:drop-shadow(0 2px 1px #111c4b99);rotate:-4deg}
+#board .cell:nth-child(3n+1) .drawn-cross{rotate:3deg}
+#board .cell:nth-child(4n+2) .drawn-cross{rotate:-8deg}
+.drawn-cross .cross-cutout{fill:#fff6e3;stroke:#182648;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.drawn-cross .cross-ink{fill:#233a69;stroke:#344e86;stroke-width:1.6;stroke-linejoin:round}
+.drawn-cross .cross-shine{fill:none;stroke:#a8e7ff;stroke-width:3.1;stroke-linecap:round;opacity:.8}
+.drawn-cross .cross-glint{fill:#fff7d6;stroke:#324f80;stroke-width:1.2}
+#board .cell.cross-enter .drawn-cross{animation:paintedStamp .31s cubic-bezier(.16,.76,.32,1) both}
+@keyframes paintedStamp{0%{opacity:0;transform:scale(.62,.42) rotate(-13deg)}49%{opacity:1;transform:scale(1.08,.94)}76%{transform:scale(.98,1.04)}100%{transform:scale(1)}}
+.gallery-open{margin:11px 0 0;min-height:40px}
+.zouku-cinema{color:#f5f4ed;background:radial-gradient(ellipse at top,#234970,#111c34 67%);border:1px solid #83dafa;border-radius:19px;width:min(calc(100vw - 22px),600px);max-width:none;max-height:calc(100dvh - 26px);padding:clamp(11px,3.8vw,22px);box-shadow:0 18px 55px #030816ad}.zouku-cinema::backdrop{background:#071124dc;backdrop-filter:blur(4px)}.cinema-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.cinema-head h2{margin:0;color:#e8f6ff;font-size:clamp(18px,4vw,27px)}.cinema-head .action{padding:7px 10px}.cinema-img{display:block;width:100%;aspect-ratio:8/5;margin:10px 0 7px;background:#142038;border:1px solid #547792;border-radius:12px;object-fit:contain;max-height:49svh}.cinema-label{margin:6px 0;color:#c7e7fa;font-weight:800}.cinema-controls{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}.cinema-controls .action{min-height:38px;flex:1}
+@media(hover:none){#board .cell:hover:not(:focus-visible){filter:none;box-shadow:inset 0 2px 0 #fff8f39c,inset 2px 0 0 #fff8f356,inset 0 -3px 0 var(--tile-edge),inset -2px 0 0 var(--tile-edge)}}
+@media(max-width:760px){#board{border-width:3px;border-radius:16px}#board .cell.boundR,#board .cell.boundB{border-width:2.5px}#board .cell.boundR:not(.boundB){border-bottom-width:1px}#board .cell.boundB:not(.boundR){border-right-width:1px}.cinema-controls .action{padding:7px 6px}}
+@media(prefers-reduced-motion:reduce){#board .cell.cross-enter .drawn-cross{animation:none}#board .cell{transition:none}}
+</style></head><body><a class="zm-corner-logo" href="https://zoumai.github.io/zou_mai/index.html" aria-label="Accueil Zoumaï"><img src="https://zoumai.github.io/zou_mai/images/logo-zou-mai-sensei.png" alt="Logo officiel Sensei Zoumaï"></a><div class="wrap"><header><div class="brand"><div class="logo"><img src="images/loup-bleu-original.png" alt="Loup bleu de Zoumaï"></div><div><h1>Zoum, <span>où es-tu&nbsp;?</span></h1><p class="subtitle">Le défi logique du loup • Zoumaï</p></div></div><div class="pill">✦ Un loup. Une couleur. Une seule place.</div></header><button id="zouku-menu-btn" class="action" type="button" aria-expanded="false" aria-controls="zouku-chooser" style="align-self:flex-end;padding:7px 12px">☰ Choisir une grille</button><main class="layout"><section class="panel"><div class="top"><div><div class="eyebrow" id="difficulty">Initiation</div><div class="heading" id="levelName">Niveau 1</div><div id="hint-lives" class="hint-lives" role="status" aria-label="3 aides restantes"><span class="hint-lives-label">Aides</span><span id="hint-paws" aria-hidden="true"></span></div></div><div class="stats"><div class="stat"><b id="cats">0/5</b><small>Loups</small></div><div class="stat"><b id="clock">00:00</b><small>Temps</small></div></div></div><div class="play-tools" role="group" aria-label="Outil de jeu"><button type="button" id="mode-cross" aria-pressed="true">✕ <span>Marquer</span></button><button type="button" id="mode-wolf" aria-pressed="false">🐺 <span>Placer un loup</span></button><span class="tool-tip">Glisse pour éliminer</span></div><div class="board" id="board" aria-label="Grille de jeu"></div><div class="progress-track" role="progressbar" aria-label="Loups placés" aria-valuemin="0" aria-valuenow="0"><span id="progress-fill"></span></div><div class="controls"><button class="action" id="zouku-sound" type="button" aria-pressed="true" title="Activer ou couper les sons">🔊 Sons</button><button class="action" id="undo">↶ Annuler</button><button class="action" id="hint">🐺 Indice loup</button><button class="action" id="hint-cross">✕ Indice croix</button><button class="action" id="reset">↻ Recommencer</button><button class="action primary" id="next">Suivant <span class="nav-arrow" aria-hidden="true">→</span></button></div><div class="notice" id="notice" role="status">Touchez une case : ✕, puis le loup, puis vide.</div><label class="toggle"><input id="auto" type="checkbox"> Marquer automatiquement les cases interdites après un loup</label></section><aside class="panel side" id="zouku-chooser" aria-labelledby="zouku-chooser-title"><div class="choose-header"><div><div class="eyebrow">295 grilles de logique</div><h2 id="zouku-chooser-title">Choisis ta grille</h2></div><button id="zouku-close-chooser" class="action mobile-chooser-close" type="button" aria-label="Fermer">✕</button></div><div class="chooser-step" id="size-options-title">1. Choisis la taille</div><div class="levels" id="levels" role="group" aria-labelledby="size-options-title"></div><div class="series-pick"><div class="chooser-step" id="series-title">2. Choisis la difficulté</div><div id="series-options" class="series-buttons" role="group" aria-labelledby="series-title"></div><p id="series-desc" class="series-desc"></p></div><div class="grid-pick"><div class="chooser-step" id="grid-select-title">3. Choisis une grille</div><div class="grid-options" id="grid-options" role="group" aria-labelledby="grid-select-title"></div><p class="chooser-help">✓ Grille réussie · • Partie en cours</p></div><ul class="rules"><li><i>↔️</i><span><b>Une ligne, un loup.</b> Et un seul loup par colonne.</span></li><li><i>🎨</i><span><b>Une couleur, un loup.</b> Chaque zone colorée accueille exactement un loup.</span></li><li><i>🐾</i><span><b>Pas de voisins.</b> Les loups ne se touchent jamais, même en diagonale.</span></li><li><i>✕</i><span><b>Déduis et élimine.</b> Marque les cases impossibles avant de placer les loups.</span></li></ul><button id="open-cinema" class="action gallery-open" type="button">🎬 Les dessins animés de Zoum</button><div class="footer">Les grilles réussies restent cochées sur cet appareil.</div></aside></main></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="victory-title"><div class="dialog"><img class="victory-gif" id="victory-gif" width="512" height="320" alt="Zoum célèbre la résolution de la grille" ><h2 id="victory-title">Bien joué&nbsp;!</h2><p id="wintext"></p><div class="victory-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px"><button class="action primary" type="button" id="continue">Défi suivant →</button><button class="action" type="button" id="victory-menu">☰ Menu principal</button></div></div></div><dialog class="zouku-cinema" id="zouku-cinema" aria-labelledby="cinema-title"><div class="cinema-head"><h2 id="cinema-title">Les dessins animés de Zoum</h2><button class="action" id="cinema-close" type="button" aria-label="Fermer">✕</button></div><img class="cinema-img" id="cinema-image" width="480" height="300" alt=""><p class="cinema-label" aria-live="polite" id="cinema-label"></p><div class="cinema-controls"><button class="action" type="button" id="cinema-prev">← Précédent</button><button class="action primary" type="button" id="cinema-replay">▶ Lire</button><button class="action" type="button" id="cinema-next">Suivant →</button></div></dialog>
+<script>
 
 const WOLF_IMG='<span class="wolf-reveal"><span class="zouku-real-head" aria-hidden="true"></span></span>';
 'use strict';
@@ -371,13 +398,13 @@ function renderHints(){
 function useHint(){hintsLeft=Math.max(0,hintsLeft-1);renderHints()}
 function render(){
  renderHints();
- const n=sizes[level],board=$('#board');board.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;board.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;
+ const n=sizes[level],board=$('#board');board.dataset.size=String(n);board.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;board.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;
  let count=0;
  for(let i=0;i<n*n;i++){
   const row=Math.floor(i/n),col=i%n,mark=marks[i];if(mark===2)count++;
   let b=board.children[i];
   if(!b){b=document.createElement('button');b.type='button';b.className='cell';b.dataset.index=i;
-   b.style.background=colors[grid[i]%colors.length];b.style.setProperty('--tile',colors[grid[i]%colors.length]);
+   b.style.backgroundColor=colors[grid[i]%colors.length];b.style.setProperty('--tile',colors[grid[i]%colors.length]);
    b.classList.toggle('boundR',col<n-1&&grid[i]!==grid[i+1]);b.classList.toggle('boundB',row<n-1&&grid[i]!==grid[i+n]);
    b.onclick=()=>tap(i);b.ondblclick=e=>e.preventDefault();b.oncontextmenu=e=>{e.preventDefault();setMark(i,marks[i]===1?0:1)};
    b.onkeydown=e=>{const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-n,ArrowDown:n};if(e.key in offsets){e.preventDefault();board.children[Math.max(0,Math.min(n*n-1,i+offsets[e.key]))]?.focus()}else if(e.key.toLowerCase()==='l'){e.preventDefault();setMark(i,2)}else if(e.key.toLowerCase()==='x'){e.preventDefault();setMark(i,marks[i]===1?0:1)}};
@@ -386,7 +413,7 @@ function render(){
   if(b.dataset.mark!==String(mark)){
    b.classList.remove('revealing','hint','cross-enter','rejected');b.dataset.mark=mark;
    b.classList.toggle('cat',mark===2);b.classList.toggle('cross',mark===1);
-   b.innerHTML=mark===2?WOLF_IMG:mark===1?'<svg class="xmark" viewBox="0 0 100 100" aria-hidden="true"><path class="xshadow" d="M22 22L78 78M78 22L22 78"/><path class="xmain" d="M22 22L78 78M78 22L22 78"/></svg>':'';
+   b.innerHTML=mark===2?WOLF_IMG:mark===1?'<svg class="drawn-cross" viewBox="0 0 100 100" aria-hidden="true"><path class="cross-cutout" d="M12 19 Q7 13 14 9 Q23 3 30 9 C40 17 45 24 51 31 C60 23 67 13 76 9 Q85 5 90 12 Q97 19 90 26 C82 36 76 44 69 51 C77 58 86 66 91 75 Q98 83 92 90 Q87 97 78 92 C68 85 60 76 52 68 C43 76 36 86 27 91 Q18 98 11 91 Q4 85 10 76 C18 66 26 58 34 50 C26 42 17 31 12 19Z"/><path class="cross-ink" d="M17 20 Q13 14 19 13 Q24 10 28 15 C38 23 45 32 51 40 C61 30 69 19 78 15 Q84 12 86 17 Q90 20 84 26 C76 36 69 46 61 51 C70 58 79 66 86 76 Q91 83 87 87 Q82 91 77 86 C67 78 59 69 52 60 C43 69 34 80 25 86 Q19 90 15 86 Q11 83 16 77 C24 68 33 58 42 50 C32 39 23 30 17 20Z"/><path class="cross-shine" d="M20 17 Q24 15 28 21 L43 37 M81 19 Q72 27 63 36 M17 83 Q21 80 24 76 M74 75 L82 82"/><path class="cross-glint" d="M69 4 Q70 9 75 10 Q70 11 68 16 Q68 11 63 10 Q68 9 69 4Z M92 37 Q93 42 98 43 Q93 44 92 49 Q91 44 86 43 Q91 42 92 37Z M9 59 Q10 62 14 64 Q10 65 9 69 Q8 65 4 64 Q8 63 9 59Z"/></svg>':'';
    if(mark===1)b.classList.add('cross-enter');
   }
   b.classList.toggle('wrong',conflict(i));b.classList.toggle('given',i===given);
@@ -423,7 +450,7 @@ function tap(i){
 let swipe=null,suppressSwipeClick=false;
 const menuBtn=$('#zouku-menu-btn');$('#zouku-close-chooser').onclick=()=>{setMenu(false);menuBtn.focus()};
 menuBtn.onclick=()=>{if(document.body.classList.contains('menu-open'))setMenu(false);else openGridChooser()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')&&!$('#modal').classList.contains('show')){setMenu(false);menuBtn.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#zouku-cinema').open&&document.body.classList.contains('menu-open')&&!$('#modal').classList.contains('show')){setMenu(false);menuBtn.focus()}});
 const boardSwipe=$('#board');
 boardSwipe.style.touchAction='none';
 boardSwipe.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
@@ -484,18 +511,38 @@ async function zoukuGifOnce(url){
  ZOUKU_ONCE_CACHE.set(url,task);task.catch(()=>ZOUKU_ONCE_CACHE.delete(url));
  return task;
 }
-const VICTORIES=[{"gif": "assets/zouku-victoires/zoum-pistage.gif", "poster": "assets/zouku-victoires/zoum-pistage-poster.webp"}, {"gif": "assets/zouku-victoires/zoum-coffre.gif", "poster": "assets/zouku-victoires/zoum-coffre-poster.webp"}];
+const VICTORIES=[{"title": "La piste aux empreintes", "gif": "assets/zouku-victoires/zoum-pistage.gif", "poster": "assets/zouku-victoires/zoum-pistage-poster.webp"}, {"title": "L’étoile et le coffre", "gif": "assets/zouku-victoires/zoum-coffre.gif", "poster": "assets/zouku-victoires/zoum-coffre-poster.webp"}, {"title": "L’avion de papier", "gif": "assets/zouku-victoires/zoum-avion.gif", "poster": "assets/zouku-victoires/zoum-avion-poster.webp"}, {"title": "Le flipper de Zoum", "gif": "assets/zouku-victoires/zoum-flipper.gif", "poster": "assets/zouku-victoires/zoum-flipper-poster.webp"}, {"title": "La lune fugueuse", "gif": "assets/zouku-victoires/zoum-lune.gif", "poster": "assets/zouku-victoires/zoum-lune-poster.webp"}, {"title": "L’ombre géante", "gif": "assets/zouku-victoires/zoum-ombre.gif", "poster": "assets/zouku-victoires/zoum-ombre-poster.webp"}];
+const reelKey='zouku-victory-reel-v1';
+let reelIndex=0,sceneIndex=0,sceneToken=0;
+try{const saved=Number(localStorage.getItem(reelKey));if(Number.isSafeInteger(saved)&&saved>=0)reelIndex=saved%VICTORIES.length}catch{}
+function nextVictory(){
+ const shot=VICTORIES[reelIndex%VICTORIES.length];
+ reelIndex=(reelIndex+1)%VICTORIES.length;
+ try{localStorage.setItem(reelKey,String(reelIndex))}catch{}
+ return shot;
+}
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 async function showZoukuVictoryGif(l){
- const img=$('#victory-gif'),epoch=gameEpoch;
- const variant=gridIndex+l*19+Math.max(0,SERIES.findIndex(x=>x.id===series));
- const shot=VICTORIES[variant%VICTORIES.length];
+ const img=$('#victory-gif'),epoch=gameEpoch,shot=nextVictory();
  img.src=shot.poster;
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(reduceMotion())return;
  try{
   const once=await zoukuGifOnce(shot.gif);
   if(epoch===gameEpoch&&won&&level===l&&$('#modal').classList.contains('show'))img.src=once;
  }catch{/* Le poster reste lisible même si le GIF manque. */}
 }
+const cinema=$('#zouku-cinema');
+function drawCinema(play){
+ const idx=sceneIndex,token=++sceneToken,shot=VICTORIES[idx],im=$('#cinema-image');
+ im.src=shot.poster;$('#cinema-label').textContent=(idx+1)+' / '+VICTORIES.length+' · '+shot.title;
+ if(play)zoukuGifOnce(shot.gif).then(src=>{if(token===sceneToken&&cinema.open)im.src=src}).catch(()=>{});
+}
+$('#open-cinema').onclick=()=>{cinema.showModal();drawCinema(!reduceMotion());$('#cinema-close').focus()};
+$('#cinema-close').onclick=()=>cinema.close();
+$('#cinema-prev').onclick=()=>{sceneIndex=(sceneIndex+VICTORIES.length-1)%VICTORIES.length;drawCinema(!reduceMotion())};
+$('#cinema-next').onclick=()=>{sceneIndex=(sceneIndex+1)%VICTORIES.length;drawCinema(!reduceMotion())};
+$('#cinema-replay').onclick=()=>drawCinema(true);
+cinema.addEventListener('close',()=>{++sceneToken;$('#cinema-image').removeAttribute('src');$('#open-cinema').focus()});
 function checkWin(){
  const n=sizes[level],positions=[];for(let i=0;i<marks.length;i++)if(marks[i]===2)positions.push(i);
  if(positions.length!==n||positions.some(conflict)||positions.some(i=>i%n!==solution[Math.floor(i/n)]))return;
@@ -506,7 +553,7 @@ function checkWin(){
  $('#notice').textContent='Grille résolue ! Tous les loups ont trouvé leur place.';
  victoryTimer=setTimeout(()=>{
   if(epoch!==gameEpoch||!won)return;
-  zoukuPlay('victory');$('#wintext').textContent=`${n} loups parfaitement placés en ${format(elapsed)}. Bravo !`;
+  zoukuPlay('victory');$('#wintext').textContent=`${n} loups ont trouvé leur place.`;
   $('#modal').classList.add('show');$('#continue').textContent=nextLabel();
   showZoukuVictoryGif(level);$('#continue').focus();
  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:1100);
