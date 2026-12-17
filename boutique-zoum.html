@@ -81,4 +81,4 @@ function check(){const l=L();
 $('clear').onclick=()=>{placed=[];drawCash();msg('')};$('help').onclick=()=>msg(L().hint);$('check').onclick=check;
 const drop=$('drop');drop.ondragover=e=>{if(e.dataTransfer.types.includes('application/x-zoum-euro')){e.preventDefault();drop.dataset.over='1'}};drop.ondragleave=e=>{if(!drop.contains(e.relatedTarget))delete drop.dataset.over};drop.ondrop=e=>{e.preventDefault();delete drop.dataset.over;add(Number(e.dataTransfer.getData('application/x-zoum-euro')),false)};
 openLevel(Math.min(progress,levels.length-1));
-</script></body></html>
+</script><script src="site-tracking.js" defer data-zm-student-only></script></body></html>
