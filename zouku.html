@@ -215,15 +215,14 @@ button.action.primary{background:#f2d31c;color:#151c28;border-color:#f2d31c}
 header h1 span{white-space:nowrap}
 @media(max-width:760px){header h1{max-width:calc(100vw - 200px);font-size:clamp(17px,5vw,25px);line-height:1.04}}
 @media(max-width:380px){header h1 span{display:block}}
-</style></head><body><a class="zm-corner-logo" href="https://zoumai.github.io/zou_mai/index.html" aria-label="Accueil Zoumaï"><img src="https://zoumai.github.io/zou_mai/images/logo-zou-mai-sensei.png" alt="Logo officiel Sensei Zoumaï"></a><div class="wrap"><header><div class="brand"><div class="logo"><img src="images/loup-bleu-original.png" alt="Loup bleu de Zoumaï"></div><div><h1>Zoum, <span>où es-tu&nbsp;?</span></h1><p class="subtitle">Le défi logique du loup • Zoumaï</p></div></div><div class="pill">✦ Un loup. Une couleur. Une seule place.</div></header><button id="zouku-menu-btn" class="action" type="button" aria-expanded="false" aria-controls="zouku-chooser" style="align-self:flex-end;padding:7px 12px">☰ Tailles et grilles</button><main class="layout"><section class="panel"><div class="top"><div><div class="eyebrow" id="difficulty">Initiation</div><div class="heading" id="levelName">Niveau 1</div><div id="hint-lives" class="hint-lives" role="status" aria-label="3 aides restantes"><span class="hint-lives-label">Aides</span><span id="hint-paws" aria-hidden="true"></span></div></div><div class="stats"><div class="stat"><b id="cats">0/5</b><small>Loups</small></div><div class="stat"><b id="clock">00:00</b><small>Temps</small></div></div></div><div class="play-tools" role="group" aria-label="Outil de jeu"><button type="button" id="mode-cross" aria-pressed="true">✕ <span>Marquer</span></button><button type="button" id="mode-wolf" aria-pressed="false">🐺 <span>Placer un loup</span></button><span class="tool-tip">Glisse pour éliminer</span></div><div class="board" id="board" aria-label="Grille de jeu"></div><div class="progress-track" role="progressbar" aria-label="Loups placés" aria-valuemin="0" aria-valuenow="0"><span id="progress-fill"></span></div><div class="controls"><button class="action" id="zouku-sound" type="button" aria-pressed="true" title="Activer ou couper les sons">🔊 Sons</button><button class="action" id="undo">↶ Annuler</button><button class="action" id="hint">🐺 Indice loup</button><button class="action" id="hint-cross">✕ Indice croix</button><button class="action" id="reset">↻ Recommencer</button><button class="action primary" id="next">Suivant <span class="nav-arrow" aria-hidden="true">→</span></button></div><div class="notice" id="notice" role="status">Touchez une case : ✕, puis le loup, puis vide.</div><label class="toggle"><input id="auto" type="checkbox"> Marquer automatiquement les cases interdites après un loup</label></section><aside class="panel side" id="zouku-chooser" aria-labelledby="zouku-chooser-title"><div class="eyebrow">80 grilles de logique</div><h2 id="zouku-chooser-title">Choisis ton défi</h2><div class="chooser-step" id="size-options-title">1. Choisis la taille</div><div class="levels" id="levels" role="group" aria-labelledby="size-options-title"></div><div class="grid-pick"><div class="chooser-step" id="grid-select-title">2. Choisis une grille</div><div class="grid-options" id="grid-options" role="group" aria-labelledby="grid-select-title"></div><p class="chooser-help">✓ Grille réussie · • Partie en cours</p></div><ul class="rules"><li><i>↔️</i><span><b>Une ligne, un loup.</b> Et un seul loup par colonne.</span></li><li><i>🎨</i><span><b>Une couleur, un loup.</b> Chaque zone colorée accueille exactement un loup.</span></li><li><i>🐾</i><span><b>Pas de voisins.</b> Les loups ne se touchent jamais, même en diagonale.</span></li><li><i>✕</i><span><b>Déduis et élimine.</b> Marque les cases impossibles avant de placer les loups.</span></li></ul><div class="footer">Les grilles réussies restent cochées sur cet appareil.</div></aside></main></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="victory-title"><div class="dialog"><img class="victory-gif" id="victory-gif" width="512" height="320" alt="Le loup de Zoumaï devient un super-héros et s’envole" ><h2 id="victory-title">Bravo, super stratège !</h2><p id="wintext"></p><div class="victory-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px"><button class="action primary" type="button" id="continue">Défi suivant →</button><button class="action" type="button" id="victory-menu">☰ Menu principal</button></div></div></div><script>
+.series-pick{margin:12px 0 0}.series-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.series-option{font:inherit;text-align:left;min-height:44px;background:#152845;color:#e3effd;border:1px solid #456b90;border-radius:10px;padding:6px 8px;cursor:pointer}.series-option strong,.series-option small{display:block}.series-option strong{font-size:.92em}.series-option small{color:#b4cde8;font-size:.74em}.series-option[aria-pressed=true]{border-color:#77eaff;background:#193d5e;box-shadow:0 0 0 1px #77eaff}.series-option:focus-visible{outline:2px solid #ffe377;outline-offset:3px}.series-desc{font-size:.83em;line-height:1.35;color:#bfd6ec;margin:6px 0 2px}.cell.given:after{content:"🔒";position:absolute;right:2px;top:2px;z-index:3;font-size:clamp(7px,1.9vw,13px);padding:2px;border-radius:50%;background:#10233b}.cell.given{outline:2px solid #fff4bb;outline-offset:-3px}.dialog .victory-gif{width:min(100%,520px);border:1px solid #70dcff5c}.series-label{color:#78eafc}.mobile-chooser-close{display:none}.side .series-pick p{margin-bottom:5px}@media(max-width:760px){.series-buttons{gap:6px}.series-option{min-height:42px;padding:5px 7px}.series-desc{font-size:12px}body.menu-open .mobile-chooser-close{display:inline-block}body.menu-open .side{inset:9px 9px 9px}.choose-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.choose-header .action{padding:5px 8px;min-height:38px}}
+</style></head><body><a class="zm-corner-logo" href="https://zoumai.github.io/zou_mai/index.html" aria-label="Accueil Zoumaï"><img src="https://zoumai.github.io/zou_mai/images/logo-zou-mai-sensei.png" alt="Logo officiel Sensei Zoumaï"></a><div class="wrap"><header><div class="brand"><div class="logo"><img src="images/loup-bleu-original.png" alt="Loup bleu de Zoumaï"></div><div><h1>Zoum, <span>où es-tu&nbsp;?</span></h1><p class="subtitle">Le défi logique du loup • Zoumaï</p></div></div><div class="pill">✦ Un loup. Une couleur. Une seule place.</div></header><button id="zouku-menu-btn" class="action" type="button" aria-expanded="false" aria-controls="zouku-chooser" style="align-self:flex-end;padding:7px 12px">☰ Choisir une grille</button><main class="layout"><section class="panel"><div class="top"><div><div class="eyebrow" id="difficulty">Initiation</div><div class="heading" id="levelName">Niveau 1</div><div id="hint-lives" class="hint-lives" role="status" aria-label="3 aides restantes"><span class="hint-lives-label">Aides</span><span id="hint-paws" aria-hidden="true"></span></div></div><div class="stats"><div class="stat"><b id="cats">0/5</b><small>Loups</small></div><div class="stat"><b id="clock">00:00</b><small>Temps</small></div></div></div><div class="play-tools" role="group" aria-label="Outil de jeu"><button type="button" id="mode-cross" aria-pressed="true">✕ <span>Marquer</span></button><button type="button" id="mode-wolf" aria-pressed="false">🐺 <span>Placer un loup</span></button><span class="tool-tip">Glisse pour éliminer</span></div><div class="board" id="board" aria-label="Grille de jeu"></div><div class="progress-track" role="progressbar" aria-label="Loups placés" aria-valuemin="0" aria-valuenow="0"><span id="progress-fill"></span></div><div class="controls"><button class="action" id="zouku-sound" type="button" aria-pressed="true" title="Activer ou couper les sons">🔊 Sons</button><button class="action" id="undo">↶ Annuler</button><button class="action" id="hint">🐺 Indice loup</button><button class="action" id="hint-cross">✕ Indice croix</button><button class="action" id="reset">↻ Recommencer</button><button class="action primary" id="next">Suivant <span class="nav-arrow" aria-hidden="true">→</span></button></div><div class="notice" id="notice" role="status">Touchez une case : ✕, puis le loup, puis vide.</div><label class="toggle"><input id="auto" type="checkbox"> Marquer automatiquement les cases interdites après un loup</label></section><aside class="panel side" id="zouku-chooser" aria-labelledby="zouku-chooser-title"><div class="choose-header"><div><div class="eyebrow">295 grilles de logique</div><h2 id="zouku-chooser-title">Choisis ta grille</h2></div><button id="zouku-close-chooser" class="action mobile-chooser-close" type="button" aria-label="Fermer">✕</button></div><div class="chooser-step" id="size-options-title">1. Choisis la taille</div><div class="levels" id="levels" role="group" aria-labelledby="size-options-title"></div><div class="series-pick"><div class="chooser-step" id="series-title">2. Choisis la difficulté</div><div id="series-options" class="series-buttons" role="group" aria-labelledby="series-title"></div><p id="series-desc" class="series-desc"></p></div><div class="grid-pick"><div class="chooser-step" id="grid-select-title">3. Choisis une grille</div><div class="grid-options" id="grid-options" role="group" aria-labelledby="grid-select-title"></div><p class="chooser-help">✓ Grille réussie · • Partie en cours</p></div><ul class="rules"><li><i>↔️</i><span><b>Une ligne, un loup.</b> Et un seul loup par colonne.</span></li><li><i>🎨</i><span><b>Une couleur, un loup.</b> Chaque zone colorée accueille exactement un loup.</span></li><li><i>🐾</i><span><b>Pas de voisins.</b> Les loups ne se touchent jamais, même en diagonale.</span></li><li><i>✕</i><span><b>Déduis et élimine.</b> Marque les cases impossibles avant de placer les loups.</span></li></ul><div class="footer">Les grilles réussies restent cochées sur cet appareil.</div></aside></main></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="victory-title"><div class="dialog"><img class="victory-gif" id="victory-gif" width="512" height="320" alt="Zoum célèbre la résolution de la grille" ><h2 id="victory-title">Bravo, super stratège !</h2><p id="wintext"></p><div class="victory-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px"><button class="action primary" type="button" id="continue">Défi suivant →</button><button class="action" type="button" id="victory-menu">☰ Menu principal</button></div></div></div><script>
 
 
 const WOLF_IMG='<span class="wolf-reveal"><span class="zouku-real-head" aria-hidden="true"></span></span>';
 'use strict';
 const colors=['#48caff','#ff6db5','#ffe45c','#52edbd','#b58aff','#ffab60','#60e5e8','#d98bff','#b7ef62','#ff86a5','#84a9ff','#f8c65a'];
 
-// Animations progressives Zouku : secours sur le GIF original si un fichier n'est pas encore disponible.
-const ZOUKU_VICTORY_GIFS=["assets/zouku-victoires/01_Premier_succes.gif","assets/zouku-victoires/02_Petit_bond.gif","assets/zouku-victoires/03_Super_heros.gif","assets/zouku-victoires/04_Tresor_mysterieux.gif","assets/zouku-victoires/05_Portail_magique.gif","assets/zouku-victoires/06_Mission_spatiale.gif","assets/zouku-victoires/07_Conquete_Lune.gif","assets/zouku-victoires/08_Choc_Saturne.gif"];
 const sizes=[4,5,6,7,8,9,10,11],names=['Découverte','Apprenti','Curieux','Malin','Expert','Maître','Virtuose','Légende'];
 
 // Sons originaux Zouku, synthétisés en temps réel : aucune ressource externe.
@@ -273,65 +272,93 @@ const PUZZLE_BANK={
  11:[["02222333333222233353352211113555524443333555244883636652448886666524486665555248866665752448689665588486886885888888888aa","0248571963a"],["02233333333222233353352411113555524443333555244483636552448886666524486665555248866655752448696665588486886885888888888aa","0246817953a"],["882222222208844444442284484444422888888841138866888813388966833133886666633338665563355388655666533a8875555533a5555555553","a5918274630"],["a5555555555a8875555553886556665338866563355388666663333889666331338866888813388888884112884444444228844444442288222222220","0364728195a"],["888888888aa88888888885248869666652448666657524488665555244866666552448836365524444333655244111335552221313553502223333335","a3597186420"],["aa88888888858888888888566669688425756666844255556668442556666684425566638844255633384442555331112225555333222253333333220","0751392468a"],["0222222228822244444488222444444883314888888833188666688331366669883333666668833336656688355666556885556555778a5555555555a","0519283647a"],["5555555555a5555555788a553666556883333665666833336666668331666669683318866668833148888888222444444882224444448802222222228","a7463829150"],["55533333220555333332225553331122255563384442556666884425566666884255556668442575666684425866696844258866688888aa888888888","a8642931570"],["a888888888858866688888558669984445756666844255556668842556666688425566668844255533384442555533112225553333322255533322220","0751392468a"]]
 };
 
-let selectedLevel=0,gridIndex=0;
+// Séries originales vérifiées; aucune grille classique n’est remplacée.
+const PROGRESSIVE_BANK={"4":{"d":[["2011211121112333","1302",14],["0000132233223332","2031",11],["1102110233023322","2031",11],["0011211122312231","1302",1],["1000110011021333","2031",13]],"r":[],"e":[]},"5":{"d":[["4003140031423334333343333","24130",2],["0000014000442334443344433","30241",21],["1111011000114203142234444","41302",13],["0001102211024134441344433","03142",8],["1111011122334223344444444","41302",13],["0000011200442334433344433","30241",3],["0011111111112113111131141","14203",15],["0000211102113021130041330","31420",17],["2000322213222332223344443","13042",22],["0011111111112113321122244","14203",9]],"r":[["1103311223113233333333334","20314",-1],["0011101111312413444444444","14203",-1],["4001140111423314433144411","24130",-1],["4402414224444244344433444","20314",-1],["0000000110201104433044330","42031",-1],["3330031000333203334033444","41302",-1],["0002200122002220322204444","02413",-1],["1112031422334223344434444","41302",-1],["0000000100211101103044000","42031",-1],["4404444441423444333444444","24130",-1]],"e":[["1100211112131221332211442","20413",-1],["1200012202122222222344222","30241",-1],["1111011110331223342233444","41302",-1],["1011111111211132111311411","13042",-1],["0000102211022430004304444","03142",-1]]},"6":{"d":[["222200222100222222522232554522555522","531420",30],["000000010220330200300400444440445440","513042",28],["111101111111212111222311244445222225","420315",35],["011133523133523133533333544333555553","031524",9],["000000000011330211330211334111334151","153024",11],["200000200011200000223000222004222500","140253",12],["111022111122111222113222111442511142","315240",7],["000003201403244433443333444433444533","420513",12],["400441404441442455444435444455444555","152403",24],["404444444411442444444443444444444544","142503",24],["000111500111502511552553455533555555","142503",33],["000000000221000244333344334444533444","253140",2],["331100331100534442534444544444544444","425130",4],["001122221122222222253322253342255522","035241",31],["120222122222222222232222222422222425","204135",16],["330255330251333255333545335545355555","253041",15],["551100551100551102531122555455555555","425130",30],["122022122222222225222535442555445555","302415",14]],"r":[["444044144444442444444434444444444445","302415",-1],["000000100000002200032220000240005000","503142",-1],["000005001225032225033225054455555555","024135",-1],["555500555144255444553444555544555554","530241",-1],["000000100020000020030000000445000005","204135",-1],["000000310000333323333333333334533333","314250",-1],["211110221111211144213144222444252444","530241",-1],["000111001111003524033554033554333555","024153",-1],["000000100000000002030000000040055000","305142",-1],["220222222221222222532222552242552242","253140",-1],["000111011111001112000335045555555555","025314",-1],["000000000001000222322222324222224255","153024",-1],["201111211111221111221113224553222555","130524",-1],["333300133333333233333333333334335334","403152",-1],["203355223315223335533555555554555555","140253",-1],["444000441440434442434442444444554444","425130",-1],["333002313322443322433332444332444533","415203",-1],["111220112222112222333222433522555522","514203",-1]],"e":[["000000111004122204133204155554555544","403152",-1],["004444004441044244344244344444445444","153042",-1],["000111000113021133441433444445444445","031425",-1],["000000010200003220333320443322445552","514203",-1],["000022012222012222322222322442225542","315042",-1],["000011000001522201533444554444554444","253140",-1],["011122111112111122444332444442444455","025314",-1],["003311233111233314533444555544555554","140253",-1],["111120111120444422443325444525444555","514203",-1],["022111022211222224222344254444555554","041352",-1],["000111201111203444333444355544355555","140253",-1],["000000100000110220133425113455133555","204135",-1],["200555200135221135233335544335555555","130425",-1],["122220122222122222332242322244225554","503142",-1],["110002313332333222333332344444334454","315024",-1],["222100222144222444223444255444555444","530241",-1],["411100411102441102445300455555445555","415302",-1],["041112441112444422434444444444445444","035142",-1]]},"7":{"d":[["0000000010000000002000000203504000050000600000060","3146205",18],["6006111666611166111126663112666614666566466666666","1463520",1],["0000055002515500255553355555355555455556665556666","1420635",1],["2022222222221242222224222223444222244225524462222","1536042",17],["0000000000000120000010003000444600044660556666666","4603152",44],["2022222222212222222223224222222442222245522266222","1460352",20],["2220222212222222222222232222222222455222225522266","3142605",18],["4444404411144444142444434444444444454444444446444","5142603",8],["0111111111111111111121115311141551111555111155561","0264135",38],["6006666666666162666666663666656664455666665556666","2613504",33],["0000000100004200000420030044003444406654446664444","4062531",33],["0002222000122200222223555442555542255555555555565","1360425",32]],"r":[["2222210222211122221114222531426255546655556666655","6425031",-1],["4044444444414444444423444444444445444445554464455","1460352",-1],["2221100222111022211112222321242232226622252262222","5304162",-1],["0000000022221502225553224555222455555555555555655","1520364",-1],["2333033233333123333333333533555554355555535556553","4602513",-1],["5555000512222255222225552223554222255522225555262","4136205",-1],["0055555505115555555525335555555455555545555565555","0461352",-1],["1144440114444433422443444444444445544445554446555","6140253",-1],["1111440111144011144241134444114444415464444446444","6052413",-1],["2220222212222222222224222223422222244522224222266","3146025",-1],["2200003220331322333332223333224433322435336243333","3516240",-1],["3033333333331133233333333333433333533333353666555","1524063",-1]],"e":[["3330002133334233333423333444553444445444444444644","3062514",-1],["0000222100222233322224342224444444444444554446444","2051463",-1],["4400000444001024400102444334444444444444454464444","3504162",-1],["0000001030000103021110303111533341155336115536661","2631405",-1],["3033322333322133322264333326443336633353363336666","1642035",-1],["0000011000001102031114233111423311144435664466666","2513046",-1],["1111011111111111221141332444111444411554461144446","4031526",-1],["5055555555555125555515553351554555555465555546555","1604253",-1],["1100555111555511555525355554555554455556645555666","3061524",-1],["4444001444441144244443444444444464465666446666444","4620513",-1],["1110000111100011110201310000130000450000005066666","4251603",-1],["0222222222233122223332222233554423355544435555666","0625314",-1]]},"8":{"d":[["3333033333333321333332264333332646333666466555664666666666666676","47520316",32],["4444444011144444442444444424443444444444444445544644444444447744","70263514",60],["1111110111111111111211111311111111111411111114151111611111711111","60315742",8],["2222220222212222222266622266633242666666226666652266666622766666","63150742",17],["0000000000000011000002200030000040000000000060506660600067666600","37520641",52],["3333330013333000333333206333333366333433666533336666633366667333","70625314",26],["0000000001000000000020000030000003300004000005006000007000000070","31427506",3],["1102222211112222212222222223322224422222224225222226227226662272","20741536",28],["0033333323331333233333333333333333333343355333335555563355555337","14036257",42],["3303333333333313333323333333333334333533373355533736555377355555","26471530",45]],"r":[["0333122233311122333322223333222233332224333335223367772237777722","03617524",-1],["3111011131111142333313423333334433357344335577773657777755577777","42706315",-1],["3333011133333311233333316633333166444333666333356633333366673333","46052713",-1],["3033311133333411333244443344444433444444335555543355565733335577","16304257",-1],["0033322233313222333332223333332233334222333333526333335233333722","13724605",-1],["4044442244441422444444223344442444444444444544444445444647754444","14605372",-1],["1111100111111011111111121111331147715771777755717776577777777777","62740531",-1],["5555005515555055555555525553555554555555555555555555556555755555","50731462",-1],["0555555522255155525555555555553355455555555555555555556555575555","05172463",-1],["0000000000010000000000200030000000044000060007750666777700067777","03624715",-1]],"e":[["0005555511055555155555253335555533664555336655553666655536666775","20614735",-1],["1111102211111022111111224411312244511222745552227755552675555522","52641370",-1],["2001122221112222222222223222222233554222555556225555766755777777","13604257",-1],["0000100000011000000000020030440270344400755444007776440077760000","64725130",-1],["4411000144111111444111214434442244444444554444464444444647444444","53624071",-1],["5555051555555515255555555553555554555555545555555666555555555557","46031527",-1],["3303331133332331333323313333333335343333353333333333363373333333","27463150",-1],["2111110121211111222211112222111322222413666522116675222266777222","64175302",-1],["0066666620661666266666662663666666666466666666656666667566666677","14035726",-1],["0000446600044416200444662034446622554466222556662225666622277666","16025374",-1]]},"9":{"d":[["408881111488888111448888211488333111488888811488885861888876666888877868888888888","186305742",17],["222022222222222122222232222222232222224422222522222222222222262222227222222222228","361420758",38],["000001111000000113200011113000000113000000433005500030000006000007080000008888880","170863524",48],["411111011441111111442111111444111113441111166444541166444441166474441166444448166","642803715",13],["111111101111111111221111111111111143111111444111511444111666144171111144111181144","720863514",59],["404444444444444411444444241443444441444444444544444466444444466444744666444748666","186240735",66],["808888888888881888882888888488888388488588888888588888888888886888778888888888888","152603847",79],["110111111111111111111111121144413121144415511144415555111665555111165557111185555","207516384",57],["777770777777777771727777777777777377557747777577777777776777777788877777788877777","581640273",70],["000000000000001000000000002000030002440000000040600050000600000000000770800000000","258417360",37]],"r":[["440444422444444122444444222344477777444477777444775777444777667444777767488777777","268035741",-1],["333033333333033313333332333333333333334333333333333335333363733333333773383333333","375028461",-1],["221555500221155555222255555666355555666555554666775555666777555666675555666777885","720385146",-1],["111111100111111111222111111111111311144111311115511116111111116117111116111881111","750613824",-1],["660661166660661666626666666666636664666666664566676664766776666777766666777776686","251480637",-1],["808888888888888818888228883888888883888888488785888488788868888788888888778888888","173862405",-1],["000000000000000111200000118000000038000048888550000886000008886007888888000888888","360741825",-1],["222222203122222223222222623422222633442222663422256666422222666222722666222228666","702814635",-1],["888888800158888808855888288855538888855558848888558888868588888888887888888888888","806473152",-1],["666660000615666600665332666665336666665566664665666666666666666666666676866666666","615382470",-1]],"e":[["000000222011000222001122222032122222022422222002225566002226666722226666222226668","426135708",-1],["330000000333300100333303322333333333335553444335563366333566666333776666383366666","468072531",-1],["222022222222222122222222222244232222444252222774555555776555555777755555777778855","368417205",-1],["111112011111112011111112111311112111111412111151411111111177161111171168111111118","625031748",-1],["880000000888080111580082433588888433555888433555588833668888888668788888888888888","475862031",-1],["101111111111111111111111221111131222111166646111115666111111666781111666788886666","136475802",-1],["000000000110000000000002000033000000333440000800440500800000556807700000800000000","715246830",-1],["555555000555110000555555552555533555455335555555556655555556555577555555557555855","738402516",-1],["700007777777117777727717777777777333777457766777755776777777766777777778777777778","241635708",-1],["666666660166666666663226666333646666666646666666666655666666655677668855676668885","803147526",-1]]},"10":{"d":[["2002222212222222221222222232222222333333222266346322526666662226666766222266776622666667889222666666","1835724690",35],["2220222211222222211122222222112222322211242232222124222522222422222226822227772282222222222222229222","3824159706",18],["1990999999119992999911192299991399299999139949999933999997953389996799388999977988889999998889999999","3051496827",97],["2211333033222133333325333333335573333333577373333455777777377777767777777777888777777888777777778897","7304915268",72],["9900999999999019222299999922229999939999999999944999559994999999996999799999999999999998999999999999","2495836071",91],["0066111111666661111162666611116666631111666661114166665611116666666611666666666766666668666669966666","0615842973",93],["2222222202222221222222222222224223222222422222222222225222222222226222272222222222222222882292222222","8573046192",89],["9999909999999999999199999992999399999999999949999998999959999899999969887999999989999999998999999999","5971468203",80]],"r":[["2111111200211112222222211122222222222223242222222372222252227726222222772222222277822922222222299222","8479163025",-1],["0000000999010000009901042499990144443399444449999959999999999999969997999999999799999889999999999999","3147205968",-1],["3303333333133333333333323333333333333333333334333335333433333337777763333777777733378777773333377977","2039518647",-1],["4202222222420222221242224223334444443353444444455544445555556444555755644557775566445577586444459558","2837140596",-1],["1777777770177777777777727777777772777377774775577777777577777677757777777777777777777787777777977777","9037251864",-1],["0000000000000000100000200000000000300000000000000400000055000600000000000007000098880000009900000000","8624971530",-1],["6666660000616666600066626666006666666003666666466656666666666666666666666666667666666886666696688666","7139604852",-1],["0044444444444444444142444444414444443344444444444444444466564446666666448666676644866666664499966666","0916385724",-1]],"e":[["0000000222100000000200000000020003000002000004406605000006660000000066000007006600000088880000998888","2093618574",-1],["4400000000413000000044333000204443344444444444444466444454446644444444664444444786884444448884449994","5184260937",-1],["3333011122333311112233331222223333332222553332222453332226223337266622337726622233788882223339882222","4681907253",-1]]},"11":{"d":[["03333335555033333315523333333555233333355555333333455553333355555533336555555333339557553a8339555553a333995555aaa33555555","07a36948251",64],["200222222222222222212222222322222442233322224222333222222222532222226222222222222277222222282222222222222222922222222aa92","18a40526397",37],["550555551115555555111155555521111555555555355555455555555555555555555655555557555555555555555558555555599555555555555555a","2869413075a",19],["31122222022311133222223331333322233333333222333333322243333523222236935222222339992272228992222a22299922aaa222992222a2222","8395a417026",116],["44444404444411444444334444244433344444444333444444443334445443333344444466333447444463334444444883344444444499aa444444444","614953728a0",42],["0555555555505555155555055355225555553555555555555555544555555555555555555565557555555555577555855555755555559555a55555595","0573a481692",108],["066666666660661166666662666656666666665533366666655564466666556666686665666668866667666668866666666666666666696666a666666","031795862a4",0],["111101111111111111111153521111111535514411115555544111155555555111555555556115555575511159555755881599555558885555555558a","4731608592a",34]],"r":[["00007777777000007737170007277377777777773776777774777767577777777677777777766777777777777887777777778877797777788a7777777","094751a8263",-1],["aaaaaa1aa0aaaaaaa1aaaaaaa2aaaaaaa3aaaaaaaaaaaaaaa4aaaaaaaaaaaa5aaaa6aaaaaaaaaa6aa88aa7aaaaaa88aaaaaaa988aaaaaaaaaaaaaaaaa","9630571842a",-1],["02222222222222222222122222222222222322222222222222422222222522222226222222222222282227222222882222922222222999222a2222229","097264185a3",-1],["9999999990099299991900222999999999999993949999999999499597999999999979669999999799999999999999999899999999999999999a99999","a7168042935",-1],["11111101111111111111111111211111111111113111111411111115111111111711111611117118111111171181111111111111111191aa111111111","6847305a291",-1],["1111111110011111111111111112111111311111111111111141111111111111511111111611111971111111199111188111191a1111111111a111111","a0516973824",-1],["777770777771177777777777727777774777277377747777777777457777777777777767777777777777777777877777777777777777977777777a777","5136a048297",-1],["55500555555555555155555555555552555555553525555555555445555555555555665555555555557555555585555595555a555559555aaa5555555","4697a035281",-1]],"e":[]}};
+const SERIES=[
+ {id:'d',label:'Découverte',desc:'Un loup est déjà en place. Sers-toi de lui pour éliminer les cases impossibles.'},
+ {id:'r',label:'Réflexion',desc:'À toi de trouver le premier loup. Repère les lignes, colonnes et zones où il ne reste qu’une place.'},
+ {id:'e',label:'Expert',desc:'Il faut croiser plusieurs contraintes pour éliminer des possibilités. Pas besoin de placer au hasard.'},
+ {id:'c',label:'Classiques',desc:'Les anciennes grilles du jeu. Tes coches et tes parties dans cette série sont conservées.'}
+];
+const pack=(l,s)=>s==='c'?PUZZLE_BANK[sizes[l]]:PROGRESSIVE_BANK[sizes[l]]?.[s]||[];
+const available=l=>SERIES.filter(x=>pack(l,x.id).length>0);
+const firstSeries=l=>available(l)[0].id;
+const seriesInfo=s=>SERIES.find(x=>x.id===s);
+let selectedLevel=2,gridIndex=0,series='d',selectedSeries='d',given=-1;
 const gridAttempts=new Map();
-const gridTotals=10;
-const gridKey=(l,j)=>sizes[l]+'-'+(j+1);
+const gridKey=(l,j,s)=>s==='c'?sizes[l]+'-'+(j+1):'v2-'+sizes[l]+'-'+s+'-'+(j+1);
 const completedGrids=new Set();
-try{const data=JSON.parse(localStorage.getItem('zouku-completed-grids-v1')||'[]');if(Array.isArray(data))for(const id of data){if(/^(?:[4-9]|10|11)-(?:[1-9]|10)$/.test(id))completedGrids.add(id)}}catch{}
+try{const data=JSON.parse(localStorage.getItem('zouku-completed-grids-v1')||'[]');if(Array.isArray(data))for(const id of data){if(typeof id==='string')completedGrids.add(id)}}catch{}
 function saveGridAttempt(){
  if(!marks.length)return;
  const time=won?elapsed:Math.floor((Date.now()-start)/1000);
- gridAttempts.set(gridKey(level,gridIndex),{marks,history,hintsLeft,elapsed:time,inputMode,won});
+ gridAttempts.set(gridKey(level,gridIndex,series),{marks,history,hintsLeft,elapsed:time,inputMode,won});
 }
 function setMenu(open){
  document.body.classList.toggle('menu-open',open);
  $('#zouku-menu-btn').setAttribute('aria-expanded',String(open));
- $('#zouku-menu-btn').textContent=open?'✕ Fermer le menu':'☰ Tailles et grilles';
+ $('#zouku-menu-btn').textContent=open?'✕ Fermer le menu':'☰ Choisir une grille';
 }
-function hasNextGrid(){return gridIndex<gridTotals-1||level<sizes.length-1}
+function nextSeries(){
+ const i=SERIES.findIndex(x=>x.id===series);
+ return series==='c'?null:SERIES.slice(i+1).find(x=>x.id!=='c'&&pack(level,x.id).length)?.id||null;
+}
+function hasNextGrid(){return gridIndex+1<pack(level,series).length||!!nextSeries()}
+function nextLabel(){
+ if(gridIndex+1<pack(level,series).length)return 'Grille suivante →';
+ const upcoming=nextSeries();return upcoming?seriesInfo(upcoming).label+' →':'Choisir une grille';
+}
 function advanceGrid(){
- if(gridIndex<gridTotals-1)load(level,gridIndex+1,true);
- else if(level<sizes.length-1)load(level+1,0,true);
+ if(gridIndex+1<pack(level,series).length)load(level,gridIndex+1,true,false,series);
+ else if(nextSeries())load(level,0,true,false,nextSeries());
  else showZoukuMenu();
 }
-function load(l,j=0,focusBoard=false,restart=false){
+function load(l,j=0,focusBoard=false,restart=false,s=firstSeries(l)){
  if(!restart)saveGridAttempt();
- else gridAttempts.delete(gridKey(l,j));
- gameEpoch++;clearTimeout(victoryTimer);swipe=null;lastTapIndex=-1;document.querySelector('#zouku-fireworks')?.remove();
- level=l;selectedLevel=l;gridIndex=j;setMenu(false);
- const n=sizes[level],puzzle=PUZZLE_BANK[n][gridIndex];
- const saved=gridAttempts.get(gridKey(level,gridIndex));
- grid=puzzle[0].split('').map(v=>parseInt(v,16));solution=puzzle[1].split('').map(v=>parseInt(v,16));
- marks=saved?.marks??Array(n*n).fill(0);history=saved?.history??[];won=saved?.won??false;
+ else gridAttempts.delete(gridKey(l,j,s));
+ gameEpoch++;clearTimeout(victoryTimer);swipe=null;lastTapIndex=-1;
+ level=l;selectedLevel=l;gridIndex=j;series=s;selectedSeries=s;setMenu(false);
+ const n=sizes[level],list=pack(level,series),puzzle=list[gridIndex];
+ const saved=gridAttempts.get(gridKey(level,gridIndex,series));
+ grid=puzzle[0].split('').map(v=>parseInt(v,16));solution=puzzle[1].split('').map(v=>parseInt(v,16));given=puzzle[2]??-1;
+ const initial=Array(n*n).fill(0);if(given>=0)initial[given]=2;
+ marks=saved?.marks??initial;history=saved?.history??[];won=saved?.won??false;
  hintsLeft=saved?.hintsLeft??3;elapsed=saved?.elapsed??0;start=Date.now()-elapsed*1000;
  setInputMode(saved?.inputMode??'cross');lastTapIndex=-1;lastTapAt=0;
- $('#modal').classList.remove('show');
- $('#levelName').textContent=n+' × '+n+' · Grille '+(gridIndex+1)+'/10';
- $('#difficulty').textContent=names[level];$('#board').replaceChildren();drawLevels();render();clearInterval(timer);$('#next').disabled=!hasNextGrid();
- $('#board').setAttribute('aria-label','Grille '+(gridIndex+1)+' sur 10, '+n+' lignes et '+n+' colonnes');
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)zoukuGifOnce(ZOUKU_VICTORY_GIFS[level]).catch(()=>{});
+ $('#modal').classList.remove('show');$('#victory-gif').removeAttribute('src');
+ $('#levelName').textContent=n+' × '+n+' · Grille '+(gridIndex+1)+'/'+list.length;
+ $('#difficulty').textContent=seriesInfo(series).label;$('#board').replaceChildren();drawLevels();render();clearInterval(timer);
+ $('#next').textContent=nextLabel();$('#next').disabled=false;
+ $('#board').setAttribute('aria-label',seriesInfo(series).label+', grille '+(gridIndex+1)+' sur '+list.length+', '+n+' lignes et '+n+' colonnes');
  if(!won)timer=setInterval(()=>{if(!won){elapsed=Math.floor((Date.now()-start)/1000);$('#clock').textContent=format(elapsed)}},1000);
- $('#notice').textContent=won?'Grille déjà réussie ! Rejoue-la ou choisis la suivante.':saved?'Tu reprends ta grille là où tu en étais.':'Marque les cases impossibles, puis place tes loups.';
- if(focusBoard)$('#board').children[0]?.focus({preventScroll:true});
+ $('#notice').textContent=won?'Grille déjà réussie ! Rejoue-la ou choisis la suivante.':saved?'Tu reprends ta grille là où tu en étais.':given>=0?'Le loup avec le cadenas est déjà placé. Élimine les cases qu’il bloque.':'Marque les cases impossibles. Un double appui place un loup.';
+ if(focusBoard){$('#board').children[0]?.focus({preventScroll:true});$('#levelName').scrollIntoView?.({block:'nearest'});}
 }
 function drawLevels(){
- $('#levels').innerHTML=sizes.map((n,i)=>'<button type="button" class="level '+(i===selectedLevel?'active':'')+'" data-l="'+i+'" aria-pressed="'+(i===selectedLevel)+'"><strong>'+n+' × '+n+'</strong><small>'+names[i]+'</small></button>').join('');
- const selectedSize=sizes[selectedLevel];
- $('#grid-select-title').textContent='2. Choisis une grille · '+selectedSize+' × '+selectedSize;
- $('#grid-options').innerHTML=Array.from({length:gridTotals},(_,i)=>{
- const current=selectedLevel===level&&i===gridIndex;
- const done=completedGrids.has(gridKey(selectedLevel,i));
- const partial=!done&&gridAttempts.get(gridKey(selectedLevel,i))?.marks.some(Boolean);
+ $('#levels').innerHTML=sizes.map((n,i)=>'<button type="button" class="level '+(i===selectedLevel?'active':'')+'" data-l="'+i+'" aria-pressed="'+(i===selectedLevel)+'"><strong>'+n+' × '+n+'</strong><small>'+available(i).reduce((a,x)=>a+pack(i,x.id).length,0)+' grilles</small></button>').join('');
+ const selectedSize=sizes[selectedLevel],list=pack(selectedLevel,selectedSeries);
+ $('#series-options').innerHTML=available(selectedLevel).map(x=>{
+  const count=pack(selectedLevel,x.id).length;
+  return '<button type="button" class="series-option" data-s="'+x.id+'" aria-pressed="'+(x.id===selectedSeries)+'"><strong>'+x.label+'</strong><small>'+count+' grille'+(count===1?'':'s')+'</small></button>';
+ }).join('');
+ $('#series-desc').textContent=seriesInfo(selectedSeries).desc;
+ $('#grid-select-title').textContent='3. Choisis une grille · '+selectedSize+' × '+selectedSize;
+ $('#grid-options').innerHTML=list.map((_,i)=>{
+ const current=selectedLevel===level&&selectedSeries===series&&i===gridIndex;
+ const key=gridKey(selectedLevel,i,selectedSeries);
+ const done=completedGrids.has(key);
+ const partial=!done&&gridAttempts.get(key)?.history.length>0;
  const indicator=done?'<span class="grid-stamp done" aria-hidden="true">✓</span>':partial?'<span class="grid-stamp" aria-hidden="true">•</span>':'';
  return '<button type="button" class="grid-option" data-g="'+i+'"'+(current?' aria-current="true"':'')+' aria-label="Grille '+(i+1)+(done?', réussie':partial?', en cours':'')+(current?', affichée':'')+'">'+(i+1)+indicator+'</button>';
  }).join('');
 }
 $('#levels').onclick=e=>{
  const b=e.target.closest('button[data-l]');if(!b)return;
- selectedLevel=Number(b.dataset.l);drawLevels();$('#levels').querySelector('[data-l="'+selectedLevel+'"]')?.focus({preventScroll:true});
+ selectedLevel=Number(b.dataset.l);selectedSeries=selectedLevel===level?series:firstSeries(selectedLevel);
+ drawLevels();$('#levels').querySelector('[data-l="'+selectedLevel+'"]')?.focus({preventScroll:true});
 };
-$('#grid-options').onclick=e=>{const b=e.target.closest('button[data-g]');if(b)load(selectedLevel,Number(b.dataset.g),true)};
+$('#series-options').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;selectedSeries=b.dataset.s;drawLevels();$('#series-options').querySelector('[data-s="'+selectedSeries+'"]')?.focus({preventScroll:true});};
+$('#grid-options').onclick=e=>{const b=e.target.closest('button[data-g]');if(b)load(selectedLevel,Number(b.dataset.g),true,false,selectedSeries)};
 
 function format(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function conflict(idx){if(marks[idx]!==2)return false;let n=sizes[level],row=Math.floor(idx/n),col=idx%n,region=grid[idx];for(let i=0;i<marks.length;i++){if(i===idx||marks[i]!==2)continue;let rr=Math.floor(i/n),cc=i%n;if(rr===row||cc===col||grid[i]===region||(Math.abs(rr-row)<=1&&Math.abs(cc-col)<=1))return true}return false}
@@ -362,8 +389,8 @@ function render(){
    b.innerHTML=mark===2?WOLF_IMG:mark===1?'<svg class="xmark" viewBox="0 0 100 100" aria-hidden="true"><path class="xshadow" d="M22 22L78 78M78 22L22 78"/><path class="xmain" d="M22 22L78 78M78 22L22 78"/></svg>':'';
    if(mark===1)b.classList.add('cross-enter');
   }
-  b.classList.toggle('wrong',conflict(i));
-  b.setAttribute('aria-label',`Ligne ${row+1}, colonne ${col+1}, ${mark===2?'loup':mark===1?'croix':'vide'}`);
+  b.classList.toggle('wrong',conflict(i));b.classList.toggle('given',i===given);
+  b.setAttribute('aria-label',`Ligne ${row+1}, colonne ${col+1}, zone ${grid[i]+1}, ${i===given?'loup donné et fixe':mark===2?'loup':mark===1?'croix':'vide'}`);
  }
  $('#cats').textContent=`${count}/${n}`;$('#undo').disabled=won||!history.length;$('#clock').textContent=format(elapsed);
  $('#progress-fill').style.width=`${count/n*100}%`;const progress=document.querySelector('.progress-track');progress.setAttribute('aria-valuenow',count);progress.setAttribute('aria-valuemax',n);
@@ -380,7 +407,7 @@ function revealWolf(i){
  setTimeout(()=>{if(cell.contains(shell)){shell.remove()}},1050);
  setTimeout(()=>{if(epoch===gameEpoch&&marks[i]===2)cell.classList.remove('revealing')},2050);
 }
-function setMark(i,v){if(won||marks[i]===v)return;if(v===2){const n=sizes[level],row=Math.floor(i/n),col=i%n;for(let j=0;j<marks.length;j++){if(j===i||marks[j]!==2)continue;const rr=Math.floor(j/n),cc=j%n;if(rr===row||cc===col||grid[i]===grid[j]||(Math.abs(rr-row)<=1&&Math.abs(cc-col)<=1)){const reason=grid[i]===grid[j]?'la même zone de couleur':rr===row?'la même ligne':cc===col?'la même colonne':'deux cases qui se touchent';$('#notice').textContent=`Placement interdit : deux loups ne peuvent pas occuper ${reason}.`;zoukuPlay('error');const rejected=$('#board').children[i];rejected?.classList.remove('rejected');if(rejected){void rejected.offsetWidth;rejected.classList.add('rejected')}return}}}history.push([...marks]);marks[i]=v;if(v===2&&$('#auto').checked){let n=sizes[level],row=Math.floor(i/n),col=i%n;for(let j=0;j<marks.length;j++){if(j===i||marks[j]!==0)continue;let rr=Math.floor(j/n),cc=j%n;if(rr===row||cc===col||grid[i]===grid[j]||(Math.abs(rr-row)<=1&&Math.abs(cc-col)<=1))marks[j]=1}}render();if(v===2){revealWolf(i);$('#notice').textContent='Loup placé ! Continue à déduire les cases possibles.'}else zoukuPlay(v===1?'cross':'erase');checkWin()}
+function setMark(i,v){if(won||marks[i]===v)return;if(i===given){$('#notice').textContent='Ce loup est déjà placé et ne bouge pas.';return}if(v===2){const n=sizes[level],row=Math.floor(i/n),col=i%n;for(let j=0;j<marks.length;j++){if(j===i||marks[j]!==2)continue;const rr=Math.floor(j/n),cc=j%n;if(rr===row||cc===col||grid[i]===grid[j]||(Math.abs(rr-row)<=1&&Math.abs(cc-col)<=1)){const reason=grid[i]===grid[j]?'la même zone de couleur':rr===row?'la même ligne':cc===col?'la même colonne':'deux cases qui se touchent';$('#notice').textContent=`Placement interdit : deux loups ne peuvent pas occuper ${reason}.`;zoukuPlay('error');const rejected=$('#board').children[i];rejected?.classList.remove('rejected');if(rejected){void rejected.offsetWidth;rejected.classList.add('rejected')}return}}}history.push([...marks]);marks[i]=v;if(v===2&&$('#auto').checked){let n=sizes[level],row=Math.floor(i/n),col=i%n;for(let j=0;j<marks.length;j++){if(j===i||marks[j]!==0)continue;let rr=Math.floor(j/n),cc=j%n;if(rr===row||cc===col||grid[i]===grid[j]||(Math.abs(rr-row)<=1&&Math.abs(cc-col)<=1))marks[j]=1}}render();if(v===2){revealWolf(i);$('#notice').textContent='Loup placé ! Continue à déduire les cases possibles.'}else zoukuPlay(v===1?'cross':'erase');checkWin()}
 let lastTapIndex=-1,lastTapAt=0;
 function tap(i){
  if(won)return;
@@ -394,7 +421,7 @@ function tap(i){
 // Balayage tactile ou souris : tracer des croix sur les cases traversées.
 // Une seule étape d'annulation pour tout le geste, sans effacer les loups.
 let swipe=null,suppressSwipeClick=false;
-const menuBtn=$('#zouku-menu-btn');
+const menuBtn=$('#zouku-menu-btn');$('#zouku-close-chooser').onclick=()=>{setMenu(false);menuBtn.focus()};
 menuBtn.onclick=()=>{if(document.body.classList.contains('menu-open'))setMenu(false);else openGridChooser()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')&&!$('#modal').classList.contains('show')){setMenu(false);menuBtn.focus()}});
 const boardSwipe=$('#board');
@@ -457,40 +484,39 @@ async function zoukuGifOnce(url){
  ZOUKU_ONCE_CACHE.set(url,task);task.catch(()=>ZOUKU_ONCE_CACHE.delete(url));
  return task;
 }
+const VICTORIES=[{"gif": "assets/zouku-victoires/zoum-pistage.gif", "poster": "assets/zouku-victoires/zoum-pistage-poster.webp"}, {"gif": "assets/zouku-victoires/zoum-coffre.gif", "poster": "assets/zouku-victoires/zoum-coffre-poster.webp"}];
 async function showZoukuVictoryGif(l){
- const img=$('#victory-gif'),url=ZOUKU_VICTORY_GIFS[l],epoch=gameEpoch;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){img.src='assets/zouku-loups/07_super_loup.webp';return}
- img.removeAttribute('src');
- img.onerror=null;
+ const img=$('#victory-gif'),epoch=gameEpoch;
+ const variant=gridIndex+l*19+Math.max(0,SERIES.findIndex(x=>x.id===series));
+ const shot=VICTORIES[variant%VICTORIES.length];
+ img.src=shot.poster;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  try{
-  const once=await zoukuGifOnce(url);
+  const once=await zoukuGifOnce(shot.gif);
   if(epoch===gameEpoch&&won&&level===l&&$('#modal').classList.contains('show'))img.src=once;
- }catch(e){
-  // Ne jamais relancer en boucle le GIF de secours : masquer l'image si elle est indisponible.
-  if(won&&level===l){img.src='assets/zouku-loups/07_super_loup.webp';img.alt='Bravo ! Défi réussi.';}
- }
+ }catch{/* Le poster reste lisible même si le GIF manque. */}
 }
 function checkWin(){
  const n=sizes[level],positions=[];for(let i=0;i<marks.length;i++)if(marks[i]===2)positions.push(i);
  if(positions.length!==n||positions.some(conflict)||positions.some(i=>i%n!==solution[Math.floor(i/n)]))return;
  if(won)return;
  window.zoumaiTrackResult?.('Zouku niveau '+(level+1),1,1);won=true;
- completedGrids.add(gridKey(level,gridIndex));try{localStorage.setItem('zouku-completed-grids-v1',JSON.stringify([...completedGrids]))}catch{}
+ completedGrids.add(gridKey(level,gridIndex,series));try{localStorage.setItem('zouku-completed-grids-v1',JSON.stringify([...completedGrids]))}catch{}
  renderHints();clearInterval(timer);const epoch=gameEpoch;
  $('#notice').textContent='Grille résolue ! Tous les loups ont trouvé leur place.';
  victoryTimer=setTimeout(()=>{
   if(epoch!==gameEpoch||!won)return;
   zoukuPlay('victory');$('#wintext').textContent=`${n} loups parfaitement placés en ${format(elapsed)}. Bravo !`;
-  $('#modal').classList.add('show');$('#continue').textContent=hasNextGrid()?'Grille suivante →':'Choisir une grille';
-  zoukuCelebrateThenGif(level);$('#continue').focus();
+  $('#modal').classList.add('show');$('#continue').textContent=nextLabel();
+  showZoukuVictoryGif(level);$('#continue').focus();
  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:1100);
  drawLevels();
 }
 $('#zouku-sound').onclick=()=>{zoukuSoundOn=!zoukuSoundOn;const b=$('#zouku-sound');b.textContent=zoukuSoundOn?'🔊 Sons':'🔇 Muet';b.setAttribute('aria-pressed',String(zoukuSoundOn));try{localStorage.setItem('zouku-sound',zoukuSoundOn?'on':'off')}catch{};if(zoukuSoundOn)zoukuPlay('cross')};
 $('#undo').onclick=()=>{if(!history.length||won)return;marks=history.pop();render()};
-$('#reset').onclick=()=>load(level,gridIndex,false,true);$('#next').onclick=advanceGrid;$('#continue').onclick=advanceGrid;
+$('#reset').onclick=()=>load(level,gridIndex,false,true,series);$('#next').onclick=advanceGrid;$('#continue').onclick=advanceGrid;
 function showZoukuMenu(){$('#modal').classList.remove('show');openGridChooser();}
-function openGridChooser(){saveGridAttempt();selectedLevel=level;drawLevels();setMenu(true);$('#levels').querySelector('[data-l="'+selectedLevel+'"]')?.focus({preventScroll:true});}
+function openGridChooser(){saveGridAttempt();selectedLevel=level;selectedSeries=series;drawLevels();setMenu(true);$('#levels').querySelector('[data-l="'+selectedLevel+'"]')?.focus({preventScroll:true});}
 $('#victory-menu').onclick=showZoukuMenu;
 document.addEventListener('keydown',e=>{if(!$('#modal').classList.contains('show'))return;if(e.key==='Escape'){e.preventDefault();showZoukuMenu();document.querySelector('.level.active')?.focus()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('#continue')?$('#victory-menu'):$('#continue')).focus()}});
 $('#hint').onclick=()=>{if(won||hintsLeft===0)return;let n=sizes[level],idx=-1;for(let row=0;row<n;row++){let i=row*n+solution[row];if(marks[i]!==2){idx=i;break}}if(idx<0)return;setMark(idx,2);if(marks[idx]!==2){$('#notice').textContent='Un loup déjà placé bloque cet indice. Annule ou efface ce loup puis réessaie.';return}useHint();let cell=$('#board').children[idx];if(cell)cell.classList.add('hint');if(!won)$('#notice').textContent=`Indice loup : ligne ${Math.floor(idx/n)+1}, colonne ${idx%n+1}.`};
@@ -501,33 +527,5 @@ function setInputMode(mode){inputMode=mode;lastTapIndex=-1;lastTapAt=0;
  $('#notice').textContent=mode==='wolf'?'Touche une case pour placer ton loup. Touche-le à nouveau pour l’effacer.':'Touche ou glisse pour marquer les cases impossibles. Double appui : placer un loup.';
 }
 $('#mode-cross').onclick=()=>setInputMode('cross');$('#mode-wolf').onclick=()=>setInputMode('wolf');
-load(0);
-</script><style id="zouku-fireworks-win">
-#zouku-fireworks{position:absolute;inset:0;z-index:10;overflow:hidden;pointer-events:none;border-radius:26px;background:radial-gradient(circle at center,#153d80dd,#071a39ee);display:flex;align-items:center;justify-content:center;flex-direction:column}
-#zouku-fireworks .win-banner{font-weight:1000;font-size:clamp(24px,6vw,44px);color:white;text-align:center;text-shadow:0 3px #0d3b7c,0 0 24px #f9cf24;animation:zoukuWinPop .7s ease-out both}
-#zouku-fireworks .fire-spark{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:zoukuSpark .85s ease-out var(--delay) both}
-@keyframes zoukuSpark{0%{opacity:0;transform:translate(0,0) scale(.2)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.35)}}
-@keyframes zoukuWinPop{0%{opacity:0;transform:scale(.3)}60%{transform:scale(1.16)}100%{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){#zouku-fireworks .fire-spark{display:none}#zouku-fireworks .win-banner{animation:none}}
-</style><script id="zouku-fireworks-win-js">
-function zoukuCelebrateThenGif(l){
- const modal=document.querySelector('#modal'),dialog=modal.querySelector('.dialog');
- dialog.style.position='relative';
- const prior=dialog.querySelector('#zouku-fireworks');if(prior)prior.remove();
- const layer=document.createElement('div');layer.id='zouku-fireworks';layer.setAttribute('role','status');
- layer.innerHTML='<div class="win-banner">🎉 VOUS AVEZ GAGNÉ ! 🎉</div>';
- const colors=['#ffe15d','#25baff','#ff5c8a','#8efc6e','#ffffff'];
- for(let burst=0;burst<5;burst++){
-  const cx=18+Math.random()*64,cy=15+Math.random()*60;
-  for(let j=0;j<15;j++){
-   const angle=j*Math.PI*2/15,dist=42+Math.random()*70;
-   const p=document.createElement('span');p.className='fire-spark';
-   p.style.setProperty('--x',cx+'%');p.style.setProperty('--y',cy+'%');
-   p.style.setProperty('--dx',Math.cos(angle)*dist+'px');p.style.setProperty('--dy',Math.sin(angle)*dist+'px');
-   p.style.setProperty('--c',colors[(j+burst)%colors.length]);p.style.setProperty('--delay',burst*0.16+'s');layer.appendChild(p);
-  }
- }
- dialog.appendChild(layer);
- showZoukuVictoryGif(l);setTimeout(()=>layer.remove(),matchMedia('(prefers-reduced-motion: reduce)').matches?0:850);
-}
+load(2);
 </script><script src="site-tracking.js" defer data-zm-student-only></script></body></html>
